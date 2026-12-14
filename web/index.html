@@ -11,23 +11,32 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <div class="noche">
-    <header class="top">
-      <span class="brand"><img src="icon.svg" alt="" width="40" height="40"> CIBRA</span>
-      <a href="https://github.com/jleon116/CIBRA">Código en GitHub</a>
-    </header>
+  <header class="barra">
+    <div class="ancho">
+      <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="38" height="38"> CIBRA</a>
+      <nav aria-label="Secciones">
+        <a href="#proteccion">Cómo te protege</a>
+        <a href="#planes">Planes</a>
+        <a href="#instalar">Instalar</a>
+        <a href="https://github.com/jleon116/CIBRA">Código</a>
+      </nav>
+      <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar</a>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="intro">
-        <h1>Antes de tocar ese enlace, pregúntale a Cibra</h1>
-        <p class="lead">Detecta mensajes que se hacen pasar por Nequi, Daviplata o Bancolombia y revisa los archivos de tu computador.</p>
-        <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
-        <p class="small">Gratis. Windows 10 u 11.
-          <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.msi">Instalador MSI</a> o
-          <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.dmg">versión para Mac</a>.</p>
-      </div>
+  <main id="inicio">
+    <div class="noche portada">
+      <section class="hero ancho">
+        <div class="intro">
+          <h1>Antes de tocar ese enlace, pregúntale a Cibra</h1>
+          <p class="lead">Detecta mensajes que se hacen pasar por Nequi, Daviplata o Bancolombia, revisa tus archivos y avisa si algo raro pasa en tu computador.</p>
+          <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
+          <p class="small">Gratis. Windows 10 u 11.
+            <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.msi">Instalador MSI</a> o
+            <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.dmg">versión para Mac</a>.</p>
+        </div>
 
-      <div class="puesto">
+        <div class="puesto">
         <svg class="bicho" viewBox="0 0 320 300" role="img" aria-label="La abejita de Cibra, con un escudo">
           <g class="cuerpo-entero">
             <g class="antena antena-izq">
@@ -126,12 +135,115 @@
         </div>
         <p class="aclaracion">Mensajes de ejemplo, inventados.</p>
       </div>
-    </section>
-  </div>
+      </section>
+    </div>
 
-  <main>
-    <section id="instalar">
+    <div class="cinta" aria-hidden="true">
+      <p class="fila">Su cuenta será bloqueada hoy <b></b> ¡Ganó $ 800.000! <b></b> Envíe el código que le llegó <b></b> Último aviso <b></b> Actualice su clave aquí</p>
+      <p class="fila vuelta">No toques el enlace <b></b> No entregues tu clave <b></b> Entra desde la app <b></b> Pregúntale a Cibra <b></b> No toques el enlace</p>
+    </div>
+
+    <section id="proteccion" class="ancho proteccion">
+      <h2>Cuida el enlace, el archivo y lo que pasa después</h2>
+      <div class="recorrido">
+        <div class="pasos">
+          <article class="paso" data-paso="0">
+            <h3>Revisa el enlace antes que tú</h3>
+            <p>Pega un mensaje o un enlace y Cibra te dice qué señales de estafa tiene. Con el escudo activado, revisa los enlaces que copias.</p>
+          </article>
+          <article class="paso" data-paso="1">
+            <h3>Escanea tus archivos</h3>
+            <p>Compara las huellas con amenazas conocidas y desconfía de trampas como un “.pdf.exe”. Todo el análisis ocurre en tu equipo.</p>
+          </article>
+          <article class="paso" data-paso="2">
+            <h3>Avisa si algo cifra tus documentos</h3>
+            <p>Vigila cambios masivos, procesos sospechosos y programas nuevos que arrancan solos. Funciona mientras la app está abierta.</p>
+          </article>
+          <article class="paso" data-paso="3">
+            <h3>Tú decides qué hacer</h3>
+            <p>Cibra pregunta antes de cerrar un programa o mover un archivo a cuarentena. Lo que pongas en cuarentena se puede restaurar.</p>
+          </article>
+        </div>
+
+        <figure class="pantalla" data-ver="0">
+          <div class="ventana" aria-hidden="true">
+            <p class="titulo"><img src="icon.svg" alt="" width="22" height="22"> Cibra</p>
+            <div class="vista">
+              <p class="campo">nequi-seguro.example/entrar</p>
+              <p class="aviso rojo"><strong>Posible estafa</strong> Usa el nombre de Nequi en un dominio que no es suyo.</p>
+            </div>
+            <div class="vista">
+              <ul class="archivos">
+                <li>foto_cumple.jpg <span>Sin señales</span></li>
+                <li class="malo">factura.pdf.exe <span>Sospechoso</span></li>
+                <li>notas.docx <span>Sin señales</span></li>
+                <li>horario.xlsx <span>Sin señales</span></li>
+              </ul>
+              <p class="barrido"><i></i></p>
+            </div>
+            <div class="vista">
+              <div class="rejilla"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="aviso rojo"><strong>Actividad tipo ransomware</strong> Muchos archivos cifrados en pocos segundos.</p>
+            </div>
+            <div class="vista">
+              <p class="aviso"><strong>¿Poner en cuarentena factura.pdf.exe?</strong> No se borra: puedes restaurarlo después.</p>
+              <p class="opciones"><span>Cancelar</span><span class="si">Poner en cuarentena</span></p>
+            </div>
+          </div>
+          <figcaption>Ilustración de la app.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="noche cero">
+      <div class="ancho">
+        <p class="numero" aria-hidden="true">0</p>
+        <div>
+          <h2>Cero archivos tuyos suben a la nube</h2>
+          <p>El análisis ocurre en tu computador. Para consultar amenazas solo se envían huellas de archivos y enlaces sin datos personales. Si activas las alertas en la nube, suben datos técnicos, nunca el contenido.</p>
+          <p>Puedes exportar o eliminar tus datos desde la app. <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md">Política de privacidad (Ley 1581)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes" class="ancho">
+      <h2>Planes</h2>
+      <div class="planes">
+        <article>
+          <h3>CIBRA Free</h3>
+          <p class="precio">$ 0 <span>COP al mes</span></p>
+          <ul>
+            <li>Escaneo de archivos y enlaces</li>
+            <li>Protección en el equipo, con avisos y consejos</li>
+            <li>Retos contra estafas</li>
+            <li>Con publicidad</li>
+          </ul>
+        </article>
+        <article>
+          <h3>CIBRA Plus</h3>
+          <p class="precio">$ 9.900 <span>COP al mes</span></p>
+          <ul>
+            <li>Todo lo de Free, sin publicidad</li>
+            <li>Línea de tiempo de cada alerta</li>
+            <li>Verificaciones prioritarias</li>
+          </ul>
+        </article>
+        <article class="total">
+          <h3>CIBRA Total</h3>
+          <p class="precio">$ 19.900 <span>COP al mes</span></p>
+          <ul>
+            <li>Todo lo de Plus</li>
+            <li>Protección compartida para 5 personas</li>
+            <li>Consola que cruza las señales del grupo, si cada quien lo permite</li>
+          </ul>
+        </article>
+      </div>
+      <p class="small">Durante la versión de prueba no hay cobros: los planes se activan con un código.</p>
+    </section>
+
+    <section id="instalar" class="ancho instalar">
       <h2>Cómo instalarlo</h2>
+      <div>
       <p>No necesitas instalar nada más.</p>
       <ol class="camino">
         <li><strong>Descarga</strong> <code>Cibra-setup.exe</code> y ábrelo con doble clic.</li>
@@ -140,31 +252,22 @@
       </ol>
       <p class="note">El aviso de SmartScreen aparece porque esta versión de prueba no tiene firma digital. Ejecútala solo si la descargaste desde esta página.</p>
       <p>En Mac, si no abre: <strong>Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos</strong>.</p>
+      </div>
     </section>
 
-    <section>
-      <h2>Planes</h2>
-      <table>
-        <thead><tr><th>Plan</th><th>Precio al mes</th><th>Incluye</th></tr></thead>
-        <tbody>
-          <tr><th>CIBRA Free</th><td>$ 0 COP</td><td>Escaneo de archivos y enlaces, retos contra estafas. Con publicidad.</td></tr>
-          <tr><th>CIBRA Plus</th><td>$ 9.900 COP</td><td>Sin publicidad, alertas ampliadas y verificaciones prioritarias.</td></tr>
-          <tr><th>CIBRA Total</th><td>$ 19.900 COP</td><td>Todo lo anterior y protección compartida para 5 personas.</td></tr>
-        </tbody>
-      </table>
-      <p class="small">Durante la versión de prueba no hay cobros: los planes se activan con un código.</p>
-    </section>
-
-    <section>
-      <h2>Tus archivos se quedan contigo</h2>
-      <p>El análisis ocurre en tu computador. Para consultar amenazas solo se envían huellas de archivos y enlaces sin datos personales. Puedes exportar o eliminar tus datos desde la app.</p>
-      <p><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md">Política de privacidad (Ley 1581)</a></p>
+    <section class="noche cierre">
+      <div class="ancho">
+        <h2>Deja que la abejita mire primero</h2>
+        <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Cibra es un proyecto académico hecho en Colombia. No reemplaza a Windows Defender: déjalo activado.</p>
-    <p>No está afiliado a Nequi, Daviplata ni Bancolombia.</p>
+  <footer class="noche">
+    <div class="ancho">
+      <p>Cibra es un proyecto académico hecho en Colombia. No reemplaza a Windows Defender: déjalo activado.</p>
+      <p>No está afiliado a Nequi, Daviplata ni Bancolombia.</p>
+    </div>
   </footer>
 </body>
 </html>

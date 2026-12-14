@@ -1,6 +1,7 @@
 import type { Entitlements } from '@cibra/shared';
 import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
+import logo from '../icon.svg';
 import { FREE, supabase, syncDevice } from './lib/cloud.ts';
 import { useEdr } from './lib/edr.ts';
 import { inApp } from './lib/native.ts';
@@ -59,7 +60,7 @@ export function App() {
   return (
     <div className="shell">
       <nav>
-        <p className="brand">Cibra</p>
+        <p className="brand"><img src={logo} alt="" width="30" height="30" /> Cibra</p>
         {(Object.keys(VIEWS) as View[]).map((key) => (
           <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>
             {VIEWS[key]}{key === 'protection' && urgent > 0 && <span className="badge">{urgent}</span>}

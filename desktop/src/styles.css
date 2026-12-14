@@ -27,6 +27,7 @@ p { margin: 0.4rem 0; }
 .shell { display: grid; grid-template-columns: 208px 1fr; height: 100vh; }
 nav { background: var(--tinta); color: var(--blanco); padding: 1.25rem 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; overflow: auto; }
 .brand { font-size: 1.7rem; font-weight: 800; padding: 0 0.75rem 1rem; border-bottom: 6px dashed var(--cana); margin-bottom: 0.75rem; }
+.brand img { vertical-align: -0.2em; }
 nav > button { background: none; color: #d5d9e8; text-align: left; font-weight: 400; }
 nav > button:hover { background: #242a44; }
 nav > button[aria-current] { background: var(--blanco); color: var(--tinta); font-weight: 700; }

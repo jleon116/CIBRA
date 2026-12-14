@@ -1,4 +1,4 @@
-import { animate, createTimeline, stagger } from './vendor/anime.esm.min.js';
+import { animate, createTimeline, onScroll, stagger } from './vendor/anime.esm.min.js';
 
 // Sin JavaScript se ve el primer mensaje; esto agrega los ejemplos y el movimiento.
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,3 +62,61 @@ if (!calma) {
 }
 
 revisar(casos[0], 700);
+
+// Recorrido: la pantalla fija cambia según el paso que se está leyendo.
+const pantalla = document.querySelector('.pantalla');
+const pasos = [...document.querySelectorAll('.paso')];
+const casillas = [...pantalla.querySelectorAll('.rejilla i')];
+let cifrado;
+
+function escena(n) {
+  pantalla.dataset.ver = String(n);
+  pasos.forEach((p, i) => p.classList.toggle('activo', i === n));
+  clearInterval(cifrado);
+  casillas.forEach((c) => c.classList.remove('cifrado'));
+  if (calma) return n === 2 && casillas.forEach((c) => c.classList.add('cifrado'));
+  if (n === 1) animate(pantalla.querySelector('.barrido i'), { width: ['0%', '100%'], duration: 1600, ease: 'inOutQuad' });
+  if (n === 2) {
+    let i = 0;
+    cifrado = setInterval(() => {
+      casillas[i++].classList.add('cifrado');
+      if (i === casillas.length) clearInterval(cifrado);
+    }, 90);
+  }
+}
+
+document.documentElement.classList.add('con-guion');
+escena(0);
+// En pantallas angostas la ilustración ocupa arriba, así que el paso activo se mide más abajo.
+const franja = matchMedia('(max-width: 56rem)').matches ? '-75% 0px -20% 0px' : '-45% 0px -45% 0px';
+const vigia = new IntersectionObserver((entradas) => {
+  entradas.filter((e) => e.isIntersecting).forEach((e) => escena(Number(e.target.dataset.paso)));
+}, { rootMargin: franja });
+pasos.forEach((p) => vigia.observe(p));
+
+// La abejita vuelve a aparecer en el cierre.
+const despedida = bicho.cloneNode(true);
+despedida.setAttribute('aria-hidden', 'true');
+despedida.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
+document.querySelector('.cierre .ancho').prepend(despedida);
+
+if (!calma) {
+  const titulo = document.querySelector('.hero h1');
+  titulo.setAttribute('aria-label', titulo.textContent);
+  titulo.replaceChildren(...titulo.textContent.split(' ').flatMap((texto) => {
+    const palabra = Object.assign(document.createElement('span'), { className: 'palabra', textContent: texto });
+    palabra.setAttribute('aria-hidden', 'true');
+    return [palabra, ' '];
+  }));
+  animate(titulo.querySelectorAll('.palabra'), { opacity: [0, 1], translateY: ['0.6em', '0em'], rotate: [4, 0], delay: stagger(70), duration: 700, ease: 'outCubic' });
+
+  document.querySelectorAll('.fila').forEach((fila, i) => {
+    animate(fila, {
+      translateX: i ? [-240, 0] : [0, -420],
+      ease: 'linear',
+      autoplay: onScroll({ target: '.cinta', enter: 'bottom top', leave: 'top bottom', sync: true }),
+    });
+  });
+
+  animate(despedida.querySelector('.brazo'), { rotate: [0, -20, 6, 0], duration: 1100, loop: true, loopDelay: 1400, autoplay: onScroll({ target: '.cierre' }) });
+}

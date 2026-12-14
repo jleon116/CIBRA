@@ -469,7 +469,7 @@ dependencies = [
 
 [[package]]
 name = "cibra"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cibra-edr",
  "cibra-scanner",
@@ -484,7 +484,7 @@ dependencies = [
 
 [[package]]
 name = "cibra-edr"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "notify",
  "serde",
@@ -496,7 +496,7 @@ dependencies = [
 
 [[package]]
 name = "cibra-scanner"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "sha2",
