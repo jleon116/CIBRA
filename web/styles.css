@@ -31,16 +31,36 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 .button { display: inline-block; background: var(--verde); color: var(--borde) !important; font-weight: 700; text-decoration: none; padding: 0.9rem 1.7rem; border-radius: 999px; box-shadow: 0 5px 0 #17975c; }
 .button:active { transform: translateY(3px); box-shadow: 0 2px 0 #17975c; }
 .small { font-size: 0.92rem; color: var(--gris); }
-.noche .small, .aclaracion { color: #b5cdd9; }
+.noche .small { color: #b5cdd9; }
 
 /* La abejita se asoma sobre el mensaje que está revisando. */
 .puesto { min-width: 0; }
-.bicho { display: block; width: min(17rem, 78%); height: auto; margin: 0 1rem -2.6rem auto; position: relative; z-index: 1; overflow: visible; cursor: pointer; }
-.antena-izq { transform-origin: 118px 78px; }
-.antena-der { transform-origin: 178px 76px; }
-.brazo { transform-origin: 204px 192px; }
-.ojo { transform-origin: 112px 132px; }
-.escudo { transform-origin: 174px 232px; }
+.bicho { display: block; width: min(20rem, 82%); height: auto; margin: 0 0.5rem -2.9rem auto; filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.35)); position: relative; z-index: 1; overflow: visible; cursor: pointer; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.antena-izq { transform-origin: 136px 72px; }
+.antena-der { transform-origin: 220px 72px; }
+.brazo { transform-origin: 224px 236px; }
+.ojo { transform-box: fill-box; transform-origin: center; }
+.escudo { transform-origin: 182px 262px; }
+.sombra { transform-origin: 182px 337px; }
+.corazon { transform-box: fill-box; transform-origin: center; }
+.gesto { display: none; }
+[data-animo='tranquila'] .gesto-tranquila, [data-animo='alerta'] .gesto-alerta, [data-animo='feliz'] .gesto-feliz { display: inline; }
+.bicho .ala-izq { transform-origin: 140px 230px; animation: aleteo 0.9s ease-in-out infinite; }
+.bicho .ala-der { transform-origin: 224px 230px; animation: aleteo-der 0.9s ease-in-out infinite; }
+@keyframes aleteo { 50% { transform: rotate(9deg) scaleY(0.9); } }
+@keyframes aleteo-der { 50% { transform: rotate(-9deg) scaleY(0.9); } }
+
+/* La abeja pequeña que señala cada trampa. */
+.revision { position: relative; }
+.vuela { position: absolute; right: -0.9rem; bottom: -1.2rem; width: 3.6rem; z-index: 2; pointer-events: none; }
+.zumbona { display: block; width: 100%; height: auto; overflow: visible; }
+.zumbona .ala, .mosca .ala { transform-box: fill-box; transform-origin: 50% 100%; animation: zumbido 0.14s linear infinite alternate; }
+@keyframes zumbido { to { scale: 1 0.6; } }
+
+.portada { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+.circuitos { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; pointer-events: none; }
+.portada .hero { position: relative; }
 
 .revision { background: #fff; color: var(--tinta); border: 3px solid var(--borde); border-radius: 22px; padding: 3.25rem 1.25rem 1.25rem; box-shadow: 0 10px 0 #041824; }
 .casos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
@@ -56,7 +76,6 @@ mark::after { content: attr(data-n); font-size: 0.65em; vertical-align: super; m
 .revision ol { margin: 0; padding-left: 1.3rem; }
 .revision li::marker { font-weight: 700; color: var(--alerta); }
 .consejo { margin: 0; }
-.aclaracion { font-size: 0.85rem; margin: 1.25rem 0 0; }
 
 /* Los pasos van unidos por un rastro, como el camino de una hormiga. */
 .camino { list-style: none; counter-reset: paso; padding: 0; max-width: 44rem; }
@@ -83,7 +102,6 @@ main > section.ancho, .cero, .cierre { padding-block: 6rem; }
 .paso p { font-size: 1.15rem; max-width: 30rem; margin: 0; }
 .con-guion .paso:not(.activo) { opacity: 0.55; }
 .pantalla { margin: 0; position: sticky; top: max(5.5rem, calc(50vh - 14rem)); align-self: start; }
-.pantalla figcaption { font-size: 0.85rem; color: var(--gris); margin-top: 1.25rem; }
 .ventana { background: var(--noche); color: #fff; border: 3px solid var(--borde); border-radius: 24px; box-shadow: 0 12px 0 #041824; padding: 1.25rem; height: 26rem; display: grid; grid-template-rows: auto 1fr; }
 .titulo { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1rem; font-family: Bricolage, sans-serif; font-weight: 800; }
 .vista { grid-area: 2 / 1; display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-height: 0; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
@@ -134,7 +152,6 @@ footer p { margin: 0.25rem 0; color: #b5cdd9; }
   .recorrido { display: flex; flex-direction: column; gap: 0; }
   .pantalla { order: -1; top: 4rem; z-index: 2; background: var(--papel); padding-block: 0.6rem 1.25rem; }
   .rejilla i { height: 1.9rem; }
-  .pantalla figcaption { display: none; }
   .ventana { height: 19rem; padding: 0.9rem; font-size: 0.92rem; }
   .archivos li { padding-block: 0.3rem; }
   .paso { min-height: 55vh; justify-content: flex-start; padding-top: 1.5rem; }
@@ -145,3 +162,75 @@ footer p { margin: 0.25rem 0; color: #b5cdd9; }
   .brand { font-size: 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } mark, .vista, .paso, .rejilla i { transition: none; } }
+
+/* La abejita acompaña el recorrido asomada sobre la ventana. */
+.pantalla .bicho { position: absolute; z-index: 2; right: 1.25rem; top: -6.6rem; width: 9rem; margin: 0; }
+.pantalla { top: max(11.5rem, calc(50vh - 11rem)); }
+
+/* Reto: cazar las trampas. */
+.reto { padding-block: 6rem; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.reto .ancho { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.arbitro > p { font-size: 1.15rem; }
+.arbitro .bicho { width: min(15rem, 70%); margin: 1.5rem 0 0; }
+.juego { position: relative; background: #fff; color: var(--tinta); border: 3px solid var(--borde); border-radius: 26px; box-shadow: 0 10px 0 #041824; padding: 1.5rem; }
+.carta { margin: 0; background: var(--papel); border-radius: 18px 18px 18px 3px; padding: 1.1rem 1.2rem; font-size: 1.2rem; line-height: 2.25; }
+.pista { font: inherit; line-height: 1.5; color: inherit; background: #fff; border: 0; border-bottom: 3px dashed var(--hoja); border-radius: 6px; padding: 0.05rem 0.3rem; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.pista:hover { background: #dcf7e9; }
+.pista.cazada { background: #ffd9de; color: var(--alerta); border-bottom: 3px solid var(--alerta); font-weight: 700; cursor: default; }
+.pista.inocente { background: transparent; border-bottom-color: var(--linea); color: var(--gris); }
+.celdas { display: flex; gap: 0.4rem; margin: 1.25rem 0 0.5rem; }
+.celdas i { width: 2.1rem; height: 2.35rem; background: var(--linea); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background-color 0.25s, rotate 0.6s; }
+.celdas i.llena { background: #27bd77; rotate: y 360deg; }
+.dictamen { margin: 0; min-height: 3.2rem; }
+.otra { font: inherit; font-weight: 700; background: var(--noche); color: #fff; border: 0; border-radius: 999px; padding: 0.55rem 1.3rem; cursor: pointer; margin-top: 0.75rem; }
+.chispa { position: absolute; left: 50%; top: 45%; width: 0.9rem; height: 1rem; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #27bd77; pointer-events: none; }
+
+.planes li::marker { content: '⬢  '; font-size: 0.75em; }
+
+.vuelo { display: block; width: min(100%, 60rem); height: auto; margin: 0 auto; overflow: visible; }
+.cierre .bicho { width: min(17rem, 70%); }
+
+/* Profundidad: --mx y --my van de -1 a 1 según el puntero; sin puntero quedan en 0. */
+.puesto { transform: perspective(1100px) rotateX(calc(var(--my, 0) * -6deg)) rotateY(calc(var(--mx, 0) * 8deg - 3deg)); transform-style: preserve-3d; transition: transform 0.2s ease-out; }
+.puesto .bicho { translate: 0 0 70px; }
+.vuela { translate: 0 0 40px; }
+.bicho .fondo { translate: calc(var(--mx, 0) * -7px) calc(var(--my, 0) * -5px); }
+.bicho .cabeza { translate: calc(var(--mx, 0) * 6px) calc(var(--my, 0) * 4px); }
+.bicho .cara { translate: calc(var(--mx, 0) * 7px) calc(var(--my, 0) * 5px); }
+.bicho .frente { translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 6px); }
+.circuitos { translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -12px); scale: 1.05; }
+
+.ventana { box-shadow: 1px 1px 0 #041824, 3px 3px 0 #041824, 5px 5px 0 #041824, 7px 7px 0 #041824, 9px 9px 0 #041824, 22px 30px 40px rgb(8 38 58 / 0.3); transform: perspective(1200px) rotateY(-9deg) rotateX(4deg); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+[data-ver='1'] .ventana { transform: perspective(1200px) rotateY(7deg) rotateX(3deg); }
+[data-ver='2'] .ventana { transform: perspective(1200px) rotateY(-5deg) rotateX(9deg); }
+[data-ver='3'] .ventana { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+.rejilla { perspective: 700px; }
+.rejilla i { transition: background-color 0.3s, transform 0.45s; }
+.rejilla i.cifrado { transform: rotateY(180deg) translateZ(1px); box-shadow: 0 6px 10px rgb(0 0 0 / 0.4); }
+
+.inclinable { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.18s; }
+.planes .inclinable:hover { box-shadow: 0 22px 34px rgb(8 38 58 / 0.25); }
+.planes .precio { translate: 0 0 36px; }
+.planes h3 { translate: 0 0 22px; }
+
+.numero { text-shadow: 2px 2px 0 #27bd77, 4px 4px 0 #23ac6d, 6px 6px 0 #1f9b62, 8px 8px 0 #1b8a58, 10px 10px 0 #17794e, 12px 12px 0 #136843, 14px 14px 0 #0f5739, 26px 30px 36px rgb(0 0 0 / 0.45); }
+.cinta .fila { text-shadow: 3px 3px 0 rgb(255 255 255 / 0.45); }
+.button { transition: translate 0.15s, box-shadow 0.15s; }
+.button:hover { translate: 0 -3px; box-shadow: 0 8px 0 #17975c, 0 16px 22px rgb(0 0 0 / 0.25); }
+
+@media (max-width: 56rem) {
+  .reto .ancho { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .arbitro .bicho { width: 10rem; margin-inline: auto; }
+  .pantalla { top: 4rem; }
+  .pantalla .bicho { width: 4.6rem; top: -0.1rem; right: 0.6rem; }
+  .puesto, .ventana, [data-ver] .ventana { transform: none; }
+}
+@media (max-width: 34rem) {
+  .bicho { width: 14rem; margin-bottom: -2.1rem; }
+  .vuela { width: 3rem; right: -0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bicho .ala, .zumbona .ala, .mosca .ala { animation: none; }
+  .celdas i, .rejilla i, .ventana, .puesto, .inclinable, .button { transition: none; }
+  .puesto, .ventana, [data-ver] .ventana { transform: none; }
+}

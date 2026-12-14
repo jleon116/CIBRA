@@ -1,4 +1,4 @@
-import { animate, createTimeline, onScroll, stagger } from './vendor/anime.esm.min.js';
+import { animate, createDrawable, createMotionPath, createTimeline, onScroll, stagger } from './vendor/anime.esm.min.js';
 
 // Sin JavaScript se ve el primer mensaje; esto agrega los ejemplos y el movimiento.
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,30 +6,72 @@ const bicho = document.querySelector('.bicho');
 const casos = [...document.querySelectorAll('.caso')];
 const botones = [...document.querySelectorAll('.casos button')];
 const parte = (nombre) => bicho.querySelector(nombre);
+const vuela = document.querySelector('.vuela');
 let revision;
+
+// Copia de la abejita para otras partes de la página, sin los estilos que deja la animación.
+function copia(animo) {
+  const abeja = bicho.cloneNode(true);
+  abeja.setAttribute('aria-hidden', 'true');
+  abeja.dataset.animo = animo;
+  abeja.removeAttribute('style');
+  abeja.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
+  abeja.querySelectorAll('.sombra, .corazon').forEach((e) => e.remove());
+  return abeja;
+}
+const asomada = copia('alerta');
+const juez = copia('tranquila');
+const despedida = copia('feliz');
+document.querySelector('.pantalla').append(asomada);
+document.querySelector('.arbitro').append(juez);
+document.querySelector('.cierre h2').before(despedida);
 
 document.querySelector('.casos').hidden = false;
 
-// Marca una a una las señales del mensaje; la abejita reacciona al resultado.
+// La abeja pequeña vuela a cada señal y la marca; la grande reacciona al resultado.
 function revisar(caso, espera = 0) {
   revision?.cancel();
   const marcas = [...caso.querySelectorAll('mark')];
   const razones = [...caso.querySelectorAll('li, .consejo')];
+  const estafa = caso.dataset.veredicto === 'estafa';
+  const resultado = () => { bicho.dataset.animo = estafa ? 'alerta' : 'feliz'; };
   marcas.forEach((m) => m.classList.remove('visto'));
-  if (calma) return marcas.forEach((m) => m.classList.add('visto'));
+  bicho.dataset.animo = 'tranquila';
+  if (calma) {
+    marcas.forEach((m) => m.classList.add('visto'));
+    return resultado();
+  }
 
+  const paso = 480;
+  const fin = marcas.length * paso + 180;
   revision = createTimeline({ delay: espera });
-  marcas.forEach((m, i) => revision.call(() => m.classList.add('visto'), 150 + i * 320));
+  marcas.forEach((m, i) => {
+    // Se mide al momento de volar, porque la escena puede estar inclinada.
+    revision.call(() => {
+      const r = m.getClientRects()[0];
+      const v = vuela.getBoundingClientRect();
+      const x = Number(vuela.dataset.x || 0) + r.right - v.left - v.width * 0.3;
+      const y = Number(vuela.dataset.y || 0) + r.top - v.top - v.height * 0.9;
+      Object.assign(vuela.dataset, { x, y });
+      animate(vuela, { translateX: x, translateY: y, rotate: i % 2 ? 8 : -8, duration: 400, ease: 'inOutQuad' });
+    }, i * paso + 1);
+    revision.call(() => m.classList.add('visto'), 380 + i * paso);
+  });
+  revision.call(() => {
+    resultado();
+    Object.assign(vuela.dataset, { x: 0, y: 0 });
+    animate(vuela, { translateX: 0, translateY: 0, rotate: 0, duration: 550, ease: 'inOutQuad' });
+  }, fin);
   revision.add([caso.querySelector('.veredicto'), ...razones], {
     opacity: [0, 1], translateY: [8, 0], delay: stagger(110), duration: 350, ease: 'outQuad',
-  }, 200);
+  }, fin);
 
-  if (caso.dataset.veredicto === 'estafa') {
-    revision.add(parte('.escudo'), { scale: [1, 1.16, 1], rotate: [0, -5, 0], duration: 650, ease: 'outBack' }, 250);
-    revision.add(parte('.antena-izq'), { rotate: [0, -16, 0], duration: 500 }, 250);
-    revision.add(parte('.antena-der'), { rotate: [0, 16, 0], duration: 500 }, 250);
+  if (estafa) {
+    revision.add(parte('.escudo'), { scale: [1, 1.16, 1], rotate: [0, -5, 0], duration: 650, ease: 'outBack' }, fin);
+    revision.add(parte('.antena-izq'), { rotate: [0, -16, 0], duration: 500 }, fin);
+    revision.add(parte('.antena-der'), { rotate: [0, 16, 0], duration: 500 }, fin);
   } else {
-    revision.add(parte('.brazo'), { rotate: [0, -22, 8, -14, 0], duration: 900, ease: 'inOutSine' }, 250);
+    revision.add(parte('.brazo'), { rotate: [0, -22, 8, -14, 0], duration: 900, ease: 'inOutSine' }, fin);
   }
 }
 
@@ -41,23 +83,43 @@ botones.forEach((boton) => boton.addEventListener('click', () => {
 }));
 
 if (!calma) {
-  // Entrada: la abejita aparece desde detrás del mensaje y saluda.
-  animate(parte('.cuerpo-entero'), { translateY: [90, 0], opacity: [0, 1], duration: 900, ease: 'outBack' });
+  // Entrada: la abejita aparece desde detrás del mensaje y luego flota.
+  animate(bicho, { translateY: [90, 0], opacity: [0, 1], duration: 900, ease: 'outBack' });
+  animate(parte('.cuerpo-entero'), { translateY: [0, -9], duration: 1700, loop: true, alternate: true, ease: 'inOutSine', delay: 900 });
+  animate(parte('.sombra'), { scaleX: [1, 0.86], duration: 1700, loop: true, alternate: true, ease: 'inOutSine', delay: 900 });
+  animate(parte('.corazon'), { scale: [1, 1.25, 1], translateY: [0, -8, 0], duration: 1600, loop: true, loopDelay: 1200 });
   animate(parte('.antena-izq'), { rotate: [-5, 5], duration: 1900, loop: true, alternate: true, ease: 'inOutSine', delay: 1900 });
   animate(parte('.antena-der'), { rotate: [5, -5], duration: 2300, loop: true, alternate: true, ease: 'inOutSine', delay: 1900 });
-  animate(parte('.ojo'), { scaleY: [1, 0.1, 1], duration: 220, loop: true, loopDelay: 3600 });
-
-  const brillo = parte('.brillo');
-  addEventListener('pointermove', (e) => {
-    const r = bicho.getBoundingClientRect();
-    const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 3)) / 400));
-    const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400));
-    brillo.setAttribute('transform', `translate(${(dx * 4).toFixed(1)} ${(dy * 4).toFixed(1)})`);
-  }, { passive: true });
+  animate(bicho.querySelectorAll('.ojo'), { scaleY: [1, 0.1, 1], duration: 220, loop: true, loopDelay: 3600 });
+  animate(createDrawable('.circuitos path'), { draw: ['0 0', '0 1'], duration: 1600, delay: stagger(130), ease: 'inOutQuad' });
 
   bicho.addEventListener('click', () => {
-    animate(parte('.cuerpo-entero'), { translateY: [0, -26, 0], duration: 600, ease: 'outQuad' });
-    animate(parte('.brazo'), { rotate: [0, -24, 10, 0], duration: 600 });
+    bicho.dataset.animo = 'feliz';
+    animate(bicho, { translateY: [0, -34, 0], rotate: [0, -6, 6, 0], duration: 750, ease: 'outQuad' });
+    animate(parte('.brazo'), { rotate: [0, -24, 10, 0], duration: 700 });
+  });
+}
+
+// 3D: la escena y las tarjetas se inclinan hacia el puntero (solo con ratón).
+if (!calma && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const raiz = document.documentElement.style;
+  const entre = (n) => Math.max(-1, Math.min(1, n));
+  addEventListener('pointermove', (ev) => {
+    raiz.setProperty('--mx', entre((ev.clientX / innerWidth) * 2 - 1).toFixed(3));
+    raiz.setProperty('--my', entre((ev.clientY / innerHeight) * 2 - 1).toFixed(3));
+  }, { passive: true });
+
+  document.querySelectorAll('.inclinable').forEach((tarjeta) => {
+    const fuerza = tarjeta.classList.contains('juego') ? 5 : 11;
+    tarjeta.addEventListener('pointermove', (ev) => {
+      const r = tarjeta.getBoundingClientRect();
+      tarjeta.style.setProperty('--ry', `${(entre((ev.clientX - r.left) / r.width * 2 - 1) * fuerza).toFixed(2)}deg`);
+      tarjeta.style.setProperty('--rx', `${(entre((ev.clientY - r.top) / r.height * 2 - 1) * -fuerza).toFixed(2)}deg`);
+    });
+    tarjeta.addEventListener('pointerleave', () => {
+      tarjeta.style.removeProperty('--rx');
+      tarjeta.style.removeProperty('--ry');
+    });
   });
 }
 
@@ -71,6 +133,8 @@ let cifrado;
 
 function escena(n) {
   pantalla.dataset.ver = String(n);
+  asomada.dataset.animo = ['alerta', 'tranquila', 'alerta', 'feliz'][n];
+  if (!calma) animate(asomada, { translateY: [14, 0], duration: 450, ease: 'outBack' });
   pasos.forEach((p, i) => p.classList.toggle('activo', i === n));
   clearInterval(cifrado);
   casillas.forEach((c) => c.classList.remove('cifrado'));
@@ -94,11 +158,81 @@ const vigia = new IntersectionObserver((entradas) => {
 }, { rootMargin: franja });
 pasos.forEach((p) => vigia.observe(p));
 
-// La abejita vuelve a aparecer en el cierre.
-const despedida = bicho.cloneNode(true);
-despedida.setAttribute('aria-hidden', 'true');
-despedida.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
-document.querySelector('.cierre .ancho').prepend(despedida);
+// Reto: tocar las tres partes tramposas del mensaje.
+const reto = document.querySelector('.reto');
+const pistas = [...reto.querySelectorAll('.pista')];
+const celdas = [...reto.querySelectorAll('.celdas i')];
+const dictamen = reto.querySelector('.dictamen');
+const otra = reto.querySelector('.otra');
+const juego = reto.querySelector('.juego');
+let cazadas = 0;
+reto.hidden = false;
+
+function festejar() {
+  for (let i = 0; i < 18; i += 1) {
+    const chispa = juego.appendChild(Object.assign(document.createElement('i'), { className: 'chispa' }));
+    const angulo = (i / 18) * Math.PI * 2;
+    animate(chispa, {
+      translateX: Math.cos(angulo) * (90 + (i % 3) * 45),
+      translateY: Math.sin(angulo) * (90 + (i % 3) * 45),
+      translateZ: (i % 3) * 90,
+      rotateY: 360, opacity: [1, 0], duration: 900, ease: 'outCubic',
+      onComplete: () => chispa.remove(),
+    });
+  }
+  animate(juez, { translateY: [0, -30, 0, -16, 0], duration: 900 });
+}
+
+pistas.forEach((pista) => pista.addEventListener('click', () => {
+  if (pista.classList.contains('cazada')) return;
+  const trampa = pista.dataset.trampa === '1';
+  pista.classList.add(trampa ? 'cazada' : 'inocente');
+  if (trampa) celdas[cazadas++].classList.add('llena');
+  const completo = cazadas === celdas.length;
+  juez.dataset.animo = completo ? 'feliz' : trampa ? 'alerta' : 'tranquila';
+  dictamen.textContent = `${pista.dataset.dice} ${completo ? 'Cazaste las tres.' : `Llevas ${cazadas} de 3.`}`;
+  if (calma) otra.hidden = !completo;
+  else if (completo) { otra.hidden = false; festejar(); }
+  else animate(juez, trampa ? { rotate: [0, -7, 7, 0], duration: 450 } : { translateY: [0, -8, 0], duration: 350 });
+}));
+
+otra.addEventListener('click', () => {
+  cazadas = 0;
+  pistas.forEach((p) => p.classList.remove('cazada', 'inocente'));
+  celdas.forEach((i) => i.classList.remove('llena'));
+  juez.dataset.animo = 'tranquila';
+  dictamen.textContent = 'Llevas 0 de 3.';
+  otra.hidden = true;
+});
+
+// En el cierre, la abeja pequeña recorre su rastro.
+const mosca = document.querySelector('.mosca');
+const cuerpo = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+cuerpo.append(...document.querySelector('.zumbona').cloneNode(true).childNodes);
+cuerpo.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
+mosca.append(cuerpo);
+const mirar = (lado) => cuerpo.setAttribute('transform', `scale(${lado} 1) translate(-50 -48)`);
+mirar(1);
+if (calma) {
+  mosca.setAttribute('transform', 'translate(940 150)');
+} else {
+  let antes = 0;
+  const camino = createMotionPath('.rastro');
+  animate(mosca, {
+    translateX: camino.translateX,
+    translateY: camino.translateY,
+    duration: 7000,
+    loop: true,
+    alternate: true,
+    ease: 'inOutSine',
+    autoplay: onScroll({ target: '.cierre' }),
+    onUpdate: () => {
+      const x = mosca.getCTM()?.e ?? 0;
+      if (Math.abs(x - antes) > 0.5) mirar(x > antes ? 1 : -1);
+      antes = x;
+    },
+  });
+}
 
 if (!calma) {
   const titulo = document.querySelector('.hero h1');

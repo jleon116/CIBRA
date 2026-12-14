@@ -11,6 +11,33 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-cabeza" cx="0.36" cy="0.28" r="0.82">
+        <stop offset="0" stop-color="#c4ffdd"/><stop offset="0.38" stop-color="#63f0a2"/><stop offset="0.82" stop-color="#27bd77"/><stop offset="1" stop-color="#138257"/>
+      </radialGradient>
+      <radialGradient id="g-panza" cx="0.4" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#86ffbc"/><stop offset="1" stop-color="#18975c"/>
+      </radialGradient>
+      <linearGradient id="g-cuerpo" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stop-color="#2d6187"/><stop offset="1" stop-color="#0b2035"/>
+      </linearGradient>
+      <linearGradient id="g-marco" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a6e6cb"/>
+      </linearGradient>
+      <linearGradient id="g-escudo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1d5f72"/><stop offset="1" stop-color="#0a2338"/>
+      </linearGradient>
+      <linearGradient id="g-ala" x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="1" stop-color="#5cee9c" stop-opacity="0.22"/>
+      </linearGradient>
+      <radialGradient id="g-ojo" cx="0.5" cy="0.35" r="0.7">
+        <stop offset="0" stop-color="#1b4568"/><stop offset="1" stop-color="#020a12"/>
+      </radialGradient>
+      <clipPath id="c-panza"><path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z"/></clipPath>
+    </defs>
+  </svg>
+
   <header class="barra">
     <div class="ancho">
       <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="38" height="38"> CIBRA</a>
@@ -26,7 +53,21 @@
 
   <main id="inicio">
     <div class="noche portada">
-      <section class="hero ancho">
+      <svg class="circuitos" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#5cee9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 120 H 90 L 130 160 H 210"/>
+          <path d="M0 560 H 60 L 120 620 H 330 L 360 650 H 460"/>
+          <path d="M40 700 V 640 L 75 605"/>
+          <path d="M1200 90 H 1090 L 1040 140 H 960"/>
+          <path d="M1200 210 H 1150 L 1120 240 V 330"/>
+          <path d="M1200 590 H 1110 L 1060 640 H 900 L 870 670 H 780"/>
+          <path d="M520 0 V 40 L 560 80 H 640"/>
+        </g>
+        <g fill="#5cee9c">
+          <circle cx="210" cy="160" r="6"/><circle cx="460" cy="650" r="6"/><circle cx="75" cy="605" r="6"/><circle cx="960" cy="140" r="6"/><circle cx="1120" cy="330" r="6"/><circle cx="780" cy="670" r="6"/><circle cx="640" cy="80" r="6"/>
+        </g>
+      </svg>
+            <section class="hero ancho">
         <div class="intro">
           <h1>Antes de tocar ese enlace, pregúntale a Cibra</h1>
           <p class="lead">Detecta mensajes que se hacen pasar por Nequi, Daviplata o Bancolombia, revisa tus archivos y avisa si algo raro pasa en tu computador.</p>
@@ -37,70 +78,137 @@
         </div>
 
         <div class="puesto">
-        <svg class="bicho" viewBox="0 0 320 300" role="img" aria-label="La abejita de Cibra, con un escudo">
+        <svg class="bicho" data-animo="tranquila" viewBox="0 0 360 350" role="img" aria-label="La abejita de Cibra, con un escudo y el pulgar arriba">
+          <ellipse class="sombra" cx="182" cy="337" rx="90" ry="9" fill="#000" opacity="0.28"/>
           <g class="cuerpo-entero">
-            <g class="antena antena-izq">
-              <path d="M118 78 C 112 44, 92 30, 76 32" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="74" cy="33" r="13" fill="#2fbf72" stroke="#04131f" stroke-width="6"/>
-            </g>
-            <g class="antena antena-der">
-              <path d="M178 76 C 184 40, 204 24, 222 26" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="224" cy="27" r="13" fill="#2fbf72" stroke="#04131f" stroke-width="6"/>
-            </g>
+            <g class="fondo">
+              <g class="ala ala-izq">
+                <path d="M140 224 C 92 140, 14 138, 12 194 C 12 242, 86 254, 140 234 Z" fill="url(#g-ala)" stroke="#9af7cd" stroke-width="4"/>
+                <path d="M134 228 C 100 196, 62 184, 30 186 M112 214 C 92 220, 70 224, 48 222" fill="none" stroke="#dffdee" stroke-width="2.5" opacity="0.8"/>
+              </g>
+              <g class="ala ala-der">
+                <path d="M224 224 C 272 140, 350 138, 352 194 C 352 242, 278 254, 224 234 Z" fill="url(#g-ala)" stroke="#9af7cd" stroke-width="4"/>
+                <path d="M230 228 C 264 196, 302 184, 334 186 M252 214 C 272 220, 294 224, 316 222" fill="none" stroke="#dffdee" stroke-width="2.5" opacity="0.8"/>
+              </g>
 
-            <!-- abdomen rayado -->
-            <g stroke="#04131f" stroke-width="6">
-              <path d="M112 196 C 70 206, 48 244, 58 282 C 92 290, 128 264, 134 222 Z" fill="#3ee28b"/>
-              <path d="M84 217 C 98 228, 112 232, 131 234 M66 244 C 82 256, 98 260, 120 258" fill="none"/>
+              <!-- abdomen rayado -->
+              <path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z" fill="url(#g-panza)"/>
+              <path d="M118 228 C 118 262, 134 284, 166 292 M80 244 C 80 286, 102 314, 136 322" fill="none" stroke="#0d5a43" stroke-width="17" clip-path="url(#c-panza)"/>
+              <path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z" fill="none" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
             </g>
 
             <!-- piernas y torso -->
-            <g fill="#12354f" stroke="#04131f" stroke-width="6" stroke-linejoin="round">
-              <path d="M126 250 h28 v26 c14 0 22 8 22 17 h-50 z"/>
-              <path d="M178 250 h28 v26 c14 0 22 8 22 17 h-50 z"/>
-              <path d="M118 176 C 108 214, 112 250, 130 262 L 196 262 C 214 248, 216 212, 206 176 Z"/>
-            </g>
-
-            <!-- brazo que saluda -->
-            <g class="brazo">
-              <path d="M204 192 C 232 200, 250 186, 254 164" fill="none" stroke="#04131f" stroke-width="28" stroke-linecap="round"/>
-              <path d="M204 192 C 232 200, 250 186, 254 164" fill="none" stroke="#12354f" stroke-width="17" stroke-linecap="round"/>
-              <path d="M242 164 c-6 -16 2 -26 11 -24 c1 -12 4 -19 11 -17 c6 2 5 11 3 19 c10 4 8 26 -6 30 c-8 2 -16 -2 -19 -8 z" fill="#12354f" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M157 270 L 152 318 M207 270 L 213 318" stroke="#04131f" stroke-width="32" stroke-linecap="round"/>
+            <path d="M157 270 L 152 318 M207 270 L 213 318" stroke="#163a58" stroke-width="20" stroke-linecap="round"/>
+            <g fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6">
+              <ellipse cx="141" cy="324" rx="25" ry="13"/>
+              <ellipse cx="224" cy="324" rx="25" ry="13"/>
+              <path d="M142 200 C 126 238, 130 274, 154 288 L 212 288 C 236 274, 240 238, 222 200 Z"/>
             </g>
 
             <!-- cabeza -->
             <g class="cabeza">
-              <path d="M150 66 C 211 66, 244 96, 244 132 C 244 172, 206 192, 149 192 C 92 192, 56 170, 56 132 C 56 94, 90 66, 150 66 Z" fill="#5cee9c" stroke="#04131f" stroke-width="7"/>
-              <path d="M80 112 C 90 90, 114 80, 138 78" fill="none" stroke="#c9fbe0" stroke-width="9" stroke-linecap="round"/>
-              <g class="ojo">
-                <ellipse cx="112" cy="132" rx="19" ry="23" fill="#04131f"/>
-                <g class="brillo">
-                  <circle cx="119" cy="122" r="8" fill="#fff"/>
-                  <circle cx="108" cy="142" r="4" fill="#fff"/>
+              <g class="antena antena-izq">
+                <path d="M136 72 C 128 36, 106 22, 84 28" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="81" cy="29" r="15" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="6"/>
+                <circle cx="77" cy="24" r="4" fill="#fff"/>
+              </g>
+              <g class="antena antena-der">
+                <path d="M220 72 C 228 36, 250 22, 272 28" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="275" cy="29" r="15" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="6"/>
+                <circle cx="271" cy="24" r="4" fill="#fff"/>
+              </g>
+              <path d="M178 56 C 250 56, 292 94, 292 139 C 292 188, 248 216, 176 216 C 108 216, 64 188, 64 139 C 64 92, 108 56, 178 56 Z" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="7"/>
+              <path d="M90 118 C 100 92, 128 76, 160 73" fill="none" stroke="#eafff3" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="85" cy="136" r="5" fill="#eafff3"/>
+              <path d="M118 204 C 160 216, 216 214, 252 198" fill="none" stroke="#a9ffd0" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+              <g class="cara">
+                <ellipse cx="100" cy="174" rx="15" ry="9" fill="#ff8d9d" opacity="0.55"/>
+                <ellipse cx="258" cy="174" rx="15" ry="9" fill="#ff8d9d" opacity="0.55"/>
+                <g class="gesto gesto-tranquila">
+                  <g class="ojo">
+                  <ellipse cx="132" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="140" cy="131" r="9" fill="#fff"/>
+                    <circle cx="126" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <path d="M205 146 Q 226 124 247 143 M244 140 l 9 -6" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M154 172 Q 179 179 204 170 Q 198 200 178 200 Q 160 198 154 172 Z" fill="#04131f" stroke="#04131f" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="180" cy="192" rx="12" ry="6" fill="#ff7d95"/>
+                </g>
+                <g class="gesto gesto-alerta">
+                  <g class="ojo">
+                  <ellipse cx="132" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="140" cy="131" r="9" fill="#fff"/>
+                    <circle cx="126" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <g class="ojo">
+                  <ellipse cx="226" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="234" cy="131" r="9" fill="#fff"/>
+                    <circle cx="220" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <path d="M108 112 L 150 98 M250 112 L 208 98" stroke="#04131f" stroke-width="8" stroke-linecap="round"/>
+                  <ellipse cx="179" cy="189" rx="11" ry="14" fill="#04131f"/>
+                </g>
+                <g class="gesto gesto-feliz">
+                  <path d="M111 146 Q 132 118 153 146" fill="none" stroke="#04131f" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M205 146 Q 226 118 247 146" fill="none" stroke="#04131f" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M148 168 Q 179 176 210 168 Q 204 208 179 208 Q 154 208 148 168 Z" fill="#04131f" stroke="#04131f" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="179" cy="198" rx="16" ry="8" fill="#ff7d95"/>
                 </g>
               </g>
-              <path class="guino" d="M205 120 C 190 126, 182 130, 176 134 C 186 137, 196 140, 205 146" fill="none" stroke="#04131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M130 162 Q 148 182 168 161" fill="none" stroke="#04131f" stroke-width="7" stroke-linecap="round"/>
-              <ellipse cx="86" cy="164" rx="12" ry="7" fill="#2fbf72"/>
-              <ellipse cx="214" cy="164" rx="12" ry="7" fill="#2fbf72"/>
             </g>
 
-            <!-- escudo -->
-            <g class="escudo">
-              <path d="M174 172 C 196 188, 220 192, 238 192 C 240 240, 220 274, 174 292 C 128 274, 108 240, 110 192 C 128 192, 152 188, 174 172 Z" fill="#dffdee" stroke="#04131f" stroke-width="7" stroke-linejoin="round"/>
-              <path d="M174 188 C 190 198, 208 204, 223 205 C 222 240, 206 263, 174 277 C 142 263, 126 240, 125 205 C 140 204, 158 198, 174 188 Z" fill="#12354f"/>
-              <path d="M174 188 C 190 198, 208 204, 223 205 C 222 240, 206 263, 174 277 Z" fill="#17604f"/>
-              <g stroke="#5cee9c" stroke-width="5" stroke-linecap="round" fill="none">
-                <path d="M166 214 l-9 -10 M182 214 l9 -10 M160 226 l-14 -5 M188 226 l14 -5 M160 238 l-16 4 M188 238 l16 4 M164 248 l-10 13 M184 248 l10 13"/>
+            <g class="frente">
+              <!-- escudo -->
+              <g class="escudo">
+                <path d="M182 210 C 202 224, 224 230, 242 230 C 243 268, 224 294, 182 312 C 140 294, 121 268, 122 230 C 140 230, 162 224, 182 210 Z" fill="url(#g-marco)" stroke="#04131f" stroke-width="7" stroke-linejoin="round"/>
+                <path d="M182 224 C 198 234, 213 239, 229 240 C 228 266, 213 285, 182 299 C 151 285, 136 266, 135 240 C 151 239, 166 234, 182 224 Z" fill="url(#g-escudo)"/>
+                <path d="M182 224 C 198 234, 213 239, 229 240 C 228 266, 213 285, 182 299 Z" fill="#5cee9c" opacity="0.16"/>
+                <path d="M174 247 l-9 -9 M190 247 l9 -9 M170 259 l-15 -4 M194 259 l15 -4 M170 270 l-15 5 M194 270 l15 5 M175 278 l-8 11 M189 278 l8 11" fill="none" stroke="#5cee9c" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="182" cy="265" rx="15" ry="20" fill="#5cee9c"/>
+                <circle cx="182" cy="243" r="8" fill="#5cee9c"/>
+                <path d="M182 253 v30" stroke="#0a2338" stroke-width="3"/>
               </g>
-              <ellipse cx="174" cy="238" rx="17" ry="22" fill="#5cee9c"/>
-              <circle cx="174" cy="214" r="9" fill="#5cee9c"/>
-              <path d="M174 226 v32" stroke="#12354f" stroke-width="3"/>
+
+              <!-- mano que sostiene el escudo -->
+              <path d="M146 232 C 130 232, 120 242, 120 254" fill="none" stroke="#04131f" stroke-width="26" stroke-linecap="round"/>
+              <path d="M146 232 C 130 232, 120 242, 120 254" fill="none" stroke="#1d4668" stroke-width="15" stroke-linecap="round"/>
+              <ellipse cx="124" cy="258" rx="14" ry="17" fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6"/>
+              <path d="M126 252 h10 M126 263 h10" stroke="#04131f" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- pulgar arriba -->
+              <g class="brazo">
+                <path d="M224 236 C 254 250, 286 240, 296 212" fill="none" stroke="#04131f" stroke-width="30" stroke-linecap="round"/>
+                <path d="M224 236 C 254 250, 286 240, 296 212" fill="none" stroke="#1d4668" stroke-width="19" stroke-linecap="round"/>
+                <path d="M278 204 C 274 188, 282 180, 292 180 L 290 160 C 290 146, 310 146, 310 160 L 308 178 C 324 178, 330 187, 325 194 C 331 199, 329 208, 322 209 C 325 217, 320 224, 312 224 L 294 224 C 284 224, 280 216, 278 204 Z" fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M307 194 h17 M306 209 h16" stroke="#04131f" stroke-width="4" stroke-linecap="round"/>
+                <path d="M296 160 v12" stroke="#7fb0d0" stroke-width="4" stroke-linecap="round"/>
+              </g>
             </g>
           </g>
+          <path class="corazon" d="M322 106 c -6 -12 -24 -6 -18 8 c 4 9 18 16 18 16 c 0 0 14 -7 18 -16 c 6 -14 -12 -20 -18 -8 z" fill="none" stroke="#5cee9c" stroke-width="5" stroke-linejoin="round"/>
         </svg>
 
         <div class="revision">
+          <span class="vuela" aria-hidden="true">
+            <svg class="zumbona" viewBox="0 0 100 84" focusable="false">
+              <ellipse class="ala" cx="34" cy="24" rx="13" ry="23" transform="rotate(-32 34 24)" fill="url(#g-ala)" stroke="#2fbf72" stroke-width="3"/>
+              <ellipse class="ala" cx="54" cy="21" rx="12" ry="21" transform="rotate(8 54 21)" fill="url(#g-ala)" stroke="#2fbf72" stroke-width="3"/>
+              <path d="M68 24 C 66 10, 58 6, 52 8 M80 26 C 84 12, 90 10, 95 12" fill="none" stroke="#04131f" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="34" cy="55" rx="27" ry="21" fill="url(#g-panza)" stroke="#04131f" stroke-width="4"/>
+              <path d="M24 37 C 19 48, 19 62, 24 73 M40 36 C 35 48, 35 62, 40 74" fill="none" stroke="#0d5a43" stroke-width="7"/>
+              <circle cx="68" cy="47" r="24" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="4"/>
+              <ellipse cx="73" cy="44" rx="6" ry="8" fill="#04131f"/>
+              <circle cx="75" cy="41" r="2.6" fill="#fff"/>
+              <path d="M66 58 Q 74 65 82 56" fill="none" stroke="#04131f" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
           <div class="casos" role="group" aria-label="Elige un mensaje de ejemplo" hidden>
             <button type="button" data-caso="0" aria-pressed="true">Cuenta bloqueada</button>
             <button type="button" data-caso="1" aria-pressed="false">Premio</button>
@@ -133,7 +241,6 @@
             </article>
           </div>
         </div>
-        <p class="aclaracion">Mensajes de ejemplo, inventados.</p>
       </div>
       </section>
     </div>
@@ -190,8 +297,22 @@
               <p class="opciones"><span>Cancelar</span><span class="si">Poner en cuarentena</span></p>
             </div>
           </div>
-          <figcaption>Ilustración de la app.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="noche reto" hidden>
+      <div class="ancho">
+        <div class="arbitro">
+          <h2>Ahora tú: caza las tres trampas</h2>
+          <p>Toca las partes del mensaje que te den mala espina.</p>
+        </div>
+        <div class="juego inclinable">
+          <p class="carta"><button type="button" class="pista" data-trampa="0" data-dice="Un saludo no dice nada. Los estafadores también son amables.">Hola, buenas tardes.</button> Le escribe su banco. <button type="button" class="pista" data-trampa="0" data-dice="Un banco sí puede avisarte de un ingreso, por eso este susto funciona. Mira lo que piden después.">Vimos un ingreso extraño.</button> <button type="button" class="pista" data-trampa="1" data-dice="Trampa: el afán es para que respondas sin pensar.">Su cuenta se cierra en 30 minutos.</button> Responda con su <button type="button" class="pista" data-trampa="1" data-dice="Trampa: nadie debe pedirte esa clave. Con ella entran a tu plata.">clave dinámica</button> o entre a <button type="button" class="pista" data-trampa="1" data-dice="Trampa: esa no es la dirección del banco. Escríbela tú o usa la app.">banco-ayuda.example</button>. <button type="button" class="pista" data-trampa="0" data-dice="Es una despedida corriente.">Quedamos atentos.</button></p>
+          <p class="celdas" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="dictamen" aria-live="polite">Llevas 0 de 3.</p>
+          <button type="button" class="otra" hidden>Jugar otra vez</button>
+        </div>
       </div>
     </section>
 
@@ -209,7 +330,7 @@
     <section id="planes" class="ancho">
       <h2>Planes</h2>
       <div class="planes">
-        <article>
+        <article class="inclinable">
           <h3>CIBRA Free</h3>
           <p class="precio">$ 0 <span>COP al mes</span></p>
           <ul>
@@ -219,7 +340,7 @@
             <li>Con publicidad</li>
           </ul>
         </article>
-        <article>
+        <article class="inclinable">
           <h3>CIBRA Plus</h3>
           <p class="precio">$ 9.900 <span>COP al mes</span></p>
           <ul>
@@ -228,7 +349,7 @@
             <li>Verificaciones prioritarias</li>
           </ul>
         </article>
-        <article class="total">
+        <article class="total inclinable">
           <h3>CIBRA Total</h3>
           <p class="precio">$ 19.900 <span>COP al mes</span></p>
           <ul>
@@ -257,6 +378,10 @@
 
     <section class="noche cierre">
       <div class="ancho">
+        <svg class="vuelo" viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
+          <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" opacity="0.65"/>
+          <g class="mosca"></g>
+        </svg>
         <h2>Deja que la abejita mire primero</h2>
         <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
       </div>
