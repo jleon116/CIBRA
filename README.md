@@ -7,8 +7,10 @@ Antivirus y ciberprotección hecho en Colombia. MVP académico, Fase 1: escritor
 | Paso | Contenido | Estado |
 |---|---|---|
 | 1 | Monorepo, esquema Supabase con RLS, contrato compartido | Hecho |
-| 2 | Worker de Cloudflare (reputación, plan, secretos) | Hecho, falta desplegar |
-| 3 | App de escritorio, GitHub Actions y landing | Hecho, falta publicar el primer Release |
+| 2 | Worker de Cloudflare (reputación, plan, secretos) | Desplegado |
+| 3 | App de escritorio, GitHub Actions y landing | Publicado (v0.1.0) |
+
+**Descarga:** https://cibra.cibra-worker.workers.dev
 
 ## Estructura
 
