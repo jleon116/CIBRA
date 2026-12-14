@@ -1,3 +1,5 @@
+mod protection;
+
 use cibra_scanner as scanner;
 use serde::Serialize;
 use std::path::PathBuf;
@@ -19,7 +21,7 @@ struct DeviceInfo {
 }
 
 #[tauri::command]
-async fn scan_path(app: AppHandle, state: State<'_, ScanState>, path: String) -> Result<scanner::Summary, String> {
+async fn scan_path(app: AppHandle, state: State<'_, ScanState>, edr: State<'_, protection::Protection>, path: String) -> Result<scanner::Summary, String> {
     let root = PathBuf::from(path);
     if !root.exists() {
         return Err("No encontramos ese archivo o carpeta.".into());
@@ -36,7 +38,12 @@ async fn scan_path(app: AppHandle, state: State<'_, ScanState>, path: String) ->
     })
     .await;
     state.running.store(false, Ordering::SeqCst);
-    result.map_err(|_| "El escaneo se interrumpió.".into())
+    let summary: scanner::Summary = result.map_err(|_| "El escaneo se interrumpió.".to_string())?;
+    // Lo encontrado se puede poner en cuarentena (incluye lo que la nube confirme después).
+    for path in summary.findings.iter().map(|f| &f.path).chain(summary.candidates.iter().map(|c| &c.path)) {
+        edr.flagged.add_path(path);
+    }
+    Ok(summary)
 }
 
 #[tauri::command]
@@ -84,7 +91,13 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
         .manage(ScanState::default())
-        .invoke_handler(tauri::generate_handler![scan_path, cancel_scan, eicar_self_test, create_samples, save_export, device_info])
+        .manage(protection::Protection::default())
+        .invoke_handler(tauri::generate_handler![
+            scan_path, cancel_scan, eicar_self_test, create_samples, save_export, device_info,
+            protection::edr_start, protection::edr_stop, protection::edr_terminate,
+            protection::quarantine_file, protection::quarantine_list, protection::quarantine_restore,
+            protection::simulate_attack
+        ])
         .run(tauri::generate_context!())
         .expect("no se pudo iniciar Cibra");
 }

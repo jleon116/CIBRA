@@ -2,6 +2,7 @@
 import { anonymizeUrl, sha256Hex, type CheckResponse, type Entitlements, type HashCheckResponse } from '@cibra/shared';
 import { createClient } from '@supabase/supabase-js';
 import { deviceInfo, inApp, type Finding, type ScanSummary } from './native.ts';
+import { reportEvents } from './telemetry.ts';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -40,14 +41,14 @@ export function explain(error: unknown): string {
   return raw || 'Algo salió mal. Inténtalo de nuevo.';
 }
 
-async function api<T>(path: string, body: unknown): Promise<T | null> {
+export async function api<T>(path: string, body?: unknown): Promise<T | null> {
   if (!apiUrl) return null;
   const token = (await supabase?.auth.getSession())?.data.session?.access_token;
   const send = (auth?: string) =>
     fetch(`${apiUrl}${path}`, {
-      method: 'POST',
+      method: body === undefined ? 'GET' : 'POST',
       headers: { 'content-type': 'application/json', ...(auth ? { authorization: `Bearer ${auth}` } : {}) },
-      body: JSON.stringify(body),
+      body: body === undefined ? undefined : JSON.stringify(body),
       signal: AbortSignal.timeout(5000),
     });
   try {
@@ -58,6 +59,10 @@ async function api<T>(path: string, body: unknown): Promise<T | null> {
     return null; // sin internet quedan las reglas locales
   }
 }
+
+export const apiGet = <T>(path: string) => api<T>(path);
+export const setIncidentStatus = async (id: string, status: string) =>
+  Boolean(await api(`/v1/incidents/${id}/status`, { status }));
 
 export const remoteCheckUrl = (anonymized: string) => api<CheckResponse>('/v1/check/url', { url: anonymized });
 
@@ -90,7 +95,7 @@ export const lastScan = (): LastScan | null => JSON.parse(localStorage.getItem('
 export const protectionStatus = (scan: LastScan | null) =>
   !scan ? 'unknown' : scan.malicious ? 'at_risk' : scan.suspicious ? 'attention' : 'protected';
 
-async function userId(): Promise<string | null> {
+export async function userId(): Promise<string | null> {
   return (await supabase?.auth.getSession())?.data.session?.user.id ?? null;
 }
 
@@ -128,6 +133,10 @@ export async function recordScan(summary: ScanSummary, type: 'file' | 'folder') 
     suspicious: summary.findings.filter((f) => f.severity === 'suspicious').length,
   } satisfies LastScan));
 
+  void reportEvents(summary.findings.slice(0, 20).map((f) => ({
+    rule: f.severity === 'malicious' ? 'FILE_MALICIOUS' : 'FILE_SUSPICIOUS', sha256: f.sha256,
+  })));
+
   const device = await syncDevice();
   if (!supabase || !device) return;
   await supabase.from('scan_events').insert({
@@ -147,7 +156,9 @@ export async function recordScan(summary: ScanSummary, type: 'file' | 'folder') 
 export async function recordLink(link: string, verdict: 'suspicious' | 'malicious') {
   const target = anonymizeUrl(link);
   if (!supabase || !target || !(await userId())) return;
+  const url_hash = await sha256Hex(target.url);
+  void reportEvents([{ rule: verdict === 'malicious' ? 'LINK_MALICIOUS' : 'LINK_SUSPICIOUS', domain: target.domain, url_hash }]);
   await supabase.from('detections').insert({
-    kind: 'url', url_hash: await sha256Hex(target.url), domain: target.domain, verdict, rule_code: 'LINK',
+    kind: 'url', url_hash, domain: target.domain, verdict, rule_code: 'LINK',
   });
 }

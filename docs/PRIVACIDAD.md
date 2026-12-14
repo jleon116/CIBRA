@@ -3,7 +3,7 @@
 > Borrador para un proyecto académico, no es asesoría legal. Antes de publicarlo completa
 > **[responsable]**, **[correo de contacto]** y revísalo frente a la Ley 1581 de 2012 y sus decretos.
 
-**Versión:** 1.0 · **Responsable:** [responsable] · **Contacto:** [correo de contacto]
+**Versión:** 2026-12 · **Responsable:** [responsable] · **Contacto:** [correo de contacto]
 
 ## Qué se trata y para qué
 
@@ -16,6 +16,7 @@
 | Hash de programas y scripts escaneados (no se guarda en tu cuenta) | Saber si son una amenaza |
 | URL anonimizada o hash que consultas | Saber si es una amenaza |
 | Progreso de la trivia | Entregar beneficios |
+| Alertas de seguridad (solo si lo autorizas): tipo, hora, hash, dominio, tipo de carpeta y acción tomada | Línea de tiempo de incidentes |
 
 **Nunca** se suben archivos, nombres ni rutas de archivos. Antes de enviar un enlace se le quitan
 usuario, contraseña, parámetros y fragmento, y se ocultan números largos, correos y códigos de la ruta.
@@ -23,6 +24,16 @@ La anonimización es automática y puede no reconocer todo dato personal que ven
 
 Si activas el **Escudo de enlaces**, Cibra lee lo que copias mientras está abierto. El texto se revisa
 en tu equipo; a la nube solo van los enlaces, ya anonimizados. Puedes apagarlo cuando quieras.
+
+## Protección en tiempo real
+
+La vigilancia se activa a mano. Revisa en tu equipo los cambios de archivos en Documentos, Escritorio,
+Imágenes y Descargas, los programas en ejecución y lo que arranca con el sistema, y deja un archivo
+señuelo oculto en esas carpetas. Los nombres, las rutas y la lista de procesos **no salen del equipo**.
+
+Guardar las alertas en la nube es opcional y está apagado hasta que lo autorices en **Incidentes**.
+Esos datos van asociados a tu cuenta, así que son datos personales (no son anónimos). Se borran a los
+90 días. Al retirar el permiso se dejan de enviar; lo ya guardado se borra con tu cuenta o al vencer.
 
 ## Proveedores
 
@@ -33,6 +44,11 @@ Supabase (base de datos y cuentas) y Cloudflare (API y web) pueden procesar dato
 
 Al aceptar una invitación autorizas que el titular vea tu nombre, tus equipos y su estado de
 protección. No ve tu historial, tus detecciones ni tus enlaces. Puedes salir cuando quieras.
+
+Aparte, puedes autorizar **Compartirlas con mi grupo**. Entonces, cuando una señal tuya coincide con la
+de otra persona que también autorizó (el mismo archivo o dominio, o cifrado en varios equipos), el
+titular ve ese incidente con tu nombre, el de tu equipo, la hora, el hash o dominio y la acción tomada.
+Puedes retirarlo en cualquier momento y deja de mostrarse.
 
 ## Tus derechos (ARCO)
 

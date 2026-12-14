@@ -1,6 +1,6 @@
 // API de Cibra. Recibe solo URLs anonimizadas y hashes: nunca archivos.
 import {
-  analyzeUrl, anonymizeUrl, officialBrand, sha256Hex,
+  analyzeUrl, anonymizeUrl, officialBrand, parseEvent, sha256Hex, MAX_EVENTS, RULES, UUID,
   type CheckResponse, type Entitlements,
 } from '@cibra/shared';
 
@@ -37,6 +37,7 @@ interface Caller {
 }
 
 const MAX_BODY = 8 * 1024;
+const MAX_EVENTS_BODY = 32 * 1024;
 const MAX_HASHES = 50;
 const SHA256 = /^[0-9a-f]{64}$/;
 
@@ -94,9 +95,9 @@ async function authorize(request: Request, env: Env): Promise<Caller> {
   return caller;
 }
 
-async function readJson(request: Request): Promise<Record<string, unknown>> {
+async function readJson(request: Request, limit = MAX_BODY): Promise<Record<string, unknown>> {
   const text = await request.text();
-  if (text.length > MAX_BODY) throw new HttpError(413, 'body_too_large');
+  if (text.length > limit) throw new HttpError(413, 'body_too_large');
   try {
     const body = JSON.parse(text);
     if (body && typeof body === 'object') return body as Record<string, unknown>;
@@ -213,6 +214,55 @@ function raiseAlert(env: Env, ctx: Ctx, caller: Caller, title: string, detail: s
   }).catch(() => {}));
 }
 
+const DATABASE_ERRORS: Record<string, number> = {
+  consent_required: 403,
+  device_not_found: 404,
+  too_many_events: 429,
+};
+
+async function rpc(env: Env, name: string, args: unknown, headers: Record<string, string>): Promise<unknown> {
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { ...headers, 'content-type': 'application/json' },
+    body: JSON.stringify(args),
+  });
+  if (res.ok) return res.json();
+  const message = ((await res.json().catch(() => null)) as { message?: string } | null)?.message ?? '';
+  const known = Object.entries(DATABASE_ERRORS).find(([code]) => message.includes(code));
+  if (known) throw new HttpError(known[1], known[0]);
+  throw new HttpError(503, 'database_unavailable');
+}
+
+/** Exige sesión. Las lecturas van con el token de la persona: la base de datos decide qué ve. */
+async function requireSession(request: Request, env: Env) {
+  const caller = await authorize(request, env);
+  if (!caller.userId) throw new HttpError(401, 'invalid_session');
+  return {
+    userId: caller.userId,
+    asUser: { apikey: env.SUPABASE_PUBLISHABLE_KEY!, authorization: request.headers.get('authorization')! },
+  };
+}
+
+/** Telemetría EDR/red: valida, deriva la gravedad de la regla y la base de datos correlaciona. */
+async function ingest(request: Request, env: Env) {
+  const { userId } = await requireSession(request, env);
+  if (!hasDatabase(env)) throw new HttpError(503, 'database_unavailable');
+  const body = await readJson(request, MAX_EVENTS_BODY);
+  if (typeof body.device_id !== 'string' || !UUID.test(body.device_id)) throw new HttpError(400, 'invalid_device');
+  if (!Array.isArray(body.events) || body.events.length === 0 || body.events.length > MAX_EVENTS) {
+    throw new HttpError(400, 'invalid_events');
+  }
+  const events = body.events.map((input) => {
+    const event = parseEvent(input);
+    if (!event) throw new HttpError(400, 'invalid_events');
+    const { type, severity } = RULES[event.rule];
+    return { ...event, event_type: type, severity };
+  });
+  const key = env.SUPABASE_SECRET_KEY!;
+  return rpc(env, 'ingest_events', { p_user: userId, p_device: body.device_id, p_events: events },
+    { apikey: key, ...(key.startsWith('sb_') ? {} : { authorization: `Bearer ${key}` }) });
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
@@ -241,6 +291,24 @@ export default {
         const bad = Object.values(results).filter((r) => r.verdict === 'malicious').length;
         if (bad) raiseAlert(env, ctx, caller, 'Archivo peligroso detectado', `Coincidencias: ${bad}`);
         return json({ results });
+      }
+      if (request.method === 'POST' && pathname === '/v1/events') {
+        return json(await ingest(request, env));
+      }
+      if (request.method === 'GET' && pathname === '/v1/incidents') {
+        const { asUser } = await requireSession(request, env);
+        return json(await rpc(env, 'get_incidents', {}, asUser));
+      }
+      const status = pathname.match(/^\/v1\/incidents\/([^/]+)\/status$/);
+      if (request.method === 'POST' && status) {
+        const { asUser } = await requireSession(request, env);
+        const next = (await readJson(request)).status;
+        if (!UUID.test(status[1]) || !['open', 'acknowledged', 'resolved'].includes(next as string)) {
+          throw new HttpError(400, 'invalid_status');
+        }
+        const updated = await rpc(env, 'set_incident_status', { p_id: status[1], p_status: next }, asUser);
+        if (!updated) throw new HttpError(404, 'not_found');
+        return json({ ok: true });
       }
       return json({ error: 'not_found' }, 404);
     } catch (error) {

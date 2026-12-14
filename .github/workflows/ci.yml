@@ -1,0 +1,53 @@
+# Pruebas en cada push. Lo específico de Windows solo se puede comprobar aquí.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build -w @cibra/desktop
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pruebas del motor y del EDR
+        run: cargo test --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner -p cibra-edr
+      - name: Compilar la app
+        run: npm run tauri -w @cibra/desktop -- build --no-bundle
+      - name: Análisis estático
+        run: cargo clippy --locked --manifest-path desktop/src-tauri/Cargo.toml --workspace --all-targets -- -D warnings
+      - name: La app abre y se mantiene abierta
+        shell: pwsh
+        run: |
+          $app = Start-Process desktop/src-tauri/target/release/cibra.exe -PassThru
+          Start-Sleep -Seconds 20
+          if ($app.HasExited) { throw "La app se cerró sola (código $($app.ExitCode))" }
+          Stop-Process -Id $app.Id
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo check --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner -p cibra-edr

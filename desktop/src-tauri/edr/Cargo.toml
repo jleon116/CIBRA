@@ -1,0 +1,15 @@
+[package]
+name = "cibra-edr"
+version = "0.2.0"
+edition = "2021"
+description = "Detección por comportamiento y respuesta local de Cibra (sin dependencias de interfaz)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+notify = "9"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"

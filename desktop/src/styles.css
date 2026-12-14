@@ -99,3 +99,11 @@ form.stack label:not(.switch) { font-weight: 700; margin-top: 0.4rem; }
 .weave.busy .mark { display: none; }
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .weave.busy .turn { animation: none; } }
+
+.badge { background: var(--aji); color: var(--blanco); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.5rem; font-size: 0.8rem; font-weight: 700; }
+.verdict .buttons { margin-top: 0.6rem; }
+.confirm { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.timeline { list-style: none; margin: 0.6rem 0; padding: 0; border-left: 3px solid var(--cana); }
+.timeline li { display: flex; gap: 0.75rem; padding: 0.35rem 0 0.35rem 0.75rem; }
+.timeline time { flex: none; min-width: 6.5rem; font-variant-numeric: tabular-nums; }
+.timeline small { display: block; }

@@ -26,7 +26,7 @@ function setup({ threats = [] as object[], plan = 'free', down = false, database
   globalThis.fetch = (async (url: string, init?: RequestInit) => {
     calls.push({ url: String(url), init });
     if (down) return new Response('', { status: 500 });
-    if (String(url).includes('/rpc/')) {
+    if (String(url).includes('/rpc/get_my_entitlements')) {
       const ok = (init?.headers as Record<string, string>).authorization === `Bearer ${token}`;
       const premium = plan !== 'free';
       return ok ? Response.json({ plan, priority_checks: premium, extended_alerts: premium }) : new Response('', { status: 401 });
@@ -103,4 +103,47 @@ test('solo Plus y Total generan alertas', async () => {
 
 test('límite de peticiones', async () => {
   assert.equal((await setup({ limited: true }).call('/v1/check/url', { url: 'https://a.example' })).status, 429);
+});
+
+const DEVICE = '11111111-1111-4111-8111-111111111111';
+const event = (extra: object = {}) => ({
+  event_uid: '22222222-2222-4222-8222-222222222222', rule: 'RANSOM_ENCRYPT', occurred_at: '2026-12-13T10:00:00Z', ...extra,
+});
+
+test('eventos: exige sesión y la gravedad sale de la regla, no del cliente', async () => {
+  const { call, calls } = setup();
+  assert.equal((await call('/v1/events', { device_id: DEVICE, events: [event()] })).status, 401);
+  const sent = event({ severity: 'low', event_type: 'x', path: 'C:/Users/juan/secreto.docx', domain: 'no-va.example' });
+  assert.equal((await call('/v1/events', { device_id: DEVICE, events: [sent] }, token)).status, 200);
+  const rpcCall = calls.find((c) => c.url.endsWith('/rpc/ingest_events'))!;
+  const body = JSON.parse(rpcCall.init!.body as string);
+  assert.equal(body.p_user, 'user-1');
+  assert.deepEqual(body.p_events[0], {
+    event_uid: '22222222-2222-4222-8222-222222222222', rule: 'RANSOM_ENCRYPT', action: 'none',
+    occurred_at: '2026-12-13T10:00:00.000Z', event_type: 'ransomware_activity', severity: 'critical',
+  });
+  assert.doesNotMatch(rpcCall.init!.body as string, /secreto|no-va/);
+  assert.equal((rpcCall.init!.headers as Record<string, string>).apikey, 'sb_secret_test');
+});
+
+test('eventos: rechaza lo que no cumple el formato', async () => {
+  const { call } = setup();
+  const bad = [
+    { device_id: 'x', events: [event()] },
+    { device_id: DEVICE, events: [] },
+    { device_id: DEVICE, events: Array(51).fill(event()) },
+    ...[{ rule: 'INVENTADA' }, { rule: 'toString' }, { sha256: 'abc' }, { event_uid: '1' }, { action: 'borrar' }, { location: 'C:/x' }]
+      .map((extra) => ({ device_id: DEVICE, events: [event(extra)] })),
+  ];
+  for (const body of bad) assert.equal((await call('/v1/events', body, token)).status, 400, JSON.stringify(body).slice(0, 80));
+});
+
+test('incidentes: se leen con el token de la persona y se valida el estado', async () => {
+  const { call, calls } = setup();
+  assert.equal((await call('/v1/incidents')).status, 401);
+  assert.equal((await call('/v1/incidents', undefined, token)).status, 200);
+  const read = calls.find((c) => c.url.endsWith('/rpc/get_incidents'))!;
+  assert.equal((read.init!.headers as Record<string, string>).authorization, `Bearer ${token}`);
+  assert.equal((await call(`/v1/incidents/${DEVICE}/status`, { status: 'borrado' }, token)).status, 400);
+  assert.equal((await call('/v1/incidents/1;drop/status', { status: 'resolved' }, token)).status, 400);
 });

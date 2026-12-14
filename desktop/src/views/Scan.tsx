@@ -1,11 +1,13 @@
 import { open } from '@tauri-apps/plugin-dialog';
 import { useEffect, useState } from 'react';
+import { Confirm } from '../components/Confirm.tsx';
 import { Weave } from '../components/Weave.tsx';
 import { explain, recordScan, remoteCheckFiles } from '../lib/cloud.ts';
 import {
   cancelScan, createSamples, eicarSelfTest, inApp, onScanProgress, scanPath,
   type Finding, type Progress, type ScanSummary,
 } from '../lib/native.ts';
+import { quarantineFile } from '../lib/edr.ts';
 
 export function Scan() {
   const [busy, setBusy] = useState(false);
@@ -105,9 +107,24 @@ export function Scan() {
               <p>{f.message}</p>
               <p className="path">{f.path}</p>
               <p className="path muted">SHA-256: {f.sha256}</p>
+              {!demo && (
+                <Confirm
+                  label="Poner en cuarentena"
+                  question="El archivo se mueve y deja de poder ejecutarse. Puedes restaurarlo desde Protección."
+                  onConfirm={async () => {
+                    try {
+                      await quarantineFile(f.path);
+                      setSummary((s) => s && { ...s, findings: s.findings.filter((other) => other.path !== f.path) });
+                      setNote(`En cuarentena: ${f.path}`);
+                    } catch (e) {
+                      setNote(explain(e));
+                    }
+                  }}
+                />
+              )}
             </article>
           ))}
-          {findings.length > 0 && !demo && <p>Cibra no borra nada. Si no reconoces un archivo, no lo abras y elimínalo tú.</p>}
+          {findings.length > 0 && !demo && <p>Cibra no borra nada. Si no reconoces un archivo, no lo abras: ponlo en cuarentena.</p>}
         </section>
       )}
 

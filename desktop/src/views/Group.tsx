@@ -125,7 +125,7 @@ export function Group({ userId, entitlements, onChange, onAccount }: {
       {groups.filter((g) => g.owner_id !== userId).map((g) => (
         <section key={g.id}>
           <h2>Haces parte de {g.name}</h2>
-          <p>Quien administra el grupo ve el estado de tus equipos, no tu historial.</p>
+          <p>Quien administra el grupo ve el estado de tus equipos. Tus incidentes solo si lo autorizas en Incidentes.</p>
           <button className="quiet" onClick={() => remove(g.id, userId)}>Salir del grupo</button>
         </section>
       ))}

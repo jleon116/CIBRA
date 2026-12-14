@@ -2,16 +2,19 @@ import type { Entitlements } from '@cibra/shared';
 import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
 import { FREE, supabase, syncDevice } from './lib/cloud.ts';
+import { useEdr } from './lib/edr.ts';
 import { inApp } from './lib/native.ts';
 import type { CheckResult } from './lib/shield.ts';
 import { watchClipboard } from './lib/watcher.ts';
 import { Account } from './views/Account.tsx';
 import { Group } from './views/Group.tsx';
 import { Home } from './views/Home.tsx';
+import { Incidents } from './views/Incidents.tsx';
 import { Learn } from './views/Learn.tsx';
+import { Protection } from './views/Protection.tsx';
 import { Scan } from './views/Scan.tsx';
 
-const VIEWS = { home: 'Inicio', scan: 'Escanear', learn: 'Aprender', group: 'Mi grupo', account: 'Cuenta' };
+const VIEWS = { home: 'Inicio', scan: 'Escanear', protection: 'Protección', incidents: 'Incidentes', learn: 'Aprender', group: 'Mi grupo', account: 'Cuenta' };
 type View = keyof typeof VIEWS;
 const PLAN_NAMES = { free: 'CIBRA Free', plus: 'CIBRA Plus', total: 'CIBRA Total' };
 
@@ -22,6 +25,8 @@ export function App() {
   const [shield, setShield] = useState(() => localStorage.getItem('cibra.shield') === 'on');
   const [threat, setThreat] = useState<CheckResult | null>(null);
   const userId = session?.user.id ?? null;
+  const edr = useEdr();
+  const urgent = edr.alerts.filter((a) => (a.severity === 'critical' || a.severity === 'high') && !a.done.length).length;
 
   useEffect(() => {
     if (!supabase) return;
@@ -56,7 +61,9 @@ export function App() {
       <nav>
         <p className="brand">Cibra</p>
         {(Object.keys(VIEWS) as View[]).map((key) => (
-          <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>{VIEWS[key]}</button>
+          <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>
+            {VIEWS[key]}{key === 'protection' && urgent > 0 && <span className="badge">{urgent}</span>}
+          </button>
         ))}
         <div className="bottom">
           {entitlements.shows_ads && (
@@ -75,6 +82,8 @@ export function App() {
         {view === 'home' && (
           <Home entitlements={entitlements} shield={shield} onShield={setShield} threat={threat} onScan={() => setView('scan')} />
         )}
+        {view === 'protection' && <Protection edr={edr} />}
+        {view === 'incidents' && <Incidents userId={userId} onAccount={account} />}
         {view === 'learn' && <Learn signedIn={Boolean(userId)} onReward={refresh} onAccount={account} />}
         {view === 'group' && <Group userId={userId} entitlements={entitlements} onChange={refresh} onAccount={account} />}
         {view === 'account' && (

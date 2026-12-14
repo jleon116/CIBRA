@@ -10,6 +10,9 @@ Antivirus y ciberprotección hecho en Colombia. MVP académico, Fase 1: escritor
 | 2 | Worker de Cloudflare (reputación, plan, secretos) | Desplegado |
 | 3 | App de escritorio, GitHub Actions y landing | Publicado (v0.1.0) |
 
+**EDR y XDR:** vigilancia por comportamiento, cuarentena e incidentes correlacionados
+(ver [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md#edr-y-xdr)).
+
 **Descarga:** https://cibra.cibra-worker.workers.dev
 
 ## Estructura

@@ -76,7 +76,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run tauri -w @cibra/desktop -- build --bundles nsis,msi
-      - run: cargo test --release --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner
+      - run: cargo test --release --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner -p cibra-edr
       - name: Subir instaladores
         shell: bash
         env:
