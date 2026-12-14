@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cibra: protección contra virus y estafas, hecha en Colombia</title>
   <meta name="description" content="Revisa archivos y enlaces sospechosos de Nequi, Daviplata y Bancolombia. Descarga gratis para Windows.">
+  <meta name="theme-color" content="#08263a">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="top">
-    <span class="brand"><img src="icon.svg" alt="" width="36" height="36"> Cibra</span>
-    <a href="https://github.com/jleon116/CIBRA">Código en GitHub</a>
-  </header>
+  <div class="noche">
+    <header class="top">
+      <span class="brand"><img src="icon.svg" alt="" width="40" height="40"> CIBRA</span>
+      <a href="https://github.com/jleon116/CIBRA">Código en GitHub</a>
+    </header>
 
-  <main>
     <section class="hero">
-      <div>
+      <div class="intro">
         <h1>Antes de tocar ese enlace, pregúntale a Cibra</h1>
         <p class="lead">Detecta mensajes que se hacen pasar por Nequi, Daviplata o Bancolombia y revisa los archivos de tu computador.</p>
         <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
@@ -24,24 +26,114 @@
           <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.msi">Instalador MSI</a> o
           <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.dmg">versión para Mac</a>.</p>
       </div>
-      <figure>
-        <blockquote>
-          <mark data-n="1">URGENTE:</mark> su Nequi será <mark data-n="1">bloqueado hoy</mark>. Actualice su <mark data-n="2">clave</mark> en <mark data-n="3">nequi-seguro.example/entrar</mark>
-        </blockquote>
-        <figcaption>
-          <ul>
-            <li><b>1</b> Te apura para que no pienses.</li>
-            <li><b>2</b> Te pide la clave. Ninguna entidad lo hace por mensaje.</li>
-            <li><b>3</b> El dominio usa el nombre de Nequi, pero no es nequi.com.co.</li>
-          </ul>
-        </figcaption>
-      </figure>
-    </section>
 
+      <div class="puesto">
+        <svg class="bicho" viewBox="0 0 320 300" role="img" aria-label="La abejita de Cibra, con un escudo">
+          <g class="cuerpo-entero">
+            <g class="antena antena-izq">
+              <path d="M118 78 C 112 44, 92 30, 76 32" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="74" cy="33" r="13" fill="#2fbf72" stroke="#04131f" stroke-width="6"/>
+            </g>
+            <g class="antena antena-der">
+              <path d="M178 76 C 184 40, 204 24, 222 26" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="224" cy="27" r="13" fill="#2fbf72" stroke="#04131f" stroke-width="6"/>
+            </g>
+
+            <!-- abdomen rayado -->
+            <g stroke="#04131f" stroke-width="6">
+              <path d="M112 196 C 70 206, 48 244, 58 282 C 92 290, 128 264, 134 222 Z" fill="#3ee28b"/>
+              <path d="M84 217 C 98 228, 112 232, 131 234 M66 244 C 82 256, 98 260, 120 258" fill="none"/>
+            </g>
+
+            <!-- piernas y torso -->
+            <g fill="#12354f" stroke="#04131f" stroke-width="6" stroke-linejoin="round">
+              <path d="M126 250 h28 v26 c14 0 22 8 22 17 h-50 z"/>
+              <path d="M178 250 h28 v26 c14 0 22 8 22 17 h-50 z"/>
+              <path d="M118 176 C 108 214, 112 250, 130 262 L 196 262 C 214 248, 216 212, 206 176 Z"/>
+            </g>
+
+            <!-- brazo que saluda -->
+            <g class="brazo">
+              <path d="M204 192 C 232 200, 250 186, 254 164" fill="none" stroke="#04131f" stroke-width="28" stroke-linecap="round"/>
+              <path d="M204 192 C 232 200, 250 186, 254 164" fill="none" stroke="#12354f" stroke-width="17" stroke-linecap="round"/>
+              <path d="M242 164 c-6 -16 2 -26 11 -24 c1 -12 4 -19 11 -17 c6 2 5 11 3 19 c10 4 8 26 -6 30 c-8 2 -16 -2 -19 -8 z" fill="#12354f" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
+            </g>
+
+            <!-- cabeza -->
+            <g class="cabeza">
+              <path d="M150 66 C 211 66, 244 96, 244 132 C 244 172, 206 192, 149 192 C 92 192, 56 170, 56 132 C 56 94, 90 66, 150 66 Z" fill="#5cee9c" stroke="#04131f" stroke-width="7"/>
+              <path d="M80 112 C 90 90, 114 80, 138 78" fill="none" stroke="#c9fbe0" stroke-width="9" stroke-linecap="round"/>
+              <g class="ojo">
+                <ellipse cx="112" cy="132" rx="19" ry="23" fill="#04131f"/>
+                <g class="brillo">
+                  <circle cx="119" cy="122" r="8" fill="#fff"/>
+                  <circle cx="108" cy="142" r="4" fill="#fff"/>
+                </g>
+              </g>
+              <path class="guino" d="M205 120 C 190 126, 182 130, 176 134 C 186 137, 196 140, 205 146" fill="none" stroke="#04131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M130 162 Q 148 182 168 161" fill="none" stroke="#04131f" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="86" cy="164" rx="12" ry="7" fill="#2fbf72"/>
+              <ellipse cx="214" cy="164" rx="12" ry="7" fill="#2fbf72"/>
+            </g>
+
+            <!-- escudo -->
+            <g class="escudo">
+              <path d="M174 172 C 196 188, 220 192, 238 192 C 240 240, 220 274, 174 292 C 128 274, 108 240, 110 192 C 128 192, 152 188, 174 172 Z" fill="#dffdee" stroke="#04131f" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M174 188 C 190 198, 208 204, 223 205 C 222 240, 206 263, 174 277 C 142 263, 126 240, 125 205 C 140 204, 158 198, 174 188 Z" fill="#12354f"/>
+              <path d="M174 188 C 190 198, 208 204, 223 205 C 222 240, 206 263, 174 277 Z" fill="#17604f"/>
+              <g stroke="#5cee9c" stroke-width="5" stroke-linecap="round" fill="none">
+                <path d="M166 214 l-9 -10 M182 214 l9 -10 M160 226 l-14 -5 M188 226 l14 -5 M160 238 l-16 4 M188 238 l16 4 M164 248 l-10 13 M184 248 l10 13"/>
+              </g>
+              <ellipse cx="174" cy="238" rx="17" ry="22" fill="#5cee9c"/>
+              <circle cx="174" cy="214" r="9" fill="#5cee9c"/>
+              <path d="M174 226 v32" stroke="#12354f" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="revision">
+          <div class="casos" role="group" aria-label="Elige un mensaje de ejemplo" hidden>
+            <button type="button" data-caso="0" aria-pressed="true">Cuenta bloqueada</button>
+            <button type="button" data-caso="1" aria-pressed="false">Premio</button>
+            <button type="button" data-caso="2" aria-pressed="false">Aviso normal</button>
+          </div>
+
+          <div aria-live="polite">
+            <article class="caso" data-veredicto="estafa">
+              <blockquote><mark data-n="1">URGENTE:</mark> su Nequi será <mark data-n="1">bloqueado hoy</mark>. Actualice su <mark data-n="2">clave</mark> en <mark data-n="3">nequi-seguro.example/entrar</mark></blockquote>
+              <p class="veredicto">Es una estafa</p>
+              <ol>
+                <li>Te apura para que no pienses.</li>
+                <li>Te pide la clave. Ninguna entidad lo hace por mensaje.</li>
+                <li>El dominio usa el nombre de Nequi, pero no es nequi.com.co.</li>
+              </ol>
+            </article>
+            <article class="caso" data-veredicto="estafa" hidden>
+              <blockquote>Daviplata: <mark data-n="1">¡Ganó $ 800.000!</mark> Para recibirlos envíe el <mark data-n="2">código que le llegó</mark> y entre a <mark data-n="3">premios-daviplata.example</mark></blockquote>
+              <p class="veredicto">Es una estafa</p>
+              <ol>
+                <li>Un premio de un concurso en el que no participaste.</li>
+                <li>El código que te llega es la llave de tu cuenta.</li>
+                <li>No es el sitio oficial, aunque lleve el nombre.</li>
+              </ol>
+            </article>
+            <article class="caso" data-veredicto="normal" hidden>
+              <blockquote>Bancolombia: su extracto de noviembre ya está disponible. Consúltelo entrando desde la app.</blockquote>
+              <p class="veredicto">No veo señales de estafa</p>
+              <p class="consejo">No pide claves, no apura y no trae enlace. Aun así, entra siempre desde la app.</p>
+            </article>
+          </div>
+        </div>
+        <p class="aclaracion">Mensajes de ejemplo, inventados.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
     <section id="instalar">
       <h2>Cómo instalarlo</h2>
       <p>No necesitas instalar nada más.</p>
-      <ol>
+      <ol class="camino">
         <li><strong>Descarga</strong> <code>Cibra-setup.exe</code> y ábrelo con doble clic.</li>
         <li>Si aparece <strong>“Windows protegió su PC”</strong>, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</li>
         <li><strong>Instala</strong> y abre Cibra. Puedes escanear sin crear cuenta.</li>
