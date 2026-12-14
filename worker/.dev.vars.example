@@ -1,0 +1,4 @@
+# Copia a worker/.dev.vars (ignorado por git). En producción usa: wrangler secret put NOMBRE
+SUPABASE_URL=https://TU-PROYECTO.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
+SUPABASE_SECRET_KEY=sb_secret_xxxxxxxx

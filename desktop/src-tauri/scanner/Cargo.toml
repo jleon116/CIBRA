@@ -1,0 +1,10 @@
+[package]
+name = "cibra-scanner"
+version = "0.1.0"
+edition = "2021"
+description = "Motor de análisis de Cibra (sin dependencias de interfaz)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11"
+walkdir = "2"

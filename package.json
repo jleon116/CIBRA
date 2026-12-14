@@ -1,0 +1,22 @@
+{
+  "name": "cibra",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "worker",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"packages/shared/test/*.test.ts\" \"worker/test/*.test.ts\" \"supabase/tests/*.test.mjs\"",
+    "typecheck": "tsc -p packages/shared && tsc -p worker && tsc -p desktop"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

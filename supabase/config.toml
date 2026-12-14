@@ -1,0 +1,23 @@
+project_id = "cibra"
+
+[api]
+enabled = true
+schemas = ["public"]  # `private` NUNCA debe ir aquí
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+enable_signup = true
+jwt_expiry = 3600
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+# Sin confirmación por correo para que la evaluación sea inmediata. Actívala antes de usuarios reales.
+enable_confirmations = false

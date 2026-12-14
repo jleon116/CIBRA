@@ -1,0 +1,252 @@
+// API de Cibra. Recibe solo URLs anonimizadas y hashes: nunca archivos.
+import {
+  analyzeUrl, anonymizeUrl, officialBrand, sha256Hex,
+  type CheckResponse, type Entitlements,
+} from '@cibra/shared';
+
+interface Limiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
+export interface Env {
+  CACHE: {
+    get(key: string, type: 'json'): Promise<unknown>;
+    put(key: string, value: string, options: { expirationTtl: number }): Promise<void>;
+  };
+  LIMIT_ANON: Limiter;
+  LIMIT_USER: Limiter;
+  LIMIT_PRIORITY: Limiter;
+  SUPABASE_URL?: string;
+  SUPABASE_PUBLISHABLE_KEY?: string;
+  SUPABASE_SECRET_KEY?: string;
+}
+
+interface Ctx {
+  waitUntil(promise: Promise<unknown>): void;
+}
+
+interface Threat {
+  kind: 'domain' | 'url' | 'sha256';
+  value: string;
+  name: string;
+}
+
+interface Caller {
+  userId: string | null;
+  entitlements: Entitlements | null;
+}
+
+const MAX_BODY = 8 * 1024;
+const MAX_HASHES = 50;
+const SHA256 = /^[0-9a-f]{64}$/;
+
+class HttpError extends Error {
+  status: number;
+  constructor(status: number, code: string) {
+    super(code);
+    this.status = status;
+  }
+}
+
+const headers = {
+  'access-control-allow-origin': '*', // sin cookies: la sesión viaja en Authorization
+  'access-control-allow-headers': 'authorization, content-type',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+};
+
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers });
+
+const hasDatabase = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SECRET_KEY);
+
+async function identify(request: Request, env: Env): Promise<Caller> {
+  const auth = request.headers.get('authorization');
+  if (!auth) return { userId: null, entitlements: null };
+  if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) throw new HttpError(503, 'auth_not_configured');
+
+  // Supabase verifica la firma del token; el plan sale de la base de datos, nunca del cliente.
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/get_my_entitlements`, {
+    method: 'POST',
+    headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, authorization: auth, 'content-type': 'application/json' },
+    body: '{}',
+  });
+  if (res.status === 401 || res.status === 403) throw new HttpError(401, 'invalid_session');
+  if (!res.ok) throw new HttpError(503, 'database_unavailable');
+
+  // El token ya fue validado: es seguro leer su identificador.
+  const payload = auth.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/') ?? '';
+  const userId = (JSON.parse(atob(payload)) as { sub: string }).sub;
+  return { userId, entitlements: (await res.json()) as Entitlements };
+}
+
+async function enforceLimit(limiter: Limiter, key: string) {
+  if (!(await limiter.limit({ key })).success) throw new HttpError(429, 'rate_limited');
+}
+
+async function authorize(request: Request, env: Env): Promise<Caller> {
+  const ip = request.headers.get('cf-connecting-ip') ?? 'local';
+  // Tope general por IP antes de consultar la sesión (frena tokens falsos en masa).
+  await enforceLimit(env.LIMIT_PRIORITY, `ip:${ip}`);
+  const caller = await identify(request, env);
+  if (!caller.userId) await enforceLimit(env.LIMIT_ANON, `anon:${ip}`);
+  else if (!caller.entitlements?.priority_checks) await enforceLimit(env.LIMIT_USER, `user:${caller.userId}`);
+  return caller;
+}
+
+async function readJson(request: Request): Promise<Record<string, unknown>> {
+  const text = await request.text();
+  if (text.length > MAX_BODY) throw new HttpError(413, 'body_too_large');
+  try {
+    const body = JSON.parse(text);
+    if (body && typeof body === 'object') return body as Record<string, unknown>;
+  } catch {
+    // se informa abajo
+  }
+  throw new HttpError(400, 'invalid_json');
+}
+
+/** Los valores de `filter` deben venir ya validados: se insertan en la consulta. */
+async function findThreats(env: Env, filter: string): Promise<Threat[]> {
+  const key = env.SUPABASE_SECRET_KEY!;
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/threats?select=kind,value,name&active=eq.true&${filter}`, {
+    headers: { apikey: key, ...(key.startsWith('sb_') ? {} : { authorization: `Bearer ${key}` }) },
+  });
+  if (!res.ok) throw new Error(`threats ${res.status}`);
+  return (await res.json()) as Threat[];
+}
+
+const cached = async (env: Env, key: string): Promise<CheckResponse | null> => {
+  try {
+    return (await env.CACHE.get(key, 'json')) as CheckResponse | null;
+  } catch {
+    return null;
+  }
+};
+
+/** La caché es opcional: si se agota la cuota de KV, la consulta sigue funcionando. */
+const remember = (env: Env, ctx: Ctx, key: string, value: CheckResponse, ttl: number) =>
+  ctx.waitUntil(env.CACHE.put(key, JSON.stringify(value), { expirationTtl: ttl }).catch(() => {}));
+
+async function checkUrl(env: Env, ctx: Ctx, input: unknown): Promise<CheckResponse> {
+  if (typeof input !== 'string' || input.length > 2048) throw new HttpError(400, 'invalid_url');
+  // Se vuelve a anonimizar por si el cliente no lo hizo.
+  const target = anonymizeUrl(input);
+  if (!target) throw new HttpError(400, 'invalid_url');
+
+  const urlHash = await sha256Hex(target.url);
+  const key = `url:${urlHash}`;
+  const hit = await cached(env, key);
+  if (hit) return { ...hit, source: 'cache' };
+
+  const heuristic: CheckResponse = { ...analyzeUrl(target.url), source: 'heuristic' };
+  let result = heuristic;
+  let complete = true;
+
+  if (hasDatabase(env) && !officialBrand(target.domain)) {
+    // El dominio y sus padres: a.b.malo.co → a.b.malo.co, b.malo.co, malo.co
+    const labels = target.domain.split('.');
+    const domains = labels.slice(0, -1).map((_, i) => labels.slice(i).join('.')).filter((d) => /^[a-z0-9_.-]+$/.test(d));
+    const clauses = [`and(kind.eq.url,value.eq.${urlHash})`];
+    if (domains.length) clauses.push(`and(kind.eq.domain,value.in.(${domains.map((d) => `"${d}"`).join(',')}))`);
+    try {
+      const [threat] = await findThreats(env, `or=${encodeURIComponent(`(${clauses.join(',')})`)}`);
+      if (threat) {
+        result = { verdict: 'malicious', reasons: [`Reportado en la lista de amenazas: ${threat.name}.`, ...heuristic.reasons], source: 'database' };
+      }
+    } catch {
+      complete = false; // sin base de datos se responde con heurística y no se guarda en caché
+    }
+  }
+
+  if (complete) remember(env, ctx, key, result, 300);
+  return result;
+}
+
+async function checkHashes(env: Env, ctx: Ctx, input: unknown): Promise<Record<string, CheckResponse>> {
+  if (!Array.isArray(input) || input.length === 0 || input.length > MAX_HASHES
+      || !input.every((h) => typeof h === 'string' && SHA256.test(h))) {
+    throw new HttpError(400, 'invalid_sha256');
+  }
+  const unique = [...new Set(input as string[])];
+  const results: Record<string, CheckResponse> = {};
+  const misses: string[] = [];
+  await Promise.all(unique.map(async (h) => {
+    const hit = await cached(env, `sha:${h}`);
+    if (hit) results[h] = { ...hit, source: 'cache' };
+    else misses.push(h);
+  }));
+  if (!misses.length) return results;
+
+  if (!hasDatabase(env)) throw new HttpError(503, 'database_unavailable');
+  let threats: Threat[];
+  try {
+    threats = await findThreats(env, `kind=eq.sha256&value=in.(${misses.join(',')})`);
+  } catch {
+    throw new HttpError(503, 'database_unavailable');
+  }
+
+  const byHash = new Map(threats.map((t) => [t.value, t]));
+  for (const h of misses) {
+    const threat = byHash.get(h);
+    results[h] = threat
+      ? { verdict: 'malicious', reasons: [`Coincide con una amenaza conocida: ${threat.name}.`], source: 'database' }
+      : { verdict: 'unknown', reasons: [], source: 'database' };
+    // Solo se guardan los positivos: cuidar la cuota de escrituras de KV.
+    if (threat) remember(env, ctx, `sha:${h}`, results[h], 3600);
+  }
+  return results;
+}
+
+/** Protección ampliada (Plus/Total): deja constancia de las amenazas consultadas. */
+function raiseAlert(env: Env, ctx: Ctx, caller: Caller, title: string, detail: string) {
+  if (!hasDatabase(env) || !caller.userId || !caller.entitlements?.extended_alerts) return;
+  const key = env.SUPABASE_SECRET_KEY!;
+  ctx.waitUntil(fetch(`${env.SUPABASE_URL}/rest/v1/alerts`, {
+    method: 'POST',
+    headers: {
+      apikey: key,
+      ...(key.startsWith('sb_') ? {} : { authorization: `Bearer ${key}` }),
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ user_id: caller.userId, severity: 'critical', title, body: detail }),
+  }).catch(() => {}));
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    const { pathname } = new URL(request.url);
+    try {
+      if (request.method === 'GET' && pathname === '/v1/health') {
+        return json({ ok: true, database: hasDatabase(env) });
+      }
+      if (request.method === 'GET' && pathname === '/v1/me') {
+        const caller = await authorize(request, env);
+        if (!caller.userId) throw new HttpError(401, 'invalid_session');
+        return json(caller.entitlements);
+      }
+      if (request.method === 'POST' && pathname === '/v1/check/url') {
+        const caller = await authorize(request, env);
+        const body = await readJson(request);
+        const result = await checkUrl(env, ctx, body.url);
+        if (result.verdict === 'malicious') {
+          raiseAlert(env, ctx, caller, 'Enlace peligroso detectado', `Dominio: ${anonymizeUrl(body.url as string)!.domain}`);
+        }
+        return json(result);
+      }
+      if (request.method === 'POST' && pathname === '/v1/check/hashes') {
+        const caller = await authorize(request, env);
+        const results = await checkHashes(env, ctx, (await readJson(request)).sha256);
+        const bad = Object.values(results).filter((r) => r.verdict === 'malicious').length;
+        if (bad) raiseAlert(env, ctx, caller, 'Archivo peligroso detectado', `Coincidencias: ${bad}`);
+        return json({ results });
+      }
+      return json({ error: 'not_found' }, 404);
+    } catch (error) {
+      if (error instanceof HttpError) return json({ error: error.message }, error.status);
+      console.error(error instanceof Error ? error.message : 'error');
+      return json({ error: 'internal_error' }, 500);
+    }
+  },
+};

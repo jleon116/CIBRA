@@ -1,0 +1,86 @@
+import type { Entitlements } from '@cibra/shared';
+import type { Session } from '@supabase/supabase-js';
+import { useCallback, useEffect, useState } from 'react';
+import { FREE, supabase, syncDevice } from './lib/cloud.ts';
+import { inApp } from './lib/native.ts';
+import type { CheckResult } from './lib/shield.ts';
+import { watchClipboard } from './lib/watcher.ts';
+import { Account } from './views/Account.tsx';
+import { Group } from './views/Group.tsx';
+import { Home } from './views/Home.tsx';
+import { Learn } from './views/Learn.tsx';
+import { Scan } from './views/Scan.tsx';
+
+const VIEWS = { home: 'Inicio', scan: 'Escanear', learn: 'Aprender', group: 'Mi grupo', account: 'Cuenta' };
+type View = keyof typeof VIEWS;
+const PLAN_NAMES = { free: 'CIBRA Free', plus: 'CIBRA Plus', total: 'CIBRA Total' };
+
+export function App() {
+  const [view, setView] = useState<View>('home');
+  const [session, setSession] = useState<Session | null>(null);
+  const [entitlements, setEntitlements] = useState<Entitlements>(FREE);
+  const [shield, setShield] = useState(() => localStorage.getItem('cibra.shield') === 'on');
+  const [threat, setThreat] = useState<CheckResult | null>(null);
+  const userId = session?.user.id ?? null;
+
+  useEffect(() => {
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const refresh = useCallback(async () => {
+    if (!supabase || !userId) return setEntitlements(FREE);
+    const { data } = await supabase.rpc('get_my_entitlements');
+    if (data) setEntitlements(data as Entitlements);
+  }, [userId]);
+
+  useEffect(() => {
+    void refresh();
+    void syncDevice();
+  }, [refresh]);
+
+  useEffect(() => {
+    localStorage.setItem('cibra.shield', shield ? 'on' : 'off');
+    if (!shield || !inApp) return;
+    return watchClipboard((result) => {
+      setThreat(result);
+      setView('home');
+    });
+  }, [shield]);
+
+  const account = () => setView('account');
+
+  return (
+    <div className="shell">
+      <nav>
+        <p className="brand">Cibra</p>
+        {(Object.keys(VIEWS) as View[]).map((key) => (
+          <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>{VIEWS[key]}</button>
+        ))}
+        <div className="bottom">
+          {entitlements.shows_ads && (
+            <aside className="ad">
+              <p>Publicidad</p>
+              <strong>¿Tienes un negocio?</strong>
+              <span>CIBRA Total cuida los equipos de tu gente desde una sola cuenta.</span>
+            </aside>
+          )}
+          <p>{PLAN_NAMES[entitlements.plan]}</p>
+        </div>
+      </nav>
+      <main>
+        {/* El escáner queda montado para no perder el progreso al cambiar de vista. */}
+        <div hidden={view !== 'scan'}><Scan /></div>
+        {view === 'home' && (
+          <Home entitlements={entitlements} shield={shield} onShield={setShield} threat={threat} onScan={() => setView('scan')} />
+        )}
+        {view === 'learn' && <Learn signedIn={Boolean(userId)} onReward={refresh} onAccount={account} />}
+        {view === 'group' && <Group userId={userId} entitlements={entitlements} onChange={refresh} onAccount={account} />}
+        {view === 'account' && (
+          <Account email={session?.user.email ?? null} userId={userId} entitlements={entitlements} onChange={refresh} />
+        )}
+      </main>
+    </div>
+  );
+}

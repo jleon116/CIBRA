@@ -1,0 +1,121 @@
+# Publica los instaladores en GitHub Releases.
+# Se lanza al subir un tag vX.Y.Z (igual a la versión de tauri.conf.json) o a mano desde Actions.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  # Valores públicos (quedan dentro del instalador). Se definen en Settings → Variables → Actions.
+  VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+  VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+  VITE_CIBRA_API_URL: ${{ vars.VITE_CIBRA_API_URL }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - id: version
+        run: |
+          tag="v$(node -p "require('./desktop/src-tauri/tauri.conf.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "::error::El tag $GITHUB_REF_NAME no coincide con la versión $tag"; exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          [ -n "$VITE_SUPABASE_URL" ] || echo "::warning::Sin variables de Supabase: el instalador funcionará solo en modo local."
+
+  draft:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.test.outputs.tag }}
+    steps:
+      - run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Cibra $TAG" \
+              --notes "Instaladores sin firma digital. Windows: Más información → Ejecutar de todas formas."
+
+  windows:
+    needs: [test, draft]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run tauri -w @cibra/desktop -- build --bundles nsis,msi
+      - run: cargo test --release --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner
+      - name: Subir instaladores
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: |
+          bundle=desktop/src-tauri/target/release/bundle
+          cp "$bundle"/nsis/*.exe Cibra-setup.exe
+          cp "$bundle"/msi/*.msi Cibra.msi
+          sha256sum Cibra-setup.exe Cibra.msi > SHA256SUMS-windows.txt
+          gh release upload "$TAG" Cibra-setup.exe Cibra.msi SHA256SUMS-windows.txt --clobber
+
+  macos:
+    needs: [test, draft]
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: npm ci
+      - run: npm run tauri -w @cibra/desktop -- build --target universal-apple-darwin --bundles dmg
+      - name: Subir instalador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: |
+          cp desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg Cibra.dmg
+          gh release upload "$TAG" Cibra.dmg --clobber
+
+  publish:
+    needs: [test, windows, macos]
+    # macOS es secundario: si falla, igual se publica Windows.
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: gh release edit "$TAG" --draft=false --latest
