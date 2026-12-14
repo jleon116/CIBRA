@@ -14,8 +14,9 @@ El orden importa: el instalador lleva dentro las direcciones de Supabase y del W
    | `VITE_SUPABASE_PUBLISHABLE_KEY` | llave publicable (**nunca** la secreta) |
    | `VITE_CIBRA_API_URL` | URL del Worker |
 
-5. **Release:** Actions → *Release* → *Run workflow*. Para versiones siguientes, sube la `version`
-   de `desktop/src-tauri/tauri.conf.json` y vuelve a lanzarlo.
+5. **Release:** Actions → *Release* → *Run workflow*, marcando **publicar** (sin marcarlo solo
+   compila y deja un borrador). Para versiones siguientes, sube la `version` de
+   `desktop/src-tauri/tauri.conf.json` y vuelve a lanzarlo.
 6. **Landing:** sigue [web/README.md](../web/README.md).
 7. **Prueba real:** descarga desde la landing en otro equipo con Windows, instala y revisa:
    escaneo de archivos de prueba, un enlace `nequi-premios.example`, registro y código de activación.

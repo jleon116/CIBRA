@@ -6,6 +6,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar el Release (si no, queda como borrador)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -109,7 +114,8 @@ jobs:
   publish:
     needs: [test, windows, macos]
     # macOS es secundario: si falla, igual se publica Windows.
-    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    # A mano solo publica si se marca "publicar".
+    if: ${{ !cancelled() && needs.windows.result == 'success' && (github.event_name == 'push' || inputs.publicar) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
