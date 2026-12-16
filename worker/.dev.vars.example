@@ -2,3 +2,5 @@
 SUPABASE_URL=https://TU-PROYECTO.supabase.co
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
 SUPABASE_SECRET_KEY=sb_secret_xxxxxxxx
+# Opcional: llave de https://www.virustotal.com/gui/my-apikey
+VIRUSTOTAL_API_KEY=

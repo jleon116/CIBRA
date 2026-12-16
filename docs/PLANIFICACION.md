@@ -14,7 +14,7 @@ decisiones de quien dirige el proyecto; lo que sí tienen es un orden y un crite
 | 4. EDR y XDR | Vigilancia por comportamiento, cuarentena, correlación de incidentes, 2 migraciones nuevas | v0.2.0 (14/12/2026) | Publicado |
 | 5. Imagen | Página rediseñada con la abejita, reto de trampas y efectos 3D; icono nuevo de la app | v0.2.1 (14/12/2026) | Publicado |
 
-Comprobaciones hechas en cada entrega: pruebas automáticas (50 de JavaScript y 12 de Rust), revisión de
+Comprobaciones hechas en cada entrega: pruebas automáticas (54 de JavaScript y 12 de Rust), revisión de
 tipos, base de datos de producción con seguridad por filas y sumas de verificación de los instaladores.
 
 ## Pendiente, en el orden recomendado

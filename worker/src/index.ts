@@ -19,6 +19,8 @@ export interface Env {
   SUPABASE_URL?: string;
   SUPABASE_PUBLISHABLE_KEY?: string;
   SUPABASE_SECRET_KEY?: string;
+  VIRUSTOTAL_API_KEY?: string;
+  LIMIT_VT?: Limiter;
 }
 
 interface Ctx {
@@ -40,6 +42,9 @@ const MAX_BODY = 8 * 1024;
 const MAX_EVENTS_BODY = 32 * 1024;
 const MAX_HASHES = 50;
 const SHA256 = /^[0-9a-f]{64}$/;
+// La API pública de VirusTotal permite 4 consultas por minuto y 500 al día.
+const VT_PER_REQUEST = 4;
+const VT_TTL = 24 * 3600;
 
 class HttpError extends Error {
   status: number;
@@ -129,6 +134,57 @@ const cached = async (env: Env, key: string): Promise<CheckResponse | null> => {
 const remember = (env: Env, ctx: Ctx, key: string, value: CheckResponse, ttl: number) =>
   ctx.waitUntil(env.CACHE.put(key, JSON.stringify(value), { expirationTtl: ttl }).catch(() => {}));
 
+interface VtStats {
+  malicious?: number;
+  suspicious?: number;
+  harmless?: number;
+  undetected?: number;
+}
+
+/**
+ * Pregunta a VirusTotal por un hash o un dominio. Solo consulta: nunca sube archivos ni URLs.
+ * Devuelve `undefined` si no se pudo preguntar (sin llave, sin cupo o error); así no se guarda nada.
+ */
+async function askVirusTotal(env: Env, ctx: Ctx, path: string): Promise<CheckResponse | undefined> {
+  const key = `vt:${path}`;
+  const hit = await cached(env, key);
+  if (hit) return hit;
+  if (!env.VIRUSTOTAL_API_KEY) return undefined;
+  if (env.LIMIT_VT && !(await env.LIMIT_VT.limit({ key: 'vt' })).success) return undefined;
+  let stats: VtStats | null;
+  try {
+    const res = await fetch(`https://www.virustotal.com/api/v3/${path}`, {
+      headers: { 'x-apikey': env.VIRUSTOTAL_API_KEY, accept: 'application/json' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.status === 404) stats = null;
+    else if (!res.ok) return undefined;
+    else stats = ((await res.json()) as { data?: { attributes?: { last_analysis_stats?: VtStats } } })
+      .data?.attributes?.last_analysis_stats ?? null;
+  } catch {
+    return undefined;
+  }
+  const result = vtVerdict(stats);
+  remember(env, ctx, key, result, VT_TTL);
+  return result;
+}
+
+/** Pocas detecciones no bastan para condenar, y ninguna tampoco prueba que algo sea seguro. */
+function vtVerdict(stats: VtStats | null): CheckResponse {
+  const bad = stats?.malicious ?? 0;
+  const odd = stats?.suspicious ?? 0;
+  const total = bad + odd + (stats?.harmless ?? 0) + (stats?.undetected ?? 0);
+  if (bad >= 3) {
+    return { verdict: 'malicious', reasons: [`VirusTotal: ${bad} de ${total} antivirus lo marcan como peligroso.`], source: 'virustotal' };
+  }
+  if (bad + odd > 0) {
+    return { verdict: 'suspicious', reasons: [`VirusTotal: ${bad + odd} de ${total} antivirus lo ven sospechoso.`], source: 'virustotal' };
+  }
+  return { verdict: 'unknown', reasons: [], source: 'virustotal' };
+}
+
+const RANK = { safe: 0, unknown: 0, suspicious: 1, malicious: 2 } as const;
+
 async function checkUrl(env: Env, ctx: Ctx, input: unknown): Promise<CheckResponse> {
   if (typeof input !== 'string' || input.length > 2048) throw new HttpError(400, 'invalid_url');
   // Se vuelve a anonimizar por si el cliente no lo hizo.
@@ -158,6 +214,12 @@ async function checkUrl(env: Env, ctx: Ctx, input: unknown): Promise<CheckRespon
     } catch {
       complete = false; // sin base de datos se responde con heurística y no se guarda en caché
     }
+  }
+
+  if (result.verdict !== 'malicious' && !officialBrand(target.domain)) {
+    // A VirusTotal va solo el dominio: ni la ruta ni los parámetros.
+    const vt = await askVirusTotal(env, ctx, `domains/${target.domain}`);
+    if (vt && RANK[vt.verdict] > RANK[result.verdict]) result = { ...vt, reasons: [...vt.reasons, ...result.reasons] };
   }
 
   if (complete) remember(env, ctx, key, result, 300);
@@ -195,6 +257,18 @@ async function checkHashes(env: Env, ctx: Ctx, input: unknown): Promise<Record<s
       : { verdict: 'unknown', reasons: [], source: 'database' };
     // Solo se guardan los positivos: cuidar la cuota de escrituras de KV.
     if (threat) remember(env, ctx, `sha:${h}`, results[h], 3600);
+  }
+
+  // Lo que la lista propia no conoce se pregunta a VirusTotal, sin pasar del cupo por consulta.
+  let asked = 0;
+  for (const h of misses) {
+    if (results[h].verdict !== 'unknown') continue;
+    let vt = await cached(env, `vt:files/${h}`);
+    if (!vt && env.VIRUSTOTAL_API_KEY && asked < VT_PER_REQUEST) {
+      asked += 1;
+      vt = (await askVirusTotal(env, ctx, `files/${h}`)) ?? null;
+    }
+    if (vt && vt.verdict !== 'unknown') results[h] = vt;
   }
   return results;
 }

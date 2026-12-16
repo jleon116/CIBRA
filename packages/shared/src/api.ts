@@ -20,5 +20,5 @@ export interface HashCheckResponse {
 export interface CheckResponse {
   verdict: Verdict;
   reasons: string[];
-  source: 'cache' | 'database' | 'heuristic';
+  source: 'cache' | 'database' | 'heuristic' | 'virustotal';
 }

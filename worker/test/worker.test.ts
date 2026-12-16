@@ -8,7 +8,8 @@ afterEach(() => void (globalThis.fetch = realFetch));
 const EICAR = '275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f';
 const token = `x.${btoa(JSON.stringify({ sub: 'user-1' }))}.y`;
 
-function setup({ threats = [] as object[], plan = 'free', down = false, database = true, limited = false } = {}) {
+function setup({ threats = [] as object[], plan = 'free', down = false, database = true, limited = false,
+  vt = undefined as Record<string, object> | undefined } = {}) {
   const kv = new Map<string, string>();
   const calls: { url: string; init?: RequestInit }[] = [];
   const pending: Promise<unknown>[] = [];
@@ -22,10 +23,15 @@ function setup({ threats = [] as object[], plan = 'free', down = false, database
     SUPABASE_URL: 'https://db.example',
     SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
     SUPABASE_SECRET_KEY: database ? 'sb_secret_test' : undefined,
+    VIRUSTOTAL_API_KEY: vt ? 'vt_test' : undefined,
   };
   globalThis.fetch = (async (url: string, init?: RequestInit) => {
     calls.push({ url: String(url), init });
     if (down) return new Response('', { status: 500 });
+    if (String(url).startsWith('https://www.virustotal.com/api/v3/')) {
+      const stats = vt?.[String(url).slice('https://www.virustotal.com/api/v3/'.length)];
+      return stats ? Response.json({ data: { attributes: { last_analysis_stats: stats } } }) : new Response('', { status: 404 });
+    }
     if (String(url).includes('/rpc/get_my_entitlements')) {
       const ok = (init?.headers as Record<string, string>).authorization === `Bearer ${token}`;
       const premium = plan !== 'free';
@@ -189,4 +195,50 @@ test('noticias: lee las fuentes, limpia los titulares, descarta enlaces ajenos y
   assert.equal(fetches, 2);
   await get();
   assert.equal(fetches, 2, 'la segunda visita sale de la caché');
+});
+
+const vtCalls = (calls: { url: string; init?: RequestInit }[]) => calls.filter((c) => c.url.includes('virustotal.com'));
+
+test('VirusTotal: hashes que la lista no conoce, con umbral, caché y cupo por consulta', async () => {
+  const bad = 'b'.repeat(64);
+  const odd = 'c'.repeat(64);
+  const { call, calls } = setup({ vt: {
+    [`files/${bad}`]: { malicious: 40, suspicious: 0, harmless: 0, undetected: 30 },
+    [`files/${odd}`]: { malicious: 1, suspicious: 0, harmless: 0, undetected: 70 },
+  } });
+  const { data } = await call('/v1/check/hashes', { sha256: [bad, odd, 'd'.repeat(64)] });
+  assert.equal(data.results[bad].verdict, 'malicious');
+  assert.equal(data.results[bad].source, 'virustotal');
+  assert.match(data.results[bad].reasons[0], /40 de 70/);
+  assert.equal(data.results[odd].verdict, 'suspicious', 'una sola detección no basta para condenar');
+  assert.equal(data.results['d'.repeat(64)].verdict, 'unknown');
+  assert.equal(vtCalls(calls).length, 3);
+  assert.equal((vtCalls(calls)[0].init!.headers as Record<string, string>)['x-apikey'], 'vt_test');
+
+  await call('/v1/check/hashes', { sha256: [bad, odd, 'd'.repeat(64)] });
+  assert.equal(vtCalls(calls).length, 3, 'la segunda vez sale de la caché');
+
+  const many = Array.from({ length: 10 }, (_, i) => String(i).repeat(64));
+  await call('/v1/check/hashes', { sha256: many });
+  assert.equal(vtCalls(calls).length, 7, 'como mucho 4 consultas nuevas por petición');
+});
+
+test('VirusTotal: la lista propia va primero y sin llave no se consulta', async () => {
+  const known = setup({ threats: [{ kind: 'sha256', value: EICAR, name: 'EICAR-Test-File' }], vt: {} });
+  assert.equal((await known.call('/v1/check/hashes', { sha256: [EICAR] })).data.results[EICAR].source, 'database');
+  assert.equal(vtCalls(known.calls).length, 0);
+  const off = setup();
+  await off.call('/v1/check/hashes', { sha256: ['e'.repeat(64)] });
+  await off.call('/v1/check/url', { url: 'https://a.example' });
+  assert.equal(vtCalls(off.calls).length, 0);
+});
+
+test('VirusTotal: a la consulta de enlaces solo va el dominio', async () => {
+  const { call, calls } = setup({ vt: { 'domains/a.peligro.example': { malicious: 12, suspicious: 1, harmless: 50, undetected: 20 } } });
+  const { data } = await call('/v1/check/url', { url: 'https://user:clave@a.peligro.example/cuenta/3001234567?doc=123#x' });
+  assert.equal(data.verdict, 'malicious');
+  assert.equal(data.source, 'virustotal');
+  assert.deepEqual(vtCalls(calls).map((c) => c.url), ['https://www.virustotal.com/api/v3/domains/a.peligro.example']);
+  await call('/v1/check/url', { url: 'https://www.bancolombia.com/personas' });
+  assert.equal(vtCalls(calls).length, 1, 'los sitios oficiales no se consultan');
 });

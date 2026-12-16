@@ -24,6 +24,7 @@ Es un proyecto académico (MVP de la fase 1: escritorio). No reemplaza a Windows
 | RF-03 | Analizar un mensaje o enlace con reglas anti-phishing y avisar cuando imita a una marca (Nequi, Daviplata, Bancolombia) en un dominio que no es el oficial. | `npm test` (paquete compartido) | Cumplido |
 | RF-04 | Escudo de enlaces opcional: revisa lo que se copia mientras la app está abierta y se puede apagar. | Pruebas del paquete compartido; uso real pendiente | Sin probar en equipo real |
 | RF-05 | Consultar si una URL o un hash es una amenaza enviando solo una URL anonimizada o hashes (máximo 50 por consulta), con caché. | Pruebas del Worker y `/v1/health` en producción | Cumplido |
+| RF-05b | Si hay llave de VirusTotal, preguntarle por los hashes que la lista propia no conoce y por el dominio de los enlaces (nunca archivos ni URLs completas), respetando su cupo gratuito. | Pruebas del Worker (`VirusTotal: …`) | Cumplido; falta la llave en producción |
 
 ### Protección en el equipo (EDR)
 
@@ -91,7 +92,7 @@ Autenticación que probablemente requiere un plan de pago.
 | RNF-09 | Windows 10 y 11 como plataforma principal; macOS como segunda. Móvil en fase 2. | Compilación automática en GitHub Actions | Cumplido (instalado en equipo real: sin probar) |
 | RNF-10 | Interfaz y textos en español de Colombia, precios en $ COP y sin cálculos ni métricas de retorno de inversión. | Revisión de textos | Cumplido |
 | RNF-11 | La página funciona en celular, tiene foco visible con teclado y respeta "reducir movimiento". | Revisada en pantalla grande y angosta | Cumplido |
-| RNF-12 | Pruebas automáticas en cada cambio: 50 de JavaScript y 12 de Rust (8 del EDR y 4 del escáner). | `npm test` y GitHub Actions | Cumplido |
+| RNF-12 | Pruebas automáticas en cada cambio: 54 de JavaScript y 12 de Rust (8 del EDR y 4 del escáner). | `npm test` y GitHub Actions | Cumplido |
 
 ## Límites conocidos (fuera del alcance actual)
 

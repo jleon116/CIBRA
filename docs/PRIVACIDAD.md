@@ -37,7 +37,10 @@ Esos datos van asociados a tu cuenta, así que son datos personales (no son anó
 
 ## Proveedores
 
-Supabase (base de datos y cuentas) y Cloudflare (API y web) pueden procesar datos fuera de Colombia
+VirusTotal (de Google) recibe, sin tu cuenta ni tu IP, el hash de los programas que la lista de Cibra no
+conoce y el dominio de los enlaces que verificas (sin la ruta ni los parámetros). Nunca recibe archivos.
+
+Supabase (base de datos y cuentas), Cloudflare (API y web) y VirusTotal pueden procesar datos fuera de Colombia
 (transmisión o transferencia internacional). Indica aquí la región elegida: **[región]**.
 
 ## Grupos
