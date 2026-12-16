@@ -254,3 +254,81 @@ if (!calma) {
 
   animate(despedida.querySelector('.brazo'), { rotate: [0, -20, 6, 0], duration: 1100, loop: true, loopDelay: 1400, autoplay: onScroll({ target: '.cierre' }) });
 }
+
+// Menú principal: submenús que se abren con clic o teclado y se cierran con Escape o al salir.
+const barra = document.querySelector('.barra');
+const abrirMenu = barra.querySelector('.abrir-menu');
+const despliegues = [...barra.querySelectorAll('.despliega')];
+const cerrarSub = (salvo) => despliegues.forEach((b) => b !== salvo && b.setAttribute('aria-expanded', 'false'));
+despliegues.forEach((boton) => {
+  boton.addEventListener('click', () => {
+    const abrir = boton.getAttribute('aria-expanded') !== 'true';
+    cerrarSub(boton);
+    boton.setAttribute('aria-expanded', String(abrir));
+  });
+});
+abrirMenu.addEventListener('click', () => {
+  const abrir = !barra.classList.contains('abierta');
+  barra.classList.toggle('abierta', abrir);
+  abrirMenu.setAttribute('aria-expanded', String(abrir));
+  if (!abrir) cerrarSub();
+});
+const cerrarTodo = () => {
+  cerrarSub();
+  barra.classList.remove('abierta');
+  abrirMenu.setAttribute('aria-expanded', 'false');
+};
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const abierto = despliegues.find((b) => b.getAttribute('aria-expanded') === 'true');
+  cerrarTodo();
+  abierto?.focus();
+});
+addEventListener('click', (e) => { if (!barra.contains(e.target)) cerrarTodo(); });
+barra.addEventListener('focusout', (e) => { if (!barra.contains(e.relatedTarget)) cerrarSub(); });
+barra.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', cerrarTodo));
+
+// Video: capítulos que saltan al caso.
+const peli = document.querySelector('.sala video');
+const capitulos = [...document.querySelectorAll('.capitulos button')];
+// El servidor no permite pedir partes del archivo, así que para poder saltar se descarga
+// el video completo (2 MB) la primera vez que alguien lo reproduce.
+let enMemoria;
+const cargarVideo = () => (enMemoria ??= fetch(peli.querySelector('source').src)
+  .then((r) => r.blob())
+  .then((archivo) => new Promise((listo) => {
+    peli.addEventListener('loadedmetadata', listo, { once: true });
+    peli.src = URL.createObjectURL(archivo);
+  }))
+  .catch(() => {}));
+const ir = (t) => cargarVideo().then(() => {
+  if (t !== undefined) peli.currentTime = t;
+  return peli.play().catch(() => {});
+});
+peli.addEventListener('play', () => { if (!enMemoria) { peli.pause(); void ir(); } });
+capitulos.forEach((boton) => boton.addEventListener('click', () => void ir(Number(boton.dataset.t))));
+peli.addEventListener('timeupdate', () => {
+  const actual = capitulos.filter((b) => peli.currentTime >= Number(b.dataset.t) - 0.5).pop();
+  capitulos.forEach((b) => b.setAttribute('aria-current', String(b === actual)));
+});
+
+// Noticias: titulares recientes desde la API de Cibra; si falla, quedan los enlaces a las fuentes.
+const noticias = document.querySelector('.noticias');
+const lista = noticias.querySelector('.titulares');
+const fecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+fetch(noticias.dataset.api, { signal: AbortSignal.timeout(8000) })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((datos) => {
+    const items = (datos?.items ?? []).filter((n) => /^https:\/\//.test(n.url)).slice(0, 6);
+    if (!items.length) return;
+    lista.replaceChildren(...items.map((n) => {
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: n.url, rel: 'noopener' });
+      const medio = Object.assign(document.createElement('span'), { className: 'medio' });
+      medio.append(Object.assign(document.createElement('b'), { textContent: n.source }), ` ${fecha.format(new Date(n.published))}`);
+      a.append(medio, Object.assign(document.createElement('strong'), { textContent: n.title }), lista.querySelector('.flecha').cloneNode(true));
+      li.append(a);
+      return li;
+    }));
+  })
+  .catch(() => {});

@@ -38,16 +38,62 @@
     </defs>
   </svg>
 
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <symbol id="i-flecha" viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M7 4.8v10.4L15.2 10Z" fill="currentColor"/></symbol>
+    <symbol id="i-si" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 20 20"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 20 20"><path d="M10 2.5c2 1.4 4.3 2 6.2 2 .2 5.3-2 9.3-6.2 11-4.2-1.7-6.4-5.7-6.2-11 1.9 0 4.2-.6 6.2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-red" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-noticia" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
   <header class="barra">
     <div class="ancho">
       <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="38" height="38"> CIBRA</a>
-      <nav aria-label="Secciones">
-        <a href="#proteccion">Cómo te protege</a>
-        <a href="#planes">Planes</a>
-        <a href="#instalar">Instalar</a>
-        <a href="https://github.com/jleon116/CIBRA">Código</a>
+      <button type="button" class="abrir-menu" aria-expanded="false" aria-controls="menu"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menú</span></button>
+      <nav id="menu" aria-label="Principal">
+        <ul class="menu">
+          <li class="grupo">
+            <button type="button" class="despliega" aria-expanded="false" aria-controls="sub-producto">Producto <svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+            <div class="panel" id="sub-producto">
+              <ul class="enlaces">
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Mensajes y enlaces</strong>Detecta estafas que imitan a Nequi, Daviplata o Bancolombia.</span></a></li>
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-archivo"/></svg><span><strong>Escaneo de archivos</strong>Encuentra programas disfrazados de documentos.</span></a></li>
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>Protección contra ransomware</strong>Avisa si algo empieza a cifrar tus archivos.</span></a></li>
+                <li><a href="#planes"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-red"/></svg><span><strong>Protección para tu grupo</strong>Hasta 5 personas con CIBRA Total.</span></a></li>
+              </ul>
+              <a class="destacado" href="#video">
+                <img src="media/cibra-casos.png" alt="" width="520" height="350" loading="lazy">
+                <strong>Mira Cibra en tres casos reales</strong>
+                <span>Video de 45 segundos <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></span>
+              </a>
+            </div>
+          </li>
+          <li><a class="enlace-menu" href="#planes">Planes</a></li>
+          <li class="grupo">
+            <button type="button" class="despliega" aria-expanded="false" aria-controls="sub-recursos">Recursos <svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+            <div class="panel" id="sub-recursos">
+              <ul class="enlaces">
+                <li><a href="#guia"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><span><strong>Guía de uso</strong>Instala y deja Cibra lista en cinco pasos.</span></a></li>
+                <li><a href="#requisitos"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><span><strong>Requisitos mínimos</strong>Qué necesita tu computador.</span></a></li>
+                <li><a href="#noticias"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-noticia"/></svg><span><strong>Noticias de seguridad</strong>Estafas y amenazas recientes, en español.</span></a></li>
+                <li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg><span><strong>Privacidad y Ley 1581</strong>Qué datos se tratan y cómo pedir que los borren.</span></a></li>
+                <li><a href="https://github.com/jleon116/CIBRA" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-codigo"/></svg><span><strong>Código fuente</strong>Todo el proyecto está publicado en GitHub.</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
       </nav>
-      <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar</a>
+      <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar</a>
     </div>
   </header>
 
@@ -71,7 +117,8 @@
         <div class="intro">
           <h1>Antes de tocar ese enlace, pregúntale a Cibra</h1>
           <p class="lead">Detecta mensajes que se hacen pasar por Nequi, Daviplata o Bancolombia, revisa tus archivos y avisa si algo raro pasa en tu computador.</p>
-          <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
+          <p class="acciones"><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar para Windows</a>
+            <a class="ver" href="#video"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Ver cómo funciona</a></p>
           <p class="small">Gratis. Windows 10 u 11.
             <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.msi">Instalador MSI</a> o
             <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.dmg">versión para Mac</a>.</p>
@@ -246,12 +293,15 @@
     </div>
 
     <div class="cinta" aria-hidden="true">
-      <p class="fila">Su cuenta será bloqueada hoy <b></b> ¡Ganó $ 800.000! <b></b> Envíe el código que le llegó <b></b> Último aviso <b></b> Actualice su clave aquí</p>
-      <p class="fila vuelta">No toques el enlace <b></b> No entregues tu clave <b></b> Entra desde la app <b></b> Pregúntale a Cibra <b></b> No toques el enlace</p>
+      <p class="fila">Su cuenta será bloqueada hoy <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> ¡Ganó $ 800.000! <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> Envíe el código que le llegó <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> Último aviso <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> Actualice su clave aquí</p>
+      <p class="fila vuelta">No toques el enlace <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> No entregues tu clave <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> Entra desde la app <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> Pregúntale a Cibra <svg class="separa" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg> No toques el enlace</p>
     </div>
 
-    <section id="proteccion" class="ancho proteccion">
-      <h2>Cuida el enlace, el archivo y lo que pasa después</h2>
+    <section id="producto" class="ancho proteccion">
+      <div class="presenta">
+        <h2>Qué hace Cibra</h2>
+        <p>Cibra es un antivirus para la vida diaria en Colombia: revisa los mensajes y enlaces que te llegan, escanea tus archivos y vigila tu computador mientras está abierta. Trabaja junto a Windows Defender, no en su lugar, y todo el análisis ocurre en tu equipo.</p>
+      </div>
       <div class="recorrido">
         <div class="pasos">
           <article class="paso" data-paso="0">
@@ -301,6 +351,23 @@
       </div>
     </section>
 
+    <section id="video" class="ancho video">
+      <div class="presenta">
+        <h2>Mírala en acción</h2>
+        <p>Tres situaciones que le pasan a cualquiera, resueltas con la app.</p>
+      </div>
+      <div class="sala">
+        <video controls preload="none" poster="media/cibra-casos.png" width="1040" height="700">
+          <source src="media/cibra-casos.webm" type="video/webm">
+        </video>
+        <ol class="capitulos">
+          <li><button type="button" data-t="4"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Un SMS que parece de Nequi</span><time>0:04</time></button></li>
+          <li><button type="button" data-t="16"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Una "factura" que es un programa</span><time>0:16</time></button></li>
+          <li><button type="button" data-t="28"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Algo empieza a cifrar tus documentos</span><time>0:28</time></button></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="noche reto" hidden>
       <div class="ancho">
         <div class="arbitro">
@@ -328,70 +395,113 @@
     </section>
 
     <section id="planes" class="ancho">
-      <h2>Planes</h2>
-      <div class="planes">
-        <article class="inclinable">
-          <h3>CIBRA Free</h3>
-          <p class="precio">$ 0 <span>COP al mes</span></p>
-          <ul>
-            <li>Escaneo de archivos y enlaces</li>
-            <li>Protección en el equipo, con avisos y consejos</li>
-            <li>Retos contra estafas</li>
-            <li>Con publicidad</li>
-          </ul>
-        </article>
-        <article class="inclinable">
-          <h3>CIBRA Plus</h3>
-          <p class="precio">$ 9.900 <span>COP al mes</span></p>
-          <ul>
-            <li>Todo lo de Free, sin publicidad</li>
-            <li>Línea de tiempo de cada alerta</li>
-            <li>Verificaciones prioritarias</li>
-          </ul>
-        </article>
-        <article class="total inclinable">
-          <h3>CIBRA Total</h3>
-          <p class="precio">$ 19.900 <span>COP al mes</span></p>
-          <ul>
-            <li>Todo lo de Plus</li>
-            <li>Protección compartida para 5 personas</li>
-            <li>Consola que cruza las señales del grupo, si cada quien lo permite</li>
-          </ul>
-        </article>
+      <div class="presenta">
+        <h2>Planes</h2>
+        <p>Todos protegen tu equipo igual. Lo que cambia es la publicidad, el detalle de las alertas y si cuidas a más personas.</p>
       </div>
-      <p class="small">Durante la versión de prueba no hay cobros: los planes se activan con un código.</p>
+      <div class="tabla-planes">
+        <table>
+          <caption class="lector">Comparación de los planes de Cibra</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Free</span><span class="precio"><span class="signo">$ </span>0</span><span class="mes">COP al mes</span></th>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Plus</span><span class="precio"><span class="signo">$ </span>9.900</span><span class="mes">COP al mes</span></th>
+              <th scope="col" class="total"><span class="plan"><span class="sobra">CIBRA </span>Total</span><span class="precio"><span class="signo">$ </span>19.900</span><span class="mes">COP al mes</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Escaneo de archivos y enlaces</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Protección en el equipo, con avisos y consejos</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Retos contra estafas</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Sin publicidad</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Línea de tiempo de cada alerta</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Verificaciones prioritarias</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Protección compartida para 5 personas</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Consola que cruza las señales del grupo, si cada quien lo permite</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Durante la versión de prueba no hay cobros: los planes se activan con un código desde la app.</p>
     </section>
 
-    <section id="instalar" class="ancho instalar">
-      <h2>Cómo instalarlo</h2>
-      <div>
-      <p>No necesitas instalar nada más.</p>
-      <ol class="camino">
-        <li><strong>Descarga</strong> <code>Cibra-setup.exe</code> y ábrelo con doble clic.</li>
-        <li>Si aparece <strong>“Windows protegió su PC”</strong>, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</li>
-        <li><strong>Instala</strong> y abre Cibra. Puedes escanear sin crear cuenta.</li>
-      </ol>
-      <p class="note">El aviso de SmartScreen aparece porque esta versión de prueba no tiene firma digital. Ejecútala solo si la descargaste desde esta página.</p>
-      <p>En Mac, si no abre: <strong>Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos</strong>.</p>
+    <section id="requisitos" class="ancho requisitos">
+      <div class="presenta">
+        <h2>Requisitos mínimos</h2>
+        <p>Cibra es liviana: el instalador pesa menos de 2 MB en Windows.</p>
       </div>
+      <div class="tabla-requisitos">
+        <table>
+          <caption class="lector">Requisitos para instalar Cibra</caption>
+          <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sistema</th><td>Windows 10 u 11</td><td>macOS 10.13 o posterior</td></tr>
+            <tr><th scope="row">Procesador</th><td>64 bits (x64)</td><td>Intel o Apple Silicon</td></tr>
+            <tr><th scope="row">Componentes</th><td>Microsoft Edge WebView2. Viene con Windows 11; si falta, el instalador lo descarga.</td><td>Ninguno adicional</td></tr>
+            <tr><th scope="row">Descarga</th><td>1,8 MB (.exe) o 2,4 MB (.msi)</td><td>4,5 MB (.dmg)</td></tr>
+            <tr><th scope="row">Permisos</th><td>El instalador .exe no pide ser administrador</td><td>Los de una app normal</td></tr>
+            <tr><th scope="row">Internet</th><td>Para consultar amenazas nuevas y usar tu cuenta. El escaneo funciona sin conexión.</td><td>Igual que en Windows</td></tr>
+            <tr><th scope="row">Cuenta</th><td>Opcional. Sin cuenta funciona como CIBRA Free.</td><td>Igual que en Windows</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Cibra no reemplaza a Windows Defender: déjalo activado.</p>
+    </section>
+
+    <section id="guia" class="ancho guia">
+      <div class="presenta">
+        <h2>Guía de uso</h2>
+        <p>Cinco pasos para dejar Cibra lista. Toma unos minutos.</p>
+      </div>
+      <ol class="camino">
+        <li><h3>Descarga e instala</h3><p>Abre <code>Cibra-setup.exe</code>. Si aparece <strong>“Windows protegió su PC”</strong>, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. El aviso sale porque esta versión de prueba no tiene firma digital: ejecútala solo si la descargaste desde esta página. En Mac, si no abre: <strong>Ajustes del Sistema</strong>, <strong>Privacidad y seguridad</strong>, <strong>Abrir de todos modos</strong>.</p></li>
+        <li><h3>Escanea tu carpeta de Descargas</h3><p>En <strong>Escanear</strong>, elige la carpeta. Si algo es sospechoso, Cibra te explica por qué y te ofrece ponerlo en cuarentena.</p></li>
+        <li><h3>Activa el escudo de enlaces</h3><p>En <strong>Inicio</strong>, activa <strong>Escudo de enlaces</strong>. Cibra revisará los enlaces que copies. También puedes pegar un SMS o un mensaje de WhatsApp para revisarlo.</p></li>
+        <li><h3>Vigila tu equipo y haz un simulacro</h3><p>En <strong>Protección</strong>, activa <strong>Vigilar este equipo</strong> y pulsa <strong>Hacer un simulacro</strong> para ver cómo se ve una alerta de ransomware. No toca tus archivos.</p></li>
+        <li><h3>Crea tu cuenta si la necesitas</h3><p>Con una cuenta guardas tu historial, activas tu plan con un código y, en CIBRA Total, invitas a tu grupo.</p></li>
+      </ol>
+      <p><a class="mas" href="#video">Ver los pasos en video <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+    </section>
+
+    <section id="noticias" class="ancho noticias" data-api="https://cibra-api.cibra-worker.workers.dev/v1/news">
+      <div class="presenta">
+        <h2>Noticias de seguridad</h2>
+        <p>Las estafas cambian cada semana. Estos son los titulares más recientes de WeLiveSecurity (ESET) y Kaspersky, en español.</p>
+      </div>
+      <ul class="titulares" aria-live="polite">
+        <li class="fuente"><a href="https://www.welivesecurity.com/es/" rel="noopener"><span class="medio">WeLiveSecurity</span><strong>Investigaciones y alertas de estafas en Latinoamérica</strong><svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+        <li class="fuente"><a href="https://latam.kaspersky.com/blog/" rel="noopener"><span class="medio">Kaspersky</span><strong>Consejos y amenazas recientes para personas y familias</strong><svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+      </ul>
     </section>
 
     <section class="noche cierre">
       <div class="ancho">
         <svg class="vuelo" viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
-          <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" opacity="0.65"/>
+          <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
           <g class="mosca"></g>
         </svg>
         <h2>Deja que la abejita mire primero</h2>
-        <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe">Descargar para Windows</a></p>
+        <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar para Windows</a></p>
       </div>
     </section>
   </main>
 
   <footer class="noche">
     <div class="ancho">
-      <p>Cibra es un proyecto académico hecho en Colombia. No reemplaza a Windows Defender: déjalo activado.</p>
-      <p>No está afiliado a Nequi, Daviplata ni Bancolombia.</p>
+      <div class="columnas">
+        <div class="firma">
+          <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="34" height="34"> CIBRA</a>
+          <p>Antivirus y protección contra estafas, hecho en Colombia.</p>
+          <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar</a>
+        </div>
+        <nav aria-label="Producto"><h2>Producto</h2><ul><li><a href="#producto">Qué hace Cibra</a></li><li><a href="#video">Video</a></li><li><a href="#planes">Planes</a></li></ul></nav>
+        <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="#guia">Guía de uso</a></li><li><a href="#requisitos">Requisitos mínimos</a></li><li><a href="#noticias">Noticias de seguridad</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Privacidad y Ley 1581</a></li><li><a href="https://github.com/jleon116/CIBRA" rel="noopener">Código fuente</a></li><li><a href="https://github.com/jleon116/CIBRA/releases" rel="noopener">Versiones anteriores</a></li></ul></nav>
+      </div>
+      <div class="legal">
+        <p>Cibra es un proyecto académico hecho en Colombia. No reemplaza a Windows Defender: déjalo activado.</p>
+        <p>No está afiliado a Nequi, Daviplata, Bancolombia, ESET ni Kaspersky.</p>
+      </div>
     </div>
   </footer>
 </body>

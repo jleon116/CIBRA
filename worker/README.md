@@ -6,6 +6,7 @@
 | `GET /v1/me` | Plan del usuario (requiere sesión de Supabase) |
 | `POST /v1/check/url` `{ "url": "..." }` | Lista de amenazas + heurística, con caché KV |
 | `POST /v1/check/hashes` `{ "sha256": [...] }` | Hasta 50 hashes |
+| `GET /v1/news` | Titulares recientes de WeLiveSecurity y Kaspersky (RSS), con caché KV de 1 hora |
 
 ## Desplegar
 

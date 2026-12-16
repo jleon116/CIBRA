@@ -263,6 +263,76 @@ async function ingest(request: Request, env: Env) {
     { apikey: key, ...(key.startsWith('sb_') ? {} : { authorization: `Bearer ${key}` }) });
 }
 
+// Noticias de seguridad en español para la página de descarga: solo titular, enlace, fuente y fecha.
+export interface NewsItem {
+  title: string;
+  url: string;
+  source: string;
+  published: string;
+}
+
+export const FEEDS = [
+  { source: 'WeLiveSecurity', url: 'https://www.welivesecurity.com/es/rss/feed/', host: 'welivesecurity.com' },
+  { source: 'Kaspersky', url: 'https://latam.kaspersky.com/blog/feed/', host: 'kaspersky.com' },
+];
+const NEWS_KEY = 'news:v1';
+const PER_SOURCE = 3;
+const MAX_FEED = 512 * 1024;
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const clean = (raw: string) => raw
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] !== '#') return ENTITIES[e.toLowerCase()] ?? m;
+    const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1));
+    return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : '';
+  })
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const tag = (xml: string, name: string) => xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i'))?.[1] ?? '';
+
+export function parseFeed(xml: string, feed: (typeof FEEDS)[number]): NewsItem[] {
+  const items: NewsItem[] = [];
+  for (const chunk of xml.split(/<item[\s>]/i).slice(1)) {
+    const title = clean(tag(chunk, 'title')).replace(/\s*\|\s*Blog oficial de Kaspersky$/i, '').slice(0, 180);
+    const link = clean(tag(chunk, 'link'));
+    const date = new Date(clean(tag(chunk, 'pubDate')));
+    let url: URL;
+    try {
+      url = new URL(link);
+    } catch {
+      continue;
+    }
+    const host = url.hostname;
+    if (!title || url.protocol !== 'https:' || Number.isNaN(date.getTime())) continue;
+    if (host !== feed.host && !host.endsWith(`.${feed.host}`)) continue;
+    items.push({ title, url: url.href, source: feed.source, published: date.toISOString() });
+  }
+  return items.sort((a, b) => b.published.localeCompare(a.published)).slice(0, PER_SOURCE);
+}
+
+async function readFeed(feed: (typeof FEEDS)[number]): Promise<NewsItem[]> {
+  const res = await fetch(feed.url, {
+    headers: { 'user-agent': 'CibraNews/1.0 (+https://cibra.cibra-worker.workers.dev)', accept: 'application/rss+xml, text/xml' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) return [];
+  return parseFeed((await res.text()).slice(0, MAX_FEED), feed);
+}
+
+async function news(env: Env, ctx: Ctx) {
+  const cached = (await env.CACHE.get(NEWS_KEY, 'json').catch(() => null)) as { items: NewsItem[] } | null;
+  if (cached) return cached;
+  const lists = await Promise.all(FEEDS.map((feed) => readFeed(feed).catch(() => [])));
+  const items = lists.flat().sort((a, b) => b.published.localeCompare(a.published));
+  const body = { items, updated: new Date().toISOString() };
+  // Si todas fallan se reintenta pronto; si no, la lista dura una hora.
+  ctx.waitUntil(env.CACHE.put(NEWS_KEY, JSON.stringify(body), { expirationTtl: items.length ? 3600 : 120 }).catch(() => {}));
+  return body;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
@@ -270,6 +340,9 @@ export default {
     try {
       if (request.method === 'GET' && pathname === '/v1/health') {
         return json({ ok: true, database: hasDatabase(env) });
+      }
+      if (request.method === 'GET' && pathname === '/v1/news') {
+        return Response.json(await news(env, ctx), { headers: { ...headers, 'cache-control': 'public, max-age=900' } });
       }
       if (request.method === 'GET' && pathname === '/v1/me') {
         const caller = await authorize(request, env);

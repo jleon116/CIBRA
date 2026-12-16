@@ -147,3 +147,46 @@ test('incidentes: se leen con el token de la persona y se valida el estado', asy
   assert.equal((await call(`/v1/incidents/${DEVICE}/status`, { status: 'borrado' }, token)).status, 400);
   assert.equal((await call('/v1/incidents/1;drop/status', { status: 'resolved' }, token)).status, 400);
 });
+
+test('noticias: lee las fuentes, limpia los titulares, descarta enlaces ajenos y usa caché', async () => {
+  const kv = new Map<string, string>();
+  let fetches = 0;
+  const allow = { limit: async () => ({ success: true }) };
+  const env: Env = {
+    CACHE: { get: async (k) => (kv.has(k) ? JSON.parse(kv.get(k)!) : null), put: async (k, v) => void kv.set(k, v) },
+    LIMIT_ANON: allow, LIMIT_USER: allow, LIMIT_PRIORITY: allow,
+  };
+  const item = (title: string, link: string, date: string) =>
+    `<item><title><![CDATA[${title}]]></title><link>${link}</link><pubDate>${date}</pubDate></item>`;
+  globalThis.fetch = (async (url: string) => {
+    fetches += 1;
+    if (String(url).includes('kaspersky')) {
+      return new Response(`<rss><channel><title>Blog</title>${item('Estafa por SMS &amp; WhatsApp | Blog oficial de Kaspersky', 'https://latam.kaspersky.com/blog/sms/', 'Tue, 15 Dec 2026 20:46:33 +0000')}</channel></rss>`);
+    }
+    return new Response(`<rss><channel>${[
+      item('Falso premio de &#8220;Nequi&#8221;', 'https://www.welivesecurity.com/es/estafas/premio/', 'Mon, 14 Dec 2026 10:00:00 +0000'),
+      item('Enlace a otro sitio', 'https://malo.example/x', 'Mon, 14 Dec 2026 11:00:00 +0000'),
+      item('Sin https', 'http://www.welivesecurity.com/es/x/', 'Mon, 14 Dec 2026 12:00:00 +0000'),
+      item('<b>Sin fecha</b>', 'https://www.welivesecurity.com/es/y/', 'nunca'),
+    ].join('')}</channel></rss>`);
+  }) as typeof fetch;
+
+  const pending: Promise<unknown>[] = [];
+  const get = async () => {
+    const res = await worker.fetch(new Request('https://api.example/v1/news'), env, { waitUntil: (p) => void pending.push(p) });
+    await Promise.all(pending);
+    return { res, data: (await res.json()) as { items: { title: string; url: string; source: string; published: string }[] } };
+  };
+
+  const { res, data } = await get();
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('cache-control')!, /max-age=900/);
+  assert.deepEqual(data.items.map((i) => [i.source, i.title]), [
+    ['Kaspersky', 'Estafa por SMS & WhatsApp'],
+    ['WeLiveSecurity', 'Falso premio de “Nequi”'],
+  ]);
+  assert.equal(data.items[1].url, 'https://www.welivesecurity.com/es/estafas/premio/');
+  assert.equal(fetches, 2);
+  await get();
+  assert.equal(fetches, 2, 'la segunda visita sale de la caché');
+});
