@@ -123,3 +123,10 @@ form.stack label:not(.switch) { font-weight: 700; margin-top: 0.4rem; }
 .timeline li { display: flex; gap: 0.75rem; padding: 0.35rem 0 0.35rem 0.75rem; }
 .timeline time { flex: none; min-width: 6.5rem; font-variant-numeric: tabular-nums; }
 .timeline small { display: block; }
+
+/* Aviso de versión nueva */
+.actualizacion { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; background: var(--blanco); border: 2px solid var(--verde-sombra); border-radius: 16px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; }
+.actualizacion h2 { font-size: 1.1rem; margin: 0; }
+.actualizacion p { margin: 0; }
+.actualizacion .novedades { white-space: pre-line; color: var(--hoja); }
+.actualizacion .acciones { display: flex; gap: 0.5rem; }

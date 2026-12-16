@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
 import logo from '../icon.svg';
 import { Abeja, AbejaDefs } from './components/Abeja.tsx';
+import { Actualizacion } from './components/Actualizacion.tsx';
 import { FREE, supabase, syncDevice } from './lib/cloud.ts';
 import { useEdr } from './lib/edr.ts';
 import { inApp } from './lib/native.ts';
@@ -81,6 +82,7 @@ export function App() {
         </div>
       </nav>
       <main>
+        <Actualizacion />
         {/* El escáner queda montado para no perder el progreso al cambiar de vista. */}
         <div hidden={view !== 'scan'}><Scan /></div>
         {view === 'home' && (

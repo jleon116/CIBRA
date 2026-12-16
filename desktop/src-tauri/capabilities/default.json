@@ -6,6 +6,8 @@
     "dialog:allow-open",
     "clipboard-manager:allow-read-text",
     "notification:default",
-    "opener:default"
+    "opener:default",
+    "updater:default",
+    "process:allow-restart"
   ]
 }

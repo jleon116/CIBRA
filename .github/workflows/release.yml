@@ -1,5 +1,6 @@
-# Publica los instaladores en GitHub Releases.
+# Publica los instaladores en GitHub Releases, firmados para el actualizador de la app.
 # Se lanza al subir un tag vX.Y.Z (igual a la versión de tauri.conf.json) o a mano desde Actions.
+# Las novedades salen de .github/novedades/vX.Y.Z.md: la app las muestra al ofrecer la actualización.
 name: Release
 
 on:
@@ -58,10 +59,12 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TAG: ${{ needs.test.outputs.tag }}
     steps:
+      - uses: actions/checkout@v7
       - run: |
+          notes=".github/novedades/$TAG.md"
+          [ -f "$notes" ] || { echo "Mejoras y correcciones." > "$notes"; }
           gh release view "$TAG" >/dev/null 2>&1 ||
-            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Cibra $TAG" \
-              --notes "Instaladores sin firma digital. Windows: Más información → Ejecutar de todas formas."
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Cibra $TAG" --notes-file "$notes"
 
   windows:
     needs: [test, draft]
@@ -76,6 +79,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run tauri -w @cibra/desktop -- build --bundles nsis,msi
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - run: cargo test --release --locked --manifest-path desktop/src-tauri/Cargo.toml -p cibra-scanner -p cibra-edr
       - name: Subir instaladores
         shell: bash
@@ -85,9 +91,11 @@ jobs:
         run: |
           bundle=desktop/src-tauri/target/release/bundle
           cp "$bundle"/nsis/*.exe Cibra-setup.exe
+          cp "$bundle"/nsis/*.exe.sig Cibra-setup.exe.sig
           cp "$bundle"/msi/*.msi Cibra.msi
+          cp "$bundle"/msi/*.msi.sig Cibra.msi.sig
           sha256sum Cibra-setup.exe Cibra.msi > SHA256SUMS-windows.txt
-          gh release upload "$TAG" Cibra-setup.exe Cibra.msi SHA256SUMS-windows.txt --clobber
+          gh release upload "$TAG" Cibra-setup.exe Cibra-setup.exe.sig Cibra.msi Cibra.msi.sig SHA256SUMS-windows.txt --clobber
 
   macos:
     needs: [test, draft]
@@ -102,14 +110,20 @@ jobs:
           cache: npm
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: npm ci
-      - run: npm run tauri -w @cibra/desktop -- build --target universal-apple-darwin --bundles dmg
+      - run: npm run tauri -w @cibra/desktop -- build --target universal-apple-darwin --bundles app,dmg
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Subir instalador
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.test.outputs.tag }}
         run: |
-          cp desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg Cibra.dmg
-          gh release upload "$TAG" Cibra.dmg --clobber
+          bundle=desktop/src-tauri/target/universal-apple-darwin/release/bundle
+          cp "$bundle"/dmg/*.dmg Cibra.dmg
+          cp "$bundle"/macos/*.app.tar.gz Cibra.app.tar.gz
+          cp "$bundle"/macos/*.app.tar.gz.sig Cibra.app.tar.gz.sig
+          gh release upload "$TAG" Cibra.dmg Cibra.app.tar.gz Cibra.app.tar.gz.sig --clobber
 
   publish:
     needs: [test, windows, macos]
@@ -119,9 +133,29 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.test.outputs.tag }}
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ needs.test.outputs.tag }}
-        run: gh release edit "$TAG" --draft=false --latest
+      # latest.json le dice a las apps instaladas qué versión hay y dónde está cada paquete firmado.
+      - name: Crear latest.json
+        run: |
+          gh release download "$TAG" --pattern '*.sig' --dir firmas
+          gh release view "$TAG" --json body --jq .body > novedades.txt
+          node - <<'JS'
+          const fs = require('fs');
+          const { TAG, GH_REPO } = process.env;
+          const url = (file) => `https://github.com/${GH_REPO}/releases/download/${TAG}/${file}`;
+          const sig = (file) => fs.existsSync(`firmas/${file}.sig`) ? fs.readFileSync(`firmas/${file}.sig`, 'utf8').trim() : null;
+          const platforms = {};
+          const add = (keys, file) => { const signature = sig(file); if (signature) for (const k of keys) platforms[k] = { signature, url: url(file) }; };
+          add(['windows-x86_64', 'windows-x86_64-nsis'], 'Cibra-setup.exe');
+          add(['windows-x86_64-msi'], 'Cibra.msi');
+          add(['darwin-x86_64', 'darwin-aarch64'], 'Cibra.app.tar.gz'); // macOS es opcional
+          if (!platforms['windows-x86_64']) throw new Error('Falta la firma del instalador de Windows');
+          const latest = { version: TAG.replace(/^v/, ''), notes: fs.readFileSync('novedades.txt', 'utf8').trim(), pub_date: new Date().toISOString(), platforms };
+          fs.writeFileSync('latest.json', JSON.stringify(latest, null, 2));
+          JS
+          gh release upload "$TAG" latest.json --clobber
+      - run: gh release edit "$TAG" --draft=false --latest
