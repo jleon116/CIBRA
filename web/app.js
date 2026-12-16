@@ -348,3 +348,34 @@ fetch(noticias.dataset.api, { signal: AbortSignal.timeout(8000) })
     }));
   })
   .catch(() => {});
+
+// Planes: pago mensual o anual. El descuento anual se cambia aquí.
+const DESCUENTO_ANUAL = 0.2;
+const pesos = (n) => n.toLocaleString("es-CO");
+const signo = "$\u00a0";
+const anual = (mensual) => Math.round((mensual * 12 * (1 - DESCUENTO_ANUAL)) / 1000) * 1000;
+const periodo = document.querySelector('.periodo');
+const precios = [...document.querySelectorAll('.precio[data-mensual]')];
+document.querySelector('[data-descuento]').textContent = Math.round(DESCUENTO_ANUAL * 100);
+function cobrar(modo) {
+  periodo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.periodo === modo)));
+  precios.forEach((precio) => {
+    const mensual = Number(precio.dataset.mensual);
+    const th = precio.closest('th');
+    const ahorro = mensual * 12 - anual(mensual);
+    const porMes = Math.round(anual(mensual) / 12);
+    precio.querySelector('.cifra').textContent = pesos(modo === 'anio' ? anual(mensual) : mensual);
+    th.querySelector('.mes').textContent = modo === 'anio' ? 'COP al año' : 'COP al mes';
+    let texto = '';
+    if (modo === 'anio' && mensual) {
+      texto = `Equivale a ${signo}${pesos(porMes)} al mes. Ahorras ${signo}${pesos(ahorro)} al año.`;
+      if (th.classList.contains('total')) texto += ` Menos de ${signo}${pesos(Math.ceil(porMes / 5 / 100) * 100)} al mes por persona.`;
+    }
+    th.querySelector('.equivale').textContent = texto;
+  });
+}
+periodo.addEventListener('click', (e) => {
+  const boton = e.target.closest('button');
+  if (boton) cobrar(boton.dataset.periodo);
+});
+periodo.hidden = false;

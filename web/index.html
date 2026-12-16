@@ -54,7 +54,10 @@
     <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-noticia" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moneda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.8 9.2c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2.1 2.8 1 2.8 2.2-1.2 2.1-2.8 2.1c-1.4 0-2.5-.6-2.9-1.6M12 6v1.7M12 16.1V18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 5.8a3 3 0 0 1 0 5.6M17 14.3c2 .6 3.3 2.2 3.5 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pluma" viewBox="0 0 24 24"><path d="M19.5 4.5C12 5 7 10 5.5 18.5M19.5 4.5c.5 6-4 11-11.5 11.5M9 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-co" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
   <header class="barra">
@@ -80,15 +83,17 @@
             </div>
           </li>
           <li><a class="enlace-menu" href="#planes">Planes</a></li>
+          <li><a class="enlace-menu" href="#diferencia">Por qué Cibra</a></li>
+          <li><a class="enlace-menu" href="#nosotros">Nosotros</a></li>
           <li class="grupo">
             <button type="button" class="despliega" aria-expanded="false" aria-controls="sub-recursos">Recursos <svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
             <div class="panel" id="sub-recursos">
               <ul class="enlaces">
                 <li><a href="#guia"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><span><strong>Guía de uso</strong>Instala y deja Cibra lista en cinco pasos.</span></a></li>
                 <li><a href="#requisitos"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><span><strong>Requisitos mínimos</strong>Qué necesita tu computador.</span></a></li>
+                <li><a href="#soporte"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Soporte</strong>Instalación, alertas, tu cuenta y tus datos.</span></a></li>
                 <li><a href="#noticias"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-noticia"/></svg><span><strong>Noticias de seguridad</strong>Estafas y amenazas recientes, en español.</span></a></li>
                 <li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg><span><strong>Privacidad y Ley 1581</strong>Qué datos se tratan y cómo pedir que los borren.</span></a></li>
-                <li><a href="https://github.com/jleon116/CIBRA" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-codigo"/></svg><span><strong>Código fuente</strong>Todo el proyecto está publicado en GitHub.</span></a></li>
               </ul>
             </div>
           </li>
@@ -411,30 +416,111 @@
         <h2>Planes</h2>
         <p>Todos protegen tu equipo igual. Lo que cambia es la publicidad, el detalle de las alertas y si cuidas a más personas.</p>
       </div>
+      <div class="periodo" role="group" aria-label="Forma de pago" hidden>
+        <button type="button" data-periodo="mes" aria-pressed="true">Pago mensual</button>
+        <button type="button" data-periodo="anio" aria-pressed="false">Pago anual <span class="ahorro">Ahorra <span data-descuento>20</span>%</span></button>
+      </div>
       <div class="tabla-planes">
         <table>
           <caption class="lector">Comparación de los planes de Cibra</caption>
           <thead>
             <tr>
               <td></td>
-              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Free</span><span class="precio"><span class="signo">$ </span>0</span><span class="mes">COP al mes</span></th>
-              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Plus</span><span class="precio"><span class="signo">$ </span>9.900</span><span class="mes">COP al mes</span></th>
-              <th scope="col" class="total"><span class="plan"><span class="sobra">CIBRA </span>Total</span><span class="precio"><span class="signo">$ </span>19.900</span><span class="mes">COP al mes</span></th>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Free</span><span class="precio" data-mensual="0"><span class="signo">$ </span><span class="cifra">0</span></span><span class="mes">COP al mes</span><span class="equivale" aria-live="polite"></span></th>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Plus</span><span class="precio" data-mensual="9900"><span class="signo">$ </span><span class="cifra">9.900</span></span><span class="mes">COP al mes</span><span class="equivale" aria-live="polite"></span></th>
+              <th scope="col" class="total"><span class="insignia">Para 5 personas</span><span class="plan"><span class="sobra">CIBRA </span>Total</span><span class="precio" data-mensual="19900"><span class="signo">$ </span><span class="cifra">19.900</span></span><span class="mes">COP al mes</span><span class="equivale" aria-live="polite"></span></th>
             </tr>
           </thead>
           <tbody>
             <tr><th scope="row">Escaneo de archivos y enlaces con VirusTotal</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
             <tr><th scope="row">Protección en el equipo, con avisos y consejos</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
             <tr><th scope="row">Retos contra estafas</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
-            <tr><th scope="row">Sin publicidad</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
-            <tr><th scope="row">Línea de tiempo de cada alerta</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Sin publicidad <span class="nota">Free muestra publicidad moderada, sin ventanas que interrumpan</span></th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Línea de tiempo de cada alerta (<a href="#edr-xdr">EDR</a>)</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
             <tr><th scope="row">Verificaciones prioritarias</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
             <tr><th scope="row">Protección compartida para 5 personas</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
-            <tr><th scope="row">Consola que cruza las señales del grupo, si cada quien lo permite</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
+            <tr><th scope="row">Consola unificada (<a href="#edr-xdr">XDR</a>) que cruza las señales del grupo, si cada quien lo permite</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">No incluido</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Incluido</span></td></tr>
           </tbody>
         </table>
       </div>
       <p class="small">Durante la versión de prueba no hay cobros: los planes se activan con un código desde la app.</p>
+      <div class="glosario" id="edr-xdr">
+        <h3>¿Qué son EDR y XDR?</h3>
+        <dl>
+          <div>
+            <dt><abbr title="Endpoint Detection and Response">EDR</abbr>: detección y respuesta en tu equipo <span>CIBRA Plus y Total</span></dt>
+            <dd>Un antivirus común te dice “encontré algo”. Con EDR, Cibra además guarda lo que pasó antes y después de cada alerta: qué programa se abrió, qué archivos tocó y qué hizo Cibra. Lo ves en una línea de tiempo para entender cómo empezó y decidir qué hacer, por ejemplo cerrar el programa o ponerlo en cuarentena.</dd>
+          </div>
+          <div>
+            <dt><abbr title="Extended Detection and Response">XDR</abbr>: detección y respuesta extendida <span>CIBRA Total</span></dt>
+            <dd>XDR junta las alertas de varios equipos en una sola consola. En CIBRA Total, la persona que administra el grupo ve si la misma amenaza aparece en el computador de varios miembros, como un enlace falso que le llegó a toda la familia o al equipo de trabajo. Cada quien decide en la app si lo autoriza y puede retirarlo cuando quiera. Se comparte la alerta con tu nombre y el de tu equipo, nunca tus archivos.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="diferencia" class="ancho diferencia">
+      <div class="presenta">
+        <h2>¿Por qué Cibra es diferente a otros antivirus?</h2>
+        <p>Avast, Norton, McAfee y Microsoft Defender protegen contra virus en todo el mundo. Cibra no compite con ellos en eso: se suma a Windows Defender y se enfoca en lo que más golpea a la gente en Colombia.</p>
+      </div>
+      <ol class="razones">
+        <li>
+          <h3>Pagas solo lo que necesitas</h3>
+          <p>Innovación de servicio, social y frugal: empiezas gratis y subes a Plus o Total cuando lo necesites. Usa tecnología probada, como VirusTotal y Windows Defender, para dar buena protección a bajo costo.</p>
+        </li>
+        <li>
+          <h3>Hecho para las estafas de aquí</h3>
+          <p>Reconoce mensajes y enlaces que imitan a Nequi, Daviplata o Bancolombia, con las palabras y los trucos que circulan en Colombia.</p>
+        </li>
+        <li>
+          <h3>Liviano y complementario</h3>
+          <p>El instalador pesa unos 2,5 MB en Windows. Trabaja junto a Windows Defender, no en su lugar, y le suma una capa contra estafas, vigilancia temprana de ransomware y escaneos cuando tú quieras.</p>
+        </li>
+        <li>
+          <h3>Cero archivos en la nube</h3>
+          <p>El análisis ocurre en tu equipo. Solo se consultan huellas de archivos o dominios, sin datos personales, y puedes exportar o eliminar tu información (Ley 1581).</p>
+        </li>
+        <li>
+          <h3>De tu equipo a tu grupo</h3>
+          <p>Con CIBRA Total cuidas hasta 5 personas desde una sola consola de alertas compartidas (<a href="#edr-xdr">EDR y XDR</a>), siempre que cada quien lo autorice.</p>
+        </li>
+      </ol>
+      <div class="tabla-planes tabla-diferencia">
+        <table>
+          <caption class="lector">Cibra comparado con un antivirus tradicional</caption>
+          <thead><tr><td></td><th scope="col">Antivirus tradicional</th><th scope="col" class="total"><span class="plan">CIBRA</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Detecta estafas que imitan a entidades colombianas</th><td>Depende del producto</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí</span></td></tr>
+            <tr><th scope="row">Plan gratuito con escaneo y enlaces</th><td>Depende del producto</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí</span></td></tr>
+            <tr><th scope="row">Precios en pesos colombianos</th><td>Depende del producto</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí</span></td></tr>
+            <tr><th scope="row">Retos para aprender a reconocer estafas</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Poco común</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí</span></td></tr>
+            <tr><th scope="row">Funciona junto a Windows Defender</th><td>Suele reemplazarlo</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí</span></td></tr>
+            <tr><th scope="row">Alertas compartidas para un grupo de 5</th><td>Depende del producto</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Sí, en CIBRA Total</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="nosotros" class="noche nosotros">
+      <div class="ancho">
+        <div class="historia">
+          <h2>Acerca de nosotros</h2>
+          <p>En CIBRA nacimos en Colombia con la convicción de que la seguridad digital no debe ser un privilegio, sino una herramienta al alcance de todas las personas, familias y pequeños emprendimientos, sin importar su capacidad económica.</p>
+          <p>Frente a soluciones tradicionales costosas, pesadas o difíciles de usar, desarrollamos un antivirus colombiano accesible, liviano y educativo que protege lo que más te importa en tu día a día digital.</p>
+        </div>
+        <div class="rumbo">
+          <article><h3>Misión</h3><p>Brindar protección digital accesible, liviana y confiable para personas, familias y pequeños emprendimientos en Colombia, combinando detección proactiva de amenazas, educación digital interactiva y cuidado compartido para que cualquier usuario navegue y proteja sus dispositivos con tranquilidad.</p></article>
+          <article><h3>Visión</h3><p>Consolidarnos como la alternativa referente de ciberseguridad cotidiana en Colombia, reconocida por democratizar la protección de dispositivos, impulsar la prevención mediante educación digital y fortalecer la confianza de hogares y pequeños negocios en todo el país.</p></article>
+        </div>
+        <h3 class="subtitulo">Nuestro valor agregado</h3>
+        <ul class="valor">
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-moneda"/></svg><h4>Alivio económico real</h4><p>Empiezas gratis con protección esencial y escalas a planes flexibles en pesos colombianos, sin barreras de entrada.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-grupo"/></svg><h4>Protección compartida</h4><p>Cuida hasta 5 dispositivos de tu familia o tu pequeño emprendimiento desde una sola cuenta.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><h4>Educación digital activa</h4><p>No solo bloqueamos amenazas: te enseñamos a reconocer estafas con retos interactivos que además desbloquean beneficios.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><h4>Privacidad y simplicidad</h4><p>Una interfaz sencilla para el uso diario, sin subir tus archivos personales a la nube y respetando la Ley 1581 (Habeas Data).</p></li>
+        </ul>
+      </div>
     </section>
 
     <section id="requisitos" class="ancho requisitos">
@@ -475,6 +561,40 @@
       <p><a class="mas" href="#video">Ver los pasos en video <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
     </section>
 
+    <section id="soporte" class="ancho soporte">
+      <div class="presenta">
+        <h2>Soporte</h2>
+        <p>Respuestas a lo que más nos preguntan. Si algo no funciona, cuéntanos.</p>
+      </div>
+      <div class="temas">
+        <div class="tema">
+          <h3>Instalación</h3>
+          <details><summary>Windows dice “Windows protegió su PC”<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Sale porque esta versión de prueba no tiene firma digital. Hazlo solo si descargaste Cibra desde esta página.</p></details>
+          <details><summary>En Mac no abre<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Ve a <strong>Ajustes del Sistema</strong>, <strong>Privacidad y seguridad</strong> y pulsa <strong>Abrir de todos modos</strong>.</p></details>
+          <details><summary>¿Tengo que desactivar Windows Defender?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>No. Cibra trabaja junto a Windows Defender y le suma protección contra estafas. Déjalo activado.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Actualizaciones y cuenta</h3>
+          <details><summary>¿Cómo actualizo Cibra?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Solo. Cuando sale una versión nueva, la app muestra un aviso al abrirse; pulsa <strong>Actualizar ahora</strong> y Cibra se instala y vuelve a abrir. Las actualizaciones van firmadas. También puedes descargar el instalador otra vez desde esta página.</p></details>
+          <details><summary>¿Cómo activo mi plan con un código?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Entra a <strong>Cuenta</strong>, escribe el código en <strong>Código de activación</strong> y pulsa <strong>Activar</strong>. Durante la versión de prueba no hay cobros.</p></details>
+          <details><summary>¿Cómo invito a mi grupo en CIBRA Total?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>En <strong>Mi grupo</strong>, pulsa <strong>Crear código</strong> y compártelo. La otra persona lo escribe en <strong>¿Te invitaron?</strong> y pulsa <strong>Unirme</strong>. Cada quien puede salir del grupo cuando quiera.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Alertas y archivos</h3>
+          <details><summary>Cibra marcó como sospechoso un archivo que es mío<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Si lo pusiste en cuarentena, no se borró: en <strong>Protección</strong>, busca <strong>Cuarentena</strong> y pulsa <strong>Restaurar</strong>. Vuelve a su carpeta original. Restáuralo solo si sabes de dónde viene.</p></details>
+          <details><summary>El escudo de enlaces no me avisó<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>El escudo y la vigilancia del equipo funcionan mientras la app está abierta. Revisa en <strong>Inicio</strong> que <strong>Escudo de enlaces</strong> esté activado. También puedes pegar el mensaje para revisarlo.</p></details>
+          <details><summary>Ya toqué un enlace falso, ¿qué hago?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>No escribas más datos. Llama a tu banco por el número oficial de la app o de tu tarjeta, cambia tu clave desde la app oficial y escanea tu carpeta de Descargas con Cibra.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Privacidad y desinstalación</h3>
+          <details><summary>¿Cómo descargo o borro mis datos?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>En <strong>Cuenta</strong>, sección <strong>Mis datos (Ley 1581)</strong>, pulsa <strong>Exportar mis datos</strong>. Para borrarlo todo, usa <strong>Eliminar mi cuenta</strong>. <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Política de privacidad</a></p></details>
+          <details><summary>¿Cómo desinstalo Cibra?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>En Windows: <strong>Configuración</strong>, <strong>Aplicaciones</strong>, <strong>Aplicaciones instaladas</strong>, busca Cibra y pulsa <strong>Desinstalar</strong>. En Mac: arrastra Cibra desde Aplicaciones a la Papelera.</p></details>
+        </div>
+      </div>
+      <p class="ayuda"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>¿No encontraste tu respuesta?</strong> Cuéntanos qué pasó, con la versión de Cibra y tu sistema. No incluyas claves ni datos personales.</span>
+        <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Reportar un problema <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+    </section>
+
     <section id="noticias" class="ancho noticias" data-api="https://cibra-api.cibra-worker.workers.dev/v1/news">
       <div class="presenta">
         <h2>Noticias de seguridad</h2>
@@ -509,13 +629,13 @@
           <p>Antivirus y protección contra estafas, hecho en Colombia.</p>
           <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar</a>
         </div>
-        <nav aria-label="Producto"><h2>Producto</h2><ul><li><a href="#producto">Qué hace Cibra</a></li><li><a href="#video">Video</a></li><li><a href="#planes">Planes</a></li></ul></nav>
-        <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="#guia">Guía de uso</a></li><li><a href="#requisitos">Requisitos mínimos</a></li><li><a href="#noticias">Noticias de seguridad</a></li></ul></nav>
-        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Privacidad y Ley 1581</a></li><li><a href="https://github.com/jleon116/CIBRA" rel="noopener">Código fuente</a></li><li><a href="https://github.com/jleon116/CIBRA/releases" rel="noopener">Versiones anteriores</a></li></ul></nav>
+        <nav aria-label="Producto"><h2>Producto</h2><ul><li><a href="#producto">Qué hace Cibra</a></li><li><a href="#video">Video</a></li><li><a href="#planes">Planes</a></li><li><a href="#diferencia">Por qué Cibra</a></li><li><a href="#nosotros">Nosotros</a></li></ul></nav>
+        <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="#guia">Guía de uso</a></li><li><a href="#requisitos">Requisitos mínimos</a></li><li><a href="#soporte">Soporte</a></li><li><a href="#noticias">Noticias de seguridad</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Privacidad y Ley 1581</a></li><li><a href="https://github.com/jleon116/CIBRA/releases" rel="noopener">Versiones anteriores</a></li></ul></nav>
       </div>
       <div class="legal">
         <p>Cibra es un proyecto académico hecho en Colombia. No reemplaza a Windows Defender: déjalo activado.</p>
-        <p>No está afiliado a Nequi, Daviplata, Bancolombia, ESET, Kaspersky ni VirusTotal.</p>
+        <p>No está afiliado a Nequi, Daviplata, Bancolombia, ESET, Kaspersky, VirusTotal, Avast, Norton, McAfee ni Microsoft.</p>
       </div>
     </div>
   </footer>

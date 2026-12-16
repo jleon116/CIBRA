@@ -389,3 +389,74 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
   .barra .button.corto { padding-inline: 0.75rem !important; font-size: 0.95rem; }
 }
 @media (prefers-reduced-motion: reduce) { .flecha, .chevron, .capitulos button, .titulares a { transition: none; } .despliega[aria-expanded='true'] + .panel { animation: none; } }
+
+/* Planes: selector de pago mensual o anual. */
+.periodo { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.3rem; margin-bottom: 1.5rem; background: #fff; border: 1px solid var(--linea); border-radius: 999px; }
+.periodo button { display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-weight: 700; color: var(--tinta); background: none; border: 0; border-radius: 999px; padding: 0.55rem 1.2rem; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.periodo button[aria-pressed='true'] { background: var(--noche); color: #fff; }
+.ahorro { font-size: 0.8rem; background: var(--verde); color: var(--borde); border-radius: 999px; padding: 0.1rem 0.55rem; }
+.equivale { display: block; max-width: 15rem; margin: 0.4rem auto 0; font-size: 0.82rem; font-weight: 400; line-height: 1.35; color: var(--hoja); }
+.equivale:empty { display: none; }
+.total .equivale { color: var(--verde); }
+.insignia { display: inline-block; margin-bottom: 0.6rem; font-size: 0.78rem; font-weight: 700; background: var(--verde); color: var(--borde); border-radius: 999px; padding: 0.15rem 0.7rem; }
+.nota { display: block; font-size: 0.85rem; color: var(--gris); }
+
+/* Por qué Cibra. */
+.razones { list-style: none; margin: 0 0 3rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 3rem; }
+.razones li { border-top: 3px solid var(--noche); padding-top: 1.1rem; }
+.razones h3 { font-size: 1.4rem; }
+.razones p { margin: 0; color: var(--gris); }
+.tabla-diferencia table { min-width: 36rem; }
+.tabla-diferencia td { color: var(--gris); font-size: 0.95rem; }
+.tabla-diferencia thead th { font: 700 1.1rem Bricolage, sans-serif; }
+
+/* Nosotros. */
+.nosotros { padding-block: 6rem; }
+.historia { max-width: 46rem; }
+.historia p { font-size: 1.2rem; color: #d3e6ee; }
+.rumbo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin: 3rem 0 4rem; }
+.rumbo article { border-left: 3px solid var(--verde); padding: 0.25rem 0 0.25rem 1.5rem; }
+.rumbo h3 { font-size: 1.6rem; color: var(--verde); }
+.rumbo p { margin: 0; color: #d3e6ee; }
+.subtitulo { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.5rem; }
+.valor { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.valor li { background: #fff; color: var(--tinta); border-radius: 20px; padding: 1.5rem; }
+.valor .icono { width: 2.6rem; height: 2.6rem; padding: 0.55rem; border-radius: 12px; background: var(--noche); color: var(--verde); margin-bottom: 1rem; }
+.valor h4 { font: 700 1.2rem/1.2 Bricolage, sans-serif; margin: 0 0 0.5rem; }
+.valor p { margin: 0; color: var(--gris); font-size: 0.98rem; }
+@media (max-width: 34rem) {
+  .periodo { display: flex; }
+  .periodo button { flex: 1; justify-content: center; padding-inline: 0.5rem; white-space: nowrap; font-size: 0.92rem; gap: 0.35rem; }
+  .ahorro { font-size: 0.7rem; padding-inline: 0.4rem; }
+  .equivale { font-size: 0.7rem; }
+  .insignia { font-size: 0.66rem; padding-inline: 0.4rem; }
+  .tabla-diferencia table { min-width: 0; table-layout: fixed; }
+  .tabla-diferencia td { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .periodo button { transition: none; } }
+
+/* Soporte: preguntas por tema. */
+.temas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 2.5rem 3rem; }
+.tema h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
+.tema details { border-bottom: 1px solid var(--linea); }
+.tema summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0.2rem; font-weight: 700; cursor: pointer; list-style: none; }
+.tema summary::-webkit-details-marker { display: none; }
+.tema summary:hover { color: var(--hoja); }
+.tema summary .chevron { color: var(--hoja); transition: rotate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tema details[open] summary .chevron { rotate: 180deg; }
+.tema details p { margin: 0 0 1.1rem; padding-inline: 0.2rem; color: var(--gris); max-width: 62ch; }
+.ayuda { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin: 3rem 0 0; padding: 1.5rem; background: #fff; border: 1px solid var(--linea); border-radius: 22px; }
+.ayuda > .icono { width: 2.6rem; height: 2.6rem; padding: 0.55rem; border-radius: 12px; background: var(--noche); color: var(--verde); }
+.ayuda > span { flex: 1 1 20rem; color: var(--gris); }
+.ayuda strong { display: block; color: var(--tinta); font-family: Bricolage, sans-serif; font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { .tema summary .chevron { transition: none; } }
+
+/* Planes: qué son EDR y XDR. */
+.glosario { margin-top: 3rem; }
+.glosario h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 1.25rem; }
+.glosario dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+.glosario dl > div { background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 1.5rem; }
+.glosario dt { font: 700 1.15rem/1.3 Bricolage, sans-serif; margin-bottom: 0.6rem; }
+.glosario dt span { display: inline-block; margin-left: 0.35rem; font: 700 0.75rem Atkinson, sans-serif; background: var(--noche); color: var(--verde); border-radius: 999px; padding: 0.15rem 0.6rem; vertical-align: 0.15em; }
+.glosario abbr { text-decoration: none; color: var(--hoja); }
+.glosario dd { margin: 0; color: var(--gris); }
