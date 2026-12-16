@@ -21,10 +21,8 @@ function copia(animo) {
 }
 const asomada = copia('alerta');
 const juez = copia('tranquila');
-const despedida = copia('feliz');
 document.querySelector('.pantalla').append(asomada);
 document.querySelector('.arbitro').append(juez);
-document.querySelector('.cierre h2').before(despedida);
 
 document.querySelector('.casos').hidden = false;
 
@@ -253,8 +251,16 @@ if (!calma) {
       autoplay: onScroll({ target: '.cinta', enter: 'bottom top', leave: 'top bottom', sync: true }),
     });
   });
+}
 
-  animate(despedida.querySelector('.brazo'), { rotate: [0, -20, 6, 0], duration: 1100, loop: true, loopDelay: 1400, autoplay: onScroll({ target: '.cierre' }) });
+// Clips de la abejita: se descargan y se reproducen solo cuando están a la vista.
+// Con movimiento reducido se queda la imagen fija.
+if (!calma) {
+  const vigia = new IntersectionObserver((vistos) => vistos.forEach(({ target: clip, isIntersecting }) => {
+    if (isIntersecting) clip.play().catch(() => {});
+    else clip.pause();
+  }), { rootMargin: '150px' });
+  document.querySelectorAll('video.flow').forEach((clip) => vigia.observe(clip));
 }
 
 // Menú principal: submenús que se abren con clic o teclado y se cierran con Escape o al salir.
@@ -291,7 +297,8 @@ barra.addEventListener('focusout', (e) => { if (!barra.contains(e.relatedTarget)
 barra.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', cerrarTodo));
 
 // Video: capítulos que saltan al caso.
-const peli = document.querySelector('.sala video');
+const peli = document.querySelector('.peli');
+const antesala = document.querySelector('.antesala');
 const capitulos = [...document.querySelectorAll('.capitulos button')];
 // El servidor no permite pedir partes del archivo, así que para poder saltar se descarga
 // el video completo (2 MB) la primera vez que alguien lo reproduce.
@@ -303,6 +310,13 @@ const cargarVideo = () => (enMemoria ??= fetch(peli.querySelector('source').src)
     peli.src = URL.createObjectURL(archivo);
   }))
   .catch(() => {}));
+// Antes de reproducir, la abejita invita a ver el video; al empezar se quita.
+antesala.hidden = false;
+antesala.addEventListener('click', () => { void ir(0); peli.focus(); });
+peli.addEventListener('play', () => {
+  antesala.querySelector('video').pause();
+  antesala.remove();
+}, { once: true });
 const ir = (t) => cargarVideo().then(() => {
   if (t !== undefined) peli.currentTime = t;
   return peli.play().catch(() => {});

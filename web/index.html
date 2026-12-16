@@ -126,6 +126,9 @@
         </div>
 
         <div class="puesto">
+        <video class="flow abeja-video" muted loop playsinline preload="none" poster="media/flow-portada.jpg" width="1280" height="720" aria-hidden="true">
+          <source src="media/flow-portada.mp4" type="video/mp4">
+        </video>
         <svg class="bicho" data-animo="tranquila" viewBox="0 0 360 350" role="img" aria-label="La abejita de Cibra, con un escudo y el pulgar arriba">
           <ellipse class="sombra" cx="182" cy="337" rx="90" ry="9" fill="#000" opacity="0.28"/>
           <g class="cuerpo-entero">
@@ -358,13 +361,21 @@
         <p>Tres situaciones que le pasan a cualquiera, resueltas con la app.</p>
       </div>
       <div class="sala">
-        <video controls preload="none" poster="media/cibra-casos.png" width="1040" height="700">
-          <source src="media/cibra-casos.webm" type="video/webm">
-        </video>
+        <div class="reproductor">
+          <video class="peli" controls preload="none" poster="media/cibra-casos.png" width="1040" height="700">
+            <source src="media/cibra-casos.webm" type="video/webm">
+          </video>
+          <button type="button" class="antesala" hidden>
+            <video class="flow" muted loop playsinline preload="none" poster="media/flow-intro.jpg" width="1280" height="720" aria-hidden="true">
+              <source src="media/flow-intro.mp4" type="video/mp4">
+            </video>
+            <span class="pulsa"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Ver el video</span>
+          </button>
+        </div>
         <ol class="capitulos">
-          <li><button type="button" data-t="4"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Un SMS que parece de Nequi</span><time>0:04</time></button></li>
-          <li><button type="button" data-t="16"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Una "factura" que es un programa</span><time>0:16</time></button></li>
-          <li><button type="button" data-t="28"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Algo empieza a cifrar tus documentos</span><time>0:28</time></button></li>
+          <li><button type="button" data-t="4"><span class="miniatura"><video class="flow" muted loop playsinline preload="none" poster="media/flow-sms.jpg" width="1280" height="720" aria-hidden="true"><source src="media/flow-sms.mp4" type="video/mp4"></video><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Un SMS que parece de Nequi</span><time>0:04</time></button></li>
+          <li><button type="button" data-t="16"><span class="miniatura"><video class="flow" muted loop playsinline preload="none" poster="media/flow-factura.jpg" width="1280" height="720" aria-hidden="true"><source src="media/flow-factura.mp4" type="video/mp4"></video><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Una "factura" que es un programa</span><time>0:16</time></button></li>
+          <li><button type="button" data-t="28"><span class="miniatura"><img src="media/cibra-casos.png" alt="" width="1040" height="700" loading="lazy"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Algo empieza a cifrar tus documentos</span><time>0:28</time></button></li>
         </ol>
       </div>
     </section>
@@ -481,6 +492,9 @@
           <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
           <g class="mosca"></g>
         </svg>
+        <video class="flow abeja-cierre" muted loop playsinline preload="none" poster="media/flow-cierre.jpg" width="1280" height="720" aria-hidden="true">
+          <source src="media/flow-cierre.mp4" type="video/mp4">
+        </video>
         <h2>Deja que la abejita mire primero</h2>
         <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Descargar para Windows</a></p>
       </div>
