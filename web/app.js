@@ -245,6 +245,8 @@ if (!calma) {
   animate(titulo.querySelectorAll('.palabra'), { opacity: [0, 1], translateY: ['0.6em', '0em'], rotate: [4, 0], delay: stagger(70), duration: 700, ease: 'outCubic' });
 
   document.querySelectorAll('.fila').forEach((fila, i) => {
+    // Repite las frases para que la fila siga llenando el ancho mientras se desplaza.
+    fila.append(...[...fila.children].map((frase) => frase.cloneNode(true)));
     animate(fila, {
       translateX: i ? [-240, 0] : [0, -420],
       ease: 'linear',

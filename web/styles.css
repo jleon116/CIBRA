@@ -85,11 +85,14 @@ h3 { font-family: Bricolage, sans-serif; line-height: 1.15; margin: 0 0 0.6rem; 
 main > section.ancho, .cero, .cierre { padding-block: 6rem; }
 
 /* Frases de estafa que pasan con el desplazamiento. */
-.cinta { background: var(--verde); color: var(--borde); overflow: hidden; padding-block: 1.1rem; border-block: 3px solid var(--borde); }
-.fila { margin: 0; white-space: nowrap; width: max-content; font: 800 clamp(1.6rem, 4vw, 3rem)/1.35 Bricolage, sans-serif; letter-spacing: -0.02em; }
-.fila .separa { width: 0.62em; height: 0.62em; margin-inline: 0.7em; vertical-align: -0.04em; }
-.fila:first-child { text-decoration: line-through 0.09em var(--alerta); }
-.vuelta { margin-left: -28rem; }
+.cinta { background: var(--verde); color: var(--borde); overflow: hidden; padding-block: 1.4rem 1.6rem; display: grid; gap: 1.1rem; }
+.fila { margin: 0; display: flex; align-items: center; width: max-content; white-space: nowrap; }
+.trampas { gap: 0.9rem; margin-left: -6rem; }
+.sms { display: inline-flex; align-items: center; gap: 0.55rem; background: #fff; color: var(--tinta); font: 700 clamp(0.98rem, 1.6vw, 1.15rem)/1.2 Atkinson, sans-serif; padding: 0.6rem 1.05rem 0.6rem 0.6rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; box-shadow: 0 2px 0 rgb(4 19 31 / 0.12); }
+.sms svg { width: 1.5rem; height: 1.5rem; flex: none; padding: 0.22rem; border-radius: 50%; background: var(--alerta); color: #fff; }
+.consejos { gap: 2.4rem; margin-left: -14rem; font: 800 clamp(1.7rem, 4vw, 2.9rem)/1.1 Bricolage, sans-serif; letter-spacing: -0.025em; }
+.consejo-cinta { display: inline-flex; align-items: center; gap: 0.75rem; }
+.consejo-cinta svg { width: 0.95em; height: 0.95em; flex: none; padding: 0.16em; border-radius: 50%; background: var(--borde); color: var(--verde); }
 
 .presenta { max-width: 46rem; margin-bottom: 2.75rem; }
 .presenta h2 { margin-bottom: 1rem; }
@@ -197,7 +200,6 @@ main > section.ancho, .cero, .cierre { padding-block: 6rem; }
 .inclinable { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.18s ease-out, box-shadow 0.18s; }
 
 .numero { text-shadow: 2px 2px 0 #27bd77, 4px 4px 0 #23ac6d, 6px 6px 0 #1f9b62, 8px 8px 0 #1b8a58, 10px 10px 0 #17794e, 12px 12px 0 #136843, 14px 14px 0 #0f5739, 26px 30px 36px rgb(0 0 0 / 0.45); }
-.cinta .fila { text-shadow: 3px 3px 0 rgb(255 255 255 / 0.45); }
 .button { transition: translate 0.15s, box-shadow 0.15s; }
 .button:hover { translate: 0 -2px; box-shadow: inset 0 -2px 0 rgb(4 19 31 / 0.18), 0 16px 28px -10px rgb(0 0 0 / 0.5); }
 
