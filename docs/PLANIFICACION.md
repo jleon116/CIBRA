@@ -24,7 +24,7 @@ tipos, base de datos de producción con seguridad por filas y sumas de verificac
 | 6. Validación en equipos reales | Instalar la v0.2.1 en un Windows limpio, activar la protección, hacer el simulacro, medir memoria y procesador, ver cómo reaccionan SmartScreen y Defender, y probar el instalador de Mac | Hay una lista de resultados por equipo y se corrigió lo que falló |
 | 7. Documentación legal | Completar [PRIVACIDAD.md](PRIVACIDAD.md): responsable, correo de contacto y región (Supabase está en us-east-2); confirmar el dominio oficial de Daviplata en `official_domains` | No quedan campos entre corchetes y la política está enlazada desde la página |
 | 8. Endurecimiento | Firma digital del instalador; activar la protección contra contraseñas filtradas de Supabase si el plan lo permite; actualización automática de la app | Windows ya no muestra advertencia al instalar y el aviso de Supabase desaparece |
-| 9. Imagen de la app | Llevar la abejita y los colores de la página a la app de escritorio, que hoy sigue con su diseño amarillo | La app y la página se ven como un solo producto |
+| 9. Imagen de la app | **Hecha en el código** (abejita, colores y botones de la página). Falta publicarla en un instalador nuevo y verla instalada | El instalador publicado ya trae el diseño nuevo |
 | 10. Cobros | Pasarela de pagos en pesos colombianos en lugar de códigos de activación | Una persona puede pagar y su plan cambia sin intervención manual |
 | 11. Móvil | Android e iOS, con la misma API (la base de datos ya los admite) | Hay una app instalable que revisa enlaces y mensajes |
 

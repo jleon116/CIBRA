@@ -1,7 +1,7 @@
 import type { Entitlements } from '@cibra/shared';
 import { useEffect, useState } from 'react';
 import { LinkChecker, Verdicts } from '../components/LinkChecker.tsx';
-import { Weave } from '../components/Weave.tsx';
+import { Abeja, animoDe } from '../components/Abeja.tsx';
 import { lastScan, protectionStatus, supabase } from '../lib/cloud.ts';
 import { inApp } from '../lib/native.ts';
 import type { CheckResult } from '../lib/shield.ts';
@@ -47,7 +47,7 @@ export function Home({ entitlements, shield, onShield, threat, onScan }: Props) 
   return (
     <>
       <header className="hero">
-        <Weave status={status} />
+        <Abeja animo={animoDe(status)} size={200} />
         <div className="stack">
           <h1>{HEADLINES[status]}</h1>
           {scan && <p>{scan.files} archivos revisados el {new Date(scan.at).toLocaleString('es-CO')}.</p>}

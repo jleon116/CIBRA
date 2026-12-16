@@ -2,6 +2,7 @@ import type { Entitlements } from '@cibra/shared';
 import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
 import logo from '../icon.svg';
+import { Abeja, AbejaDefs } from './components/Abeja.tsx';
 import { FREE, supabase, syncDevice } from './lib/cloud.ts';
 import { useEdr } from './lib/edr.ts';
 import { inApp } from './lib/native.ts';
@@ -59,6 +60,7 @@ export function App() {
 
   return (
     <div className="shell">
+      <AbejaDefs />
       <nav>
         <p className="brand"><img src={logo} alt="" width="30" height="30" /> Cibra</p>
         {(Object.keys(VIEWS) as View[]).map((key) => (
@@ -67,6 +69,7 @@ export function App() {
           </button>
         ))}
         <div className="bottom">
+          <Abeja animo={urgent > 0 ? 'alerta' : 'tranquila'} size={96} className="mini" />
           {entitlements.shows_ads && (
             <aside className="ad">
               <p>Publicidad</p>

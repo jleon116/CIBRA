@@ -1,7 +1,7 @@
 import { open } from '@tauri-apps/plugin-dialog';
 import { useEffect, useState } from 'react';
 import { Confirm } from '../components/Confirm.tsx';
-import { Weave } from '../components/Weave.tsx';
+import { Abeja, animoDe } from '../components/Abeja.tsx';
 import { explain, recordScan, remoteCheckFiles } from '../lib/cloud.ts';
 import {
   cancelScan, createSamples, eicarSelfTest, inApp, onScanProgress, scanPath,
@@ -66,7 +66,7 @@ export function Scan() {
   return (
     <>
       <header className="hero">
-        <Weave status={status} busy={busy} />
+        <Abeja animo={animoDe(status)} size={200} volando={busy} />
         <div className="stack">
           <h1>{busy ? 'Revisando…' : 'Escanear'}</h1>
           <p>Los archivos se analizan aquí. A internet solo viaja la huella (hash) de programas, scripts y hallazgos.</p>
