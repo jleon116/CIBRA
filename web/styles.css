@@ -460,3 +460,20 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .glosario dt span { display: inline-block; margin-left: 0.35rem; font: 700 0.75rem Atkinson, sans-serif; background: var(--noche); color: var(--verde); border-radius: 999px; padding: 0.15rem 0.6rem; vertical-align: 0.15em; }
 .glosario abbr { text-decoration: none; color: var(--hoja); }
 .glosario dd { margin: 0; color: var(--gris); }
+
+/* Cambio de idioma. */
+.idioma { display: inline-grid; place-items: center; min-width: 2.6rem; padding: 0.4rem 0.6rem; border: 2px solid rgb(255 255 255 / 0.3); border-radius: 10px; color: #fff !important; font-weight: 700; font-size: 0.92rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.idioma:hover { border-color: var(--verde); color: var(--verde) !important; }
+@media (max-width: 68rem) { .barra .idioma { order: 1; } }
+@media (prefers-reduced-motion: reduce) { .idioma { transition: none; } }
+@media (max-width: 34rem) {
+  .barra .ancho { gap: 0.5rem; }
+  .barra .idioma { min-width: 0; padding: 0.3rem 0.45rem; font-size: 0.85rem; }
+  .barra .button.corto { padding-inline: 0.75rem !important; gap: 0.35rem; }
+  .barra .button.corto .icono { display: none; }
+}
+@media (max-width: 24rem) {
+  .barra .ancho { gap: 0.4rem; padding-inline: 0.9rem; }
+  .barra .brand { font-size: 1.15rem; gap: 0.4rem; }
+  .barra .brand img { width: 30px; height: 30px; }
+}

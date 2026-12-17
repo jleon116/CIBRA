@@ -2,6 +2,12 @@ import { animate, createDrawable, createMotionPath, createTimeline, onScroll, st
 
 // Sin JavaScript se ve el primer mensaje; esto agrega los ejemplos y el movimiento.
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// La página en inglés (/en/) usa el mismo código; estos son sus textos.
+const ingles = document.documentElement.lang.startsWith('en');
+const idioma = ingles ? 'en-US' : 'es-CO';
+const T = ingles
+  ? { todas: 'You caught all three.', llevas: (n) => `${n} of 3 found.`, mes: 'COP per month', anio: 'COP per year', equivale: (m, a) => `Works out to ${m} per month. You save ${a} a year.`, persona: (p) => ` Less than ${p} per person per month.` }
+  : { todas: 'Cazaste las tres.', llevas: (n) => `Llevas ${n} de 3.`, mes: 'COP al mes', anio: 'COP al año', equivale: (m, a) => `Equivale a ${m} al mes. Ahorras ${a} al año.`, persona: (p) => ` Menos de ${p} al mes por persona.` };
 const bicho = document.querySelector('.bicho');
 const casos = [...document.querySelectorAll('.caso')];
 const botones = [...document.querySelectorAll('.casos button')];
@@ -188,7 +194,7 @@ pistas.forEach((pista) => pista.addEventListener('click', () => {
   if (trampa) celdas[cazadas++].classList.add('llena');
   const completo = cazadas === celdas.length;
   juez.dataset.animo = completo ? 'feliz' : trampa ? 'alerta' : 'tranquila';
-  dictamen.textContent = `${pista.dataset.dice} ${completo ? 'Cazaste las tres.' : `Llevas ${cazadas} de 3.`}`;
+  dictamen.textContent = `${pista.dataset.dice} ${completo ? T.todas : T.llevas(cazadas)}`;
   if (calma) otra.hidden = !completo;
   else if (completo) { otra.hidden = false; festejar(); }
   else animate(juez, trampa ? { rotate: [0, -7, 7, 0], duration: 450 } : { translateY: [0, -8, 0], duration: 350 });
@@ -199,7 +205,7 @@ otra.addEventListener('click', () => {
   pistas.forEach((p) => p.classList.remove('cazada', 'inocente'));
   celdas.forEach((i) => i.classList.remove('llena'));
   juez.dataset.animo = 'tranquila';
-  dictamen.textContent = 'Llevas 0 de 3.';
+  dictamen.textContent = T.llevas(0);
   otra.hidden = true;
 });
 
@@ -331,7 +337,7 @@ peli.addEventListener('timeupdate', () => {
 // Noticias: titulares recientes desde la API de Cibra; si falla, quedan los enlaces a las fuentes.
 const noticias = document.querySelector('.noticias');
 const lista = noticias.querySelector('.titulares');
-const fecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+const fecha = new Intl.DateTimeFormat(idioma, { day: 'numeric', month: 'long', year: 'numeric' });
 fetch(noticias.dataset.api, { signal: AbortSignal.timeout(8000) })
   .then((r) => (r.ok ? r.json() : null))
   .then((datos) => {
@@ -351,7 +357,7 @@ fetch(noticias.dataset.api, { signal: AbortSignal.timeout(8000) })
 
 // Planes: pago mensual o anual. El descuento anual se cambia aquí.
 const DESCUENTO_ANUAL = 0.2;
-const pesos = (n) => n.toLocaleString("es-CO");
+const pesos = (n) => n.toLocaleString(idioma);
 const signo = "$\u00a0";
 const anual = (mensual) => Math.round((mensual * 12 * (1 - DESCUENTO_ANUAL)) / 1000) * 1000;
 const periodo = document.querySelector('.periodo');
@@ -365,11 +371,11 @@ function cobrar(modo) {
     const ahorro = mensual * 12 - anual(mensual);
     const porMes = Math.round(anual(mensual) / 12);
     precio.querySelector('.cifra').textContent = pesos(modo === 'anio' ? anual(mensual) : mensual);
-    th.querySelector('.mes').textContent = modo === 'anio' ? 'COP al año' : 'COP al mes';
+    th.querySelector('.mes').textContent = modo === 'anio' ? T.anio : T.mes;
     let texto = '';
     if (modo === 'anio' && mensual) {
-      texto = `Equivale a ${signo}${pesos(porMes)} al mes. Ahorras ${signo}${pesos(ahorro)} al año.`;
-      if (th.classList.contains('total')) texto += ` Menos de ${signo}${pesos(Math.ceil(porMes / 5 / 100) * 100)} al mes por persona.`;
+      texto = T.equivale(signo + pesos(porMes), signo + pesos(ahorro));
+      if (th.classList.contains('total')) texto += T.persona(signo + pesos(Math.ceil(porMes / 5 / 100) * 100));
     }
     th.querySelector('.equivale').textContent = texto;
   });

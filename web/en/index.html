@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cibra: protection against viruses and scams, made in Colombia</title>
+  <meta name="description" content="Check suspicious files and links that impersonate Nequi, Daviplata and Bancolombia. Free download for Windows.">
+  <meta name="theme-color" content="#08263a">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="es" href="/">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-cabeza" cx="0.36" cy="0.28" r="0.82">
+        <stop offset="0" stop-color="#c4ffdd"/><stop offset="0.38" stop-color="#63f0a2"/><stop offset="0.82" stop-color="#27bd77"/><stop offset="1" stop-color="#138257"/>
+      </radialGradient>
+      <radialGradient id="g-panza" cx="0.4" cy="0.3" r="0.8">
+        <stop offset="0" stop-color="#86ffbc"/><stop offset="1" stop-color="#18975c"/>
+      </radialGradient>
+      <linearGradient id="g-cuerpo" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stop-color="#2d6187"/><stop offset="1" stop-color="#0b2035"/>
+      </linearGradient>
+      <linearGradient id="g-marco" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a6e6cb"/>
+      </linearGradient>
+      <linearGradient id="g-escudo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1d5f72"/><stop offset="1" stop-color="#0a2338"/>
+      </linearGradient>
+      <linearGradient id="g-ala" x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="1" stop-color="#5cee9c" stop-opacity="0.22"/>
+      </linearGradient>
+      <radialGradient id="g-ojo" cx="0.5" cy="0.35" r="0.7">
+        <stop offset="0" stop-color="#1b4568"/><stop offset="1" stop-color="#020a12"/>
+      </radialGradient>
+      <clipPath id="c-panza"><path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z"/></clipPath>
+    </defs>
+  </svg>
+
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <symbol id="i-flecha" viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 20 20"><path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bajar" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M7 4.8v10.4L15.2 10Z" fill="currentColor"/></symbol>
+    <symbol id="i-si" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-equis" viewBox="0 0 20 20"><path d="M6.5 6.5l7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 20 20"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 20 20"><path d="M10 2.5c2 1.4 4.3 2 6.2 2 .2 5.3-2 9.3-6.2 11-4.2-1.7-6.4-5.7-6.2-11 1.9 0 4.2-.6 6.2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-red" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-noticia" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z M17 9h3v8a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moneda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.8 9.2c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2.1 2.8 1 2.8 2.2-1.2 2.1-2.8 2.1c-1.4 0-2.5-.6-2.9-1.6M12 6v1.7M12 16.1V18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 5.8a3 3 0 0 1 0 5.6M17 14.3c2 .6 3.3 2.2 3.5 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pluma" viewBox="0 0 24 24"><path d="M19.5 4.5C12 5 7 10 5.5 18.5M19.5 4.5c.5 6-4 11-11.5 11.5M9 12h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-co" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+  <header class="barra">
+    <div class="ancho">
+      <a class="brand" href="#inicio"><img src="/icon.svg" alt="" width="38" height="38"> CIBRA</a>
+      <button type="button" class="abrir-menu" aria-expanded="false" aria-controls="menu"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button>
+      <nav id="menu" aria-label="Main">
+        <ul class="menu">
+          <li class="grupo">
+            <button type="button" class="despliega" aria-expanded="false" aria-controls="sub-producto">Product <svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+            <div class="panel" id="sub-producto">
+              <ul class="enlaces">
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Messages and links</strong>Spots scams that impersonate Nequi, Daviplata or Bancolombia.</span></a></li>
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-archivo"/></svg><span><strong>File scanning</strong>Finds programs disguised as documents.</span></a></li>
+                <li><a href="#producto"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>Ransomware protection</strong>Warns you if something starts encrypting your files.</span></a></li>
+                <li><a href="#planes"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-red"/></svg><span><strong>Protection for your group</strong>Up to 5 people with CIBRA Total.</span></a></li>
+              </ul>
+              <a class="destacado" href="#video">
+                <img src="/media/cibra-casos.png" alt="" width="520" height="350" loading="lazy">
+                <strong>Watch Cibra handle three real cases</strong>
+                <span>45-second video <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></span>
+              </a>
+            </div>
+          </li>
+          <li><a class="enlace-menu" href="#planes">Plans</a></li>
+          <li><a class="enlace-menu" href="#diferencia">Why Cibra</a></li>
+          <li><a class="enlace-menu" href="#nosotros">About us</a></li>
+          <li class="grupo">
+            <button type="button" class="despliega" aria-expanded="false" aria-controls="sub-recursos">Resources <svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
+            <div class="panel" id="sub-recursos">
+              <ul class="enlaces">
+                <li><a href="#guia"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><span><strong>User guide</strong>Install and set up Cibra in five steps.</span></a></li>
+                <li><a href="#requisitos"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-chip"/></svg><span><strong>Minimum requirements</strong>What your computer needs.</span></a></li>
+                <li><a href="#soporte"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Support</strong>Installation, alerts, your account and your data.</span></a></li>
+                <li><a href="#noticias"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-noticia"/></svg><span><strong>Security news</strong>Recent scams and threats (in Spanish).</span></a></li>
+                <li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-escudo"/></svg><span><strong>Privacy and Law 1581</strong>What data is processed and how to ask for deletion.</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <a class="idioma" href="/" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+      <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Download</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="noche portada">
+      <svg class="circuitos" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#5cee9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 120 H 90 L 130 160 H 210"/>
+          <path d="M0 560 H 60 L 120 620 H 330 L 360 650 H 460"/>
+          <path d="M40 700 V 640 L 75 605"/>
+          <path d="M1200 90 H 1090 L 1040 140 H 960"/>
+          <path d="M1200 210 H 1150 L 1120 240 V 330"/>
+          <path d="M1200 590 H 1110 L 1060 640 H 900 L 870 670 H 780"/>
+          <path d="M520 0 V 40 L 560 80 H 640"/>
+        </g>
+        <g fill="#5cee9c">
+          <circle cx="210" cy="160" r="6"/><circle cx="460" cy="650" r="6"/><circle cx="75" cy="605" r="6"/><circle cx="960" cy="140" r="6"/><circle cx="1120" cy="330" r="6"/><circle cx="780" cy="670" r="6"/><circle cx="640" cy="80" r="6"/>
+        </g>
+      </svg>
+            <section class="hero ancho">
+        <div class="intro">
+          <h1>Before you tap that link, ask Cibra</h1>
+          <p class="lead">Spots messages pretending to be Nequi, Daviplata or Bancolombia, checks your files with help from VirusTotal and warns you if something odd happens on your computer.</p>
+          <p class="acciones"><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Download for Windows</a>
+            <a class="ver" href="#video"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> See how it works</a></p>
+          <p class="small">Free. Windows 10 or 11.
+            <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.msi">MSI installer</a> or
+            <a href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra.dmg">Mac version</a>.</p>
+        </div>
+
+        <div class="puesto">
+        <video class="flow abeja-video" muted loop playsinline preload="none" poster="/media/flow-portada.jpg" width="1280" height="720" aria-hidden="true">
+          <source src="/media/flow-portada.mp4" type="video/mp4">
+        </video>
+        <svg class="bicho" data-animo="tranquila" viewBox="0 0 360 350" role="img" aria-label="Cibra’s little bee, holding a shield and giving a thumbs up">
+          <ellipse class="sombra" cx="182" cy="337" rx="90" ry="9" fill="#000" opacity="0.28"/>
+          <g class="cuerpo-entero">
+            <g class="fondo">
+              <g class="ala ala-izq">
+                <path d="M140 224 C 92 140, 14 138, 12 194 C 12 242, 86 254, 140 234 Z" fill="url(#g-ala)" stroke="#9af7cd" stroke-width="4"/>
+                <path d="M134 228 C 100 196, 62 184, 30 186 M112 214 C 92 220, 70 224, 48 222" fill="none" stroke="#dffdee" stroke-width="2.5" opacity="0.8"/>
+              </g>
+              <g class="ala ala-der">
+                <path d="M224 224 C 272 140, 350 138, 352 194 C 352 242, 278 254, 224 234 Z" fill="url(#g-ala)" stroke="#9af7cd" stroke-width="4"/>
+                <path d="M230 228 C 264 196, 302 184, 334 186 M252 214 C 272 220, 294 224, 316 222" fill="none" stroke="#dffdee" stroke-width="2.5" opacity="0.8"/>
+              </g>
+
+              <!-- abdomen rayado -->
+              <path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z" fill="url(#g-panza)"/>
+              <path d="M118 228 C 118 262, 134 284, 166 292 M80 244 C 80 286, 102 314, 136 322" fill="none" stroke="#0d5a43" stroke-width="17" clip-path="url(#c-panza)"/>
+              <path d="M152 232 C 100 226, 50 258, 50 316 C 100 332, 160 304, 172 258 Z" fill="none" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
+            </g>
+
+            <!-- piernas y torso -->
+            <path d="M157 270 L 152 318 M207 270 L 213 318" stroke="#04131f" stroke-width="32" stroke-linecap="round"/>
+            <path d="M157 270 L 152 318 M207 270 L 213 318" stroke="#163a58" stroke-width="20" stroke-linecap="round"/>
+            <g fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6">
+              <ellipse cx="141" cy="324" rx="25" ry="13"/>
+              <ellipse cx="224" cy="324" rx="25" ry="13"/>
+              <path d="M142 200 C 126 238, 130 274, 154 288 L 212 288 C 236 274, 240 238, 222 200 Z"/>
+            </g>
+
+            <!-- cabeza -->
+            <g class="cabeza">
+              <g class="antena antena-izq">
+                <path d="M136 72 C 128 36, 106 22, 84 28" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="81" cy="29" r="15" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="6"/>
+                <circle cx="77" cy="24" r="4" fill="#fff"/>
+              </g>
+              <g class="antena antena-der">
+                <path d="M220 72 C 228 36, 250 22, 272 28" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="275" cy="29" r="15" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="6"/>
+                <circle cx="271" cy="24" r="4" fill="#fff"/>
+              </g>
+              <path d="M178 56 C 250 56, 292 94, 292 139 C 292 188, 248 216, 176 216 C 108 216, 64 188, 64 139 C 64 92, 108 56, 178 56 Z" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="7"/>
+              <path d="M90 118 C 100 92, 128 76, 160 73" fill="none" stroke="#eafff3" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="85" cy="136" r="5" fill="#eafff3"/>
+              <path d="M118 204 C 160 216, 216 214, 252 198" fill="none" stroke="#a9ffd0" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+              <g class="cara">
+                <ellipse cx="100" cy="174" rx="15" ry="9" fill="#ff8d9d" opacity="0.55"/>
+                <ellipse cx="258" cy="174" rx="15" ry="9" fill="#ff8d9d" opacity="0.55"/>
+                <g class="gesto gesto-tranquila">
+                  <g class="ojo">
+                  <ellipse cx="132" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="140" cy="131" r="9" fill="#fff"/>
+                    <circle cx="126" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <path d="M205 146 Q 226 124 247 143 M244 140 l 9 -6" fill="none" stroke="#04131f" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M154 172 Q 179 179 204 170 Q 198 200 178 200 Q 160 198 154 172 Z" fill="#04131f" stroke="#04131f" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="180" cy="192" rx="12" ry="6" fill="#ff7d95"/>
+                </g>
+                <g class="gesto gesto-alerta">
+                  <g class="ojo">
+                  <ellipse cx="132" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="140" cy="131" r="9" fill="#fff"/>
+                    <circle cx="126" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <g class="ojo">
+                  <ellipse cx="226" cy="142" rx="22" ry="27" fill="url(#g-ojo)"/>
+                  <g class="brillo">
+                    <circle cx="234" cy="131" r="9" fill="#fff"/>
+                    <circle cx="220" cy="154" r="4.5" fill="#fff"/>
+                  </g>
+                </g>
+                  <path d="M108 112 L 150 98 M250 112 L 208 98" stroke="#04131f" stroke-width="8" stroke-linecap="round"/>
+                  <ellipse cx="179" cy="189" rx="11" ry="14" fill="#04131f"/>
+                </g>
+                <g class="gesto gesto-feliz">
+                  <path d="M111 146 Q 132 118 153 146" fill="none" stroke="#04131f" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M205 146 Q 226 118 247 146" fill="none" stroke="#04131f" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M148 168 Q 179 176 210 168 Q 204 208 179 208 Q 154 208 148 168 Z" fill="#04131f" stroke="#04131f" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="179" cy="198" rx="16" ry="8" fill="#ff7d95"/>
+                </g>
+              </g>
+            </g>
+
+            <g class="frente">
+              <!-- escudo -->
+              <g class="escudo">
+                <path d="M182 210 C 202 224, 224 230, 242 230 C 243 268, 224 294, 182 312 C 140 294, 121 268, 122 230 C 140 230, 162 224, 182 210 Z" fill="url(#g-marco)" stroke="#04131f" stroke-width="7" stroke-linejoin="round"/>
+                <path d="M182 224 C 198 234, 213 239, 229 240 C 228 266, 213 285, 182 299 C 151 285, 136 266, 135 240 C 151 239, 166 234, 182 224 Z" fill="url(#g-escudo)"/>
+                <path d="M182 224 C 198 234, 213 239, 229 240 C 228 266, 213 285, 182 299 Z" fill="#5cee9c" opacity="0.16"/>
+                <path d="M174 247 l-9 -9 M190 247 l9 -9 M170 259 l-15 -4 M194 259 l15 -4 M170 270 l-15 5 M194 270 l15 5 M175 278 l-8 11 M189 278 l8 11" fill="none" stroke="#5cee9c" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="182" cy="265" rx="15" ry="20" fill="#5cee9c"/>
+                <circle cx="182" cy="243" r="8" fill="#5cee9c"/>
+                <path d="M182 253 v30" stroke="#0a2338" stroke-width="3"/>
+              </g>
+
+              <!-- mano que sostiene el escudo -->
+              <path d="M146 232 C 130 232, 120 242, 120 254" fill="none" stroke="#04131f" stroke-width="26" stroke-linecap="round"/>
+              <path d="M146 232 C 130 232, 120 242, 120 254" fill="none" stroke="#1d4668" stroke-width="15" stroke-linecap="round"/>
+              <ellipse cx="124" cy="258" rx="14" ry="17" fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6"/>
+              <path d="M126 252 h10 M126 263 h10" stroke="#04131f" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- pulgar arriba -->
+              <g class="brazo">
+                <path d="M224 236 C 254 250, 286 240, 296 212" fill="none" stroke="#04131f" stroke-width="30" stroke-linecap="round"/>
+                <path d="M224 236 C 254 250, 286 240, 296 212" fill="none" stroke="#1d4668" stroke-width="19" stroke-linecap="round"/>
+                <path d="M278 204 C 274 188, 282 180, 292 180 L 290 160 C 290 146, 310 146, 310 160 L 308 178 C 324 178, 330 187, 325 194 C 331 199, 329 208, 322 209 C 325 217, 320 224, 312 224 L 294 224 C 284 224, 280 216, 278 204 Z" fill="url(#g-cuerpo)" stroke="#04131f" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M307 194 h17 M306 209 h16" stroke="#04131f" stroke-width="4" stroke-linecap="round"/>
+                <path d="M296 160 v12" stroke="#7fb0d0" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+          <path class="corazon" d="M322 106 c -6 -12 -24 -6 -18 8 c 4 9 18 16 18 16 c 0 0 14 -7 18 -16 c 6 -14 -12 -20 -18 -8 z" fill="none" stroke="#5cee9c" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="revision">
+          <span class="vuela" aria-hidden="true">
+            <svg class="zumbona" viewBox="0 0 100 84" focusable="false">
+              <ellipse class="ala" cx="34" cy="24" rx="13" ry="23" transform="rotate(-32 34 24)" fill="url(#g-ala)" stroke="#2fbf72" stroke-width="3"/>
+              <ellipse class="ala" cx="54" cy="21" rx="12" ry="21" transform="rotate(8 54 21)" fill="url(#g-ala)" stroke="#2fbf72" stroke-width="3"/>
+              <path d="M68 24 C 66 10, 58 6, 52 8 M80 26 C 84 12, 90 10, 95 12" fill="none" stroke="#04131f" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="34" cy="55" rx="27" ry="21" fill="url(#g-panza)" stroke="#04131f" stroke-width="4"/>
+              <path d="M24 37 C 19 48, 19 62, 24 73 M40 36 C 35 48, 35 62, 40 74" fill="none" stroke="#0d5a43" stroke-width="7"/>
+              <circle cx="68" cy="47" r="24" fill="url(#g-cabeza)" stroke="#04131f" stroke-width="4"/>
+              <ellipse cx="73" cy="44" rx="6" ry="8" fill="#04131f"/>
+              <circle cx="75" cy="41" r="2.6" fill="#fff"/>
+              <path d="M66 58 Q 74 65 82 56" fill="none" stroke="#04131f" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="casos" role="group" aria-label="Pick a sample message" hidden>
+            <button type="button" data-caso="0" aria-pressed="true">Blocked account</button>
+            <button type="button" data-caso="1" aria-pressed="false">Prize</button>
+            <button type="button" data-caso="2" aria-pressed="false">Normal notice</button>
+          </div>
+
+          <div aria-live="polite">
+            <article class="caso" data-veredicto="estafa">
+              <blockquote><mark data-n="1">URGENT:</mark> your Nequi will be <mark data-n="1">blocked today</mark>. Update your <mark data-n="2">password</mark> at <mark data-n="3">nequi-seguro.example/entrar</mark></blockquote>
+              <p class="veredicto">It’s a scam</p>
+              <ol>
+                <li>It rushes you so you don’t think.</li>
+                <li>It asks for your password. No bank does that by message.</li>
+                <li>The domain uses Nequi’s name, but it isn’t nequi.com.co.</li>
+              </ol>
+            </article>
+            <article class="caso" data-veredicto="estafa" hidden>
+              <blockquote>Daviplata: <mark data-n="1">You won $800,000!</mark> To claim it, send the <mark data-n="2">code you just received</mark> and go to <mark data-n="3">premios-daviplata.example</mark></blockquote>
+              <p class="veredicto">It’s a scam</p>
+              <ol>
+                <li>A prize from a contest you never entered.</li>
+                <li>The code you receive is the key to your account.</li>
+                <li>It isn’t the official site, even though it carries the name.</li>
+              </ol>
+            </article>
+            <article class="caso" data-veredicto="normal" hidden>
+              <blockquote>Bancolombia: your November statement is ready. Check it by signing in from the app.</blockquote>
+              <p class="veredicto">I see no signs of a scam</p>
+              <p class="consejo">It doesn’t ask for passwords, doesn’t rush you and has no link. Still, always sign in from the app.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <div class="cinta" aria-hidden="true">
+      <p class="fila trampas"><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>Your account will be blocked today</span><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>You won $800,000!</span><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>Send the code you received</span><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>Final notice</span><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>Update your password here</span><span class="sms"><svg aria-hidden="true" focusable="false"><use href="#i-equis"/></svg>Your package is on hold</span></p>
+      <p class="fila consejos"><span class="consejo-cinta"><svg aria-hidden="true" focusable="false"><use href="#i-si"/></svg>Don’t tap the link</span><span class="consejo-cinta"><svg aria-hidden="true" focusable="false"><use href="#i-si"/></svg>Never share your password</span><span class="consejo-cinta"><svg aria-hidden="true" focusable="false"><use href="#i-si"/></svg>Sign in from the app</span><span class="consejo-cinta"><svg aria-hidden="true" focusable="false"><use href="#i-si"/></svg>Ask Cibra</span><span class="consejo-cinta"><svg aria-hidden="true" focusable="false"><use href="#i-si"/></svg>Call your bank</span></p>
+    </div>
+
+    <section id="producto" class="ancho proteccion">
+      <div class="presenta">
+        <h2>What Cibra does</h2>
+        <p>Cibra is an antivirus for everyday life in Colombia: it checks the messages and links you receive, scans your files and watches your computer while it’s open. It works alongside Windows Defender, not instead of it, and all analysis happens on your device.</p>
+      </div>
+      <div class="recorrido">
+        <div class="pasos">
+          <article class="paso" data-paso="0">
+            <h3>It checks the link before you do</h3>
+            <p>Paste a message or a link and Cibra tells you which scam signs it has and whether VirusTotal has already reported that site. With the shield on, it checks the links you copy.</p>
+          </article>
+          <article class="paso" data-paso="1">
+            <h3>It scans your files</h3>
+            <p>It compares each program’s fingerprint with Cibra’s list and, if it doesn’t know it, with VirusTotal, which brings together about 70 antivirus engines. It also distrusts tricks like a “.pdf.exe”.</p>
+          </article>
+          <article class="paso" data-paso="2">
+            <h3>It warns you if something encrypts your documents</h3>
+            <p>It watches for mass changes, suspicious processes and new programs that start on their own. It works while the app is open.</p>
+          </article>
+          <article class="paso" data-paso="3">
+            <h3>You decide what to do</h3>
+            <p>Cibra asks before closing a program or moving a file to quarantine. Anything you quarantine can be restored.</p>
+          </article>
+        </div>
+
+        <figure class="pantalla" data-ver="0">
+          <div class="ventana" aria-hidden="true">
+            <p class="titulo"><img src="/icon.svg" alt="" width="22" height="22"> Cibra</p>
+            <div class="vista">
+              <p class="campo">nequi-seguro.example/entrar</p>
+              <p class="aviso rojo"><strong>Possible scam</strong> It uses Nequi’s name on a domain that isn’t theirs.</p>
+            </div>
+            <div class="vista">
+              <ul class="archivos">
+                <li>birthday_photo.jpg <span>No signs</span></li>
+                <li class="malo">invoice.pdf.exe <span>Suspicious</span></li>
+                <li>notes.docx <span>No signs</span></li>
+                <li class="malo">free_game.exe <span>VirusTotal: 67 of 69</span></li>
+              </ul>
+              <p class="barrido"><i></i></p>
+            </div>
+            <div class="vista">
+              <div class="rejilla"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="aviso rojo"><strong>Ransomware-like activity</strong> Many files encrypted in a few seconds.</p>
+            </div>
+            <div class="vista">
+              <p class="aviso"><strong>Quarantine invoice.pdf.exe?</strong> It isn’t deleted: you can restore it later.</p>
+              <p class="opciones"><span>Cancel</span><span class="si">Quarantine</span></p>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="video" class="ancho video">
+      <div class="presenta">
+        <h2>See it in action</h2>
+        <p>Three situations that happen to anyone, solved with the app. The video is in Spanish.</p>
+      </div>
+      <div class="sala">
+        <div class="reproductor">
+          <video class="peli" controls preload="none" poster="/media/cibra-casos.png" width="1040" height="700">
+            <source src="/media/cibra-casos.webm" type="video/webm">
+          </video>
+          <button type="button" class="antesala" hidden>
+            <video class="flow" muted loop playsinline preload="none" poster="/media/flow-intro.jpg" width="1280" height="720" aria-hidden="true">
+              <source src="/media/flow-intro.mp4" type="video/mp4">
+            </video>
+            <span class="pulsa"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Watch the video</span>
+          </button>
+        </div>
+        <ol class="capitulos">
+          <li><button type="button" data-t="4"><span class="miniatura"><video class="flow" muted loop playsinline preload="none" poster="/media/flow-sms.jpg" width="1280" height="720" aria-hidden="true"><source src="/media/flow-sms.mp4" type="video/mp4"></video><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>A text that looks like it’s from Nequi</span><time>0:04</time></button></li>
+          <li><button type="button" data-t="16"><span class="miniatura"><video class="flow" muted loop playsinline preload="none" poster="/media/flow-factura.jpg" width="1280" height="720" aria-hidden="true"><source src="/media/flow-factura.mp4" type="video/mp4"></video><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>An “invoice” that is really a program</span><time>0:16</time></button></li>
+          <li><button type="button" data-t="28"><span class="miniatura"><img src="/media/cibra-casos.png" alt="" width="1040" height="700" loading="lazy"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Something starts encrypting your documents</span><time>0:28</time></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="noche reto" hidden>
+      <div class="ancho">
+        <div class="arbitro">
+          <h2>Your turn: catch the three traps</h2>
+          <p>Tap the parts of the message that feel wrong.</p>
+        </div>
+        <div class="juego inclinable">
+          <p class="carta"><button type="button" class="pista" data-trampa="0" data-dice="A greeting means nothing. Scammers are polite too.">Hello, good afternoon.</button> This is your bank. <button type="button" class="pista" data-trampa="0" data-dice="A bank can warn you about a sign-in, which is why this scare works. Look at what they ask for next.">We saw an unusual sign-in.</button> <button type="button" class="pista" data-trampa="1" data-dice="Trap: the rush is there so you answer without thinking.">Your account closes in 30 minutes.</button> Reply with your <button type="button" class="pista" data-trampa="1" data-dice="Trap: nobody should ask for that code. With it they get into your money.">one-time code</button> or go to <button type="button" class="pista" data-trampa="1" data-dice="Trap: that isn’t the bank’s address. Type it yourself or use the app.">banco-ayuda.example</button>. <button type="button" class="pista" data-trampa="0" data-dice="It’s an ordinary sign-off.">Kind regards.</button></p>
+          <p class="celdas" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="dictamen" aria-live="polite">0 of 3 found.</p>
+          <button type="button" class="otra" hidden>Play again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="noche cero">
+      <div class="ancho">
+        <p class="numero" aria-hidden="true">0</p>
+        <div>
+          <h2>Zero of your files go to the cloud</h2>
+          <p>Analysis happens on your computer. To look up threats, only fingerprints of files and links are sent, with no personal data. VirusTotal receives the fingerprint or the domain, never your account or your files. If you turn on cloud alerts, technical data is uploaded, never the content.</p>
+          <p>You can export or delete your data from the app. <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md">Privacy policy (Law 1581, in Spanish)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes" class="ancho">
+      <div class="presenta">
+        <h2>Plans</h2>
+        <p>All of them protect your device equally. What changes is advertising, how much detail alerts have and whether you look after more people.</p>
+      </div>
+      <div class="periodo" role="group" aria-label="Billing" hidden>
+        <button type="button" data-periodo="mes" aria-pressed="true">Monthly</button>
+        <button type="button" data-periodo="anio" aria-pressed="false">Yearly <span class="ahorro">Save <span data-descuento>20</span>%</span></button>
+      </div>
+      <div class="tabla-planes">
+        <table>
+          <caption class="lector">Comparison of Cibra plans</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Free</span><span class="precio" data-mensual="0"><span class="signo">$ </span><span class="cifra">0</span></span><span class="mes">COP per month</span><span class="equivale" aria-live="polite"></span></th>
+              <th scope="col"><span class="plan"><span class="sobra">CIBRA </span>Plus</span><span class="precio" data-mensual="9900"><span class="signo">$ </span><span class="cifra">9.900</span></span><span class="mes">COP per month</span><span class="equivale" aria-live="polite"></span></th>
+              <th scope="col" class="total"><span class="insignia">For 5 people</span><span class="plan"><span class="sobra">CIBRA </span>Total</span><span class="precio" data-mensual="19900"><span class="signo">$ </span><span class="cifra">19.900</span></span><span class="mes">COP per month</span><span class="equivale" aria-live="polite"></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">File and link scanning with VirusTotal</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">On-device protection, with warnings and tips</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">Anti-scam challenges</th><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">No ads <span class="nota">Free shows moderate ads, with no pop-ups that interrupt you</span></th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">Timeline for every alert (<a href="#edr-xdr">EDR</a>)</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">Priority checks</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">Shared protection for 5 people</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+            <tr><th scope="row">Unified console (<a href="#edr-xdr">XDR</a>) that correlates the group’s signals, if each person allows it</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Not included</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Included</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">There are no charges during the trial version: plans are activated with a code in the app.</p>
+      <div class="glosario" id="edr-xdr">
+        <h3>What are EDR and XDR?</h3>
+        <dl>
+          <div>
+            <dt><abbr title="Endpoint Detection and Response">EDR</abbr>: detection and response on your device <span>CIBRA Plus and Total</span></dt>
+            <dd>A regular antivirus tells you “I found something”. With EDR, Cibra also records what happened before and after each alert: which program opened, which files it touched and what Cibra did. You see it on a timeline so you can understand how it started and decide what to do, such as closing the program or quarantining it.</dd>
+          </div>
+          <div>
+            <dt><abbr title="Extended Detection and Response">XDR</abbr>: extended detection and response <span>CIBRA Total</span></dt>
+            <dd>XDR brings the alerts from several devices together in one console. In CIBRA Total, the group admin can see whether the same threat shows up on several members’ computers, like a fake link sent to the whole family or work team. Each person decides in the app whether to allow it and can withdraw it at any time. The alert is shared with your name and your device’s name, never your files.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="diferencia" class="ancho diferencia">
+      <div class="presenta">
+        <h2>Why is Cibra different from other antivirus software?</h2>
+        <p>Avast, Norton, McAfee and Microsoft Defender protect against viruses worldwide. Cibra doesn’t compete with them on that: it adds to Windows Defender and focuses on what hits people in Colombia the most.</p>
+      </div>
+      <ol class="razones">
+        <li>
+          <h3>You pay only for what you need</h3>
+          <p>Service, social and frugal innovation: you start free and move up to Plus or Total when you need it. It uses proven technology, like VirusTotal and Windows Defender, to give good protection at a low cost.</p>
+        </li>
+        <li>
+          <h3>Built for local scams</h3>
+          <p>It recognizes messages and links that impersonate Nequi, Daviplata or Bancolombia, with the words and tricks that circulate in Colombia.</p>
+        </li>
+        <li>
+          <h3>Lightweight and complementary</h3>
+          <p>The Windows installer is about 2.5 MB. It works alongside Windows Defender, not instead of it, adding a layer against scams, early ransomware monitoring and scans whenever you want.</p>
+        </li>
+        <li>
+          <h3>Zero files in the cloud</h3>
+          <p>Analysis happens on your device. Only file fingerprints or domains are looked up, with no personal data, and you can export or delete your information (Law 1581).</p>
+        </li>
+        <li>
+          <h3>From your device to your group</h3>
+          <p>With CIBRA Total you look after up to 5 people from a single console of shared alerts (<a href="#edr-xdr">EDR and XDR</a>), as long as each person allows it.</p>
+        </li>
+      </ol>
+      <div class="tabla-planes tabla-diferencia">
+        <table>
+          <caption class="lector">Cibra compared with a traditional antivirus</caption>
+          <thead><tr><td></td><th scope="col">Traditional antivirus</th><th scope="col" class="total"><span class="plan">CIBRA</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Spots scams that impersonate Colombian institutions</th><td>Depends on the product</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes</span></td></tr>
+            <tr><th scope="row">Free plan with scanning and link checks</th><td>Depends on the product</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes</span></td></tr>
+            <tr><th scope="row">Prices in Colombian pesos</th><td>Depends on the product</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes</span></td></tr>
+            <tr><th scope="row">Challenges to learn to recognize scams</th><td><svg class="marca no" aria-hidden="true" focusable="false"><use href="#i-no"/></svg><span class="lector">Uncommon</span></td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes</span></td></tr>
+            <tr><th scope="row">Works alongside Windows Defender</th><td>Usually replaces it</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes</span></td></tr>
+            <tr><th scope="row">Shared alerts for a group of 5</th><td>Depends on the product</td><td class="total"><svg class="marca si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><span class="lector">Yes, in CIBRA Total</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="nosotros" class="noche nosotros">
+      <div class="ancho">
+        <div class="historia">
+          <h2>About us</h2>
+          <p>CIBRA was born in Colombia from the conviction that digital security should not be a privilege, but a tool within reach of every person, family and small business, whatever their budget.</p>
+          <p>Instead of traditional solutions that are expensive, heavy or hard to use, we built an affordable, lightweight and educational Colombian antivirus that protects what matters most to you in your everyday digital life.</p>
+        </div>
+        <div class="rumbo">
+          <article><h3>Mission</h3><p>To provide affordable, lightweight and reliable digital protection for people, families and small businesses in Colombia, combining proactive threat detection, interactive digital education and shared care so that anyone can browse and protect their devices with peace of mind.</p></article>
+          <article><h3>Vision</h3><p>To become the go-to choice for everyday cybersecurity in Colombia, known for making device protection accessible to everyone, promoting prevention through digital education and strengthening the trust of households and small businesses across the country.</p></article>
+        </div>
+        <h3 class="subtitulo">What we add</h3>
+        <ul class="valor">
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-moneda"/></svg><h4>Real savings</h4><p>Start free with essential protection and move up to flexible plans in Colombian pesos, with no barriers to entry.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-grupo"/></svg><h4>Shared protection</h4><p>Look after up to 5 devices for your family or small business from a single account.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><h4>Hands-on digital education</h4><p>We don’t just block threats: we teach you to recognize scams with interactive challenges that also unlock rewards.</p></li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><h4>Privacy and simplicity</h4><p>A simple interface for daily use that never uploads your personal files to the cloud and respects Colombia’s Law 1581 (Habeas Data).</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="requisitos" class="ancho requisitos">
+      <div class="presenta">
+        <h2>Minimum requirements</h2>
+        <p>Cibra is light: the Windows installer is about 2.5 MB.</p>
+      </div>
+      <div class="tabla-requisitos">
+        <table>
+          <caption class="lector">Requirements to install Cibra</caption>
+          <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">System</th><td>Windows 10 or 11</td><td>macOS 10.13 or later</td></tr>
+            <tr><th scope="row">Processor</th><td>64-bit (x64)</td><td>Intel or Apple Silicon</td></tr>
+            <tr><th scope="row">Components</th><td>Microsoft Edge WebView2. It comes with Windows 11; if missing, the installer downloads it.</td><td>None</td></tr>
+            <tr><th scope="row">Download</th><td>2.5 MB (.exe) or 3.3 MB (.msi)</td><td>6.2 MB (.dmg)</td></tr>
+            <tr><th scope="row">Permissions</th><td>The .exe installer doesn’t need administrator rights</td><td>Those of a normal app</td></tr>
+            <tr><th scope="row">Internet</th><td>To look up new threats in Cibra’s list and on VirusTotal, and to use your account. Scanning works offline.</td><td>Same as Windows</td></tr>
+            <tr><th scope="row">Account</th><td>Optional. Without an account it works as CIBRA Free.</td><td>Same as Windows</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Cibra doesn’t replace Windows Defender: keep it turned on.</p>
+    </section>
+
+    <section id="guia" class="ancho guia">
+      <div class="presenta">
+        <h2>User guide</h2>
+        <p>Five steps to get Cibra ready. It takes a few minutes. The app is in Spanish; button names are shown in quotes.</p>
+      </div>
+      <ol class="camino">
+        <li><h3>Download and install</h3><p>Open <code>Cibra-setup.exe</code>. If <strong>“Windows protected your PC”</strong> appears, click <strong>More info</strong> and then <strong>Run anyway</strong>. The warning shows because this trial version has no digital signature: only run it if you downloaded it from this page. On Mac, if it won’t open: <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Open Anyway</strong>.</p></li>
+        <li><h3>Scan your Downloads folder</h3><p>In <strong>“Escanear”</strong> (Scan), choose the folder. If something is suspicious, Cibra explains why and offers to quarantine it.</p></li>
+        <li><h3>Turn on the link shield</h3><p>In <strong>“Inicio”</strong> (Home), turn on <strong>“Escudo de enlaces”</strong> (Link shield). Cibra will check the links you copy. You can also paste a text or WhatsApp message to check it.</p></li>
+        <li><h3>Watch your device and run a drill</h3><p>In <strong>“Protección”</strong> (Protection), turn on <strong>“Vigilar este equipo”</strong> (Watch this device) and click <strong>“Hacer un simulacro”</strong> (Run a drill) to see what a ransomware alert looks like. It doesn’t touch your files.</p></li>
+        <li><h3>Create an account if you need one</h3><p>With an account you keep your history, activate your plan with a code and, in CIBRA Total, invite your group.</p></li>
+      </ol>
+      <p><a class="mas" href="#video">Watch the steps on video <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+    </section>
+
+    <section id="soporte" class="ancho soporte">
+      <div class="presenta">
+        <h2>Support</h2>
+        <p>Answers to the questions we get most. If something doesn’t work, let us know. The app is in Spanish; screen and button names are shown in quotes.</p>
+      </div>
+      <div class="temas">
+        <div class="tema">
+          <h3>Installation</h3>
+          <details><summary>Windows says “Windows protected your PC”<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Click <strong>More info</strong> and then <strong>Run anyway</strong>. It appears because this trial version has no digital signature. Only do it if you downloaded Cibra from this page.</p></details>
+          <details><summary>It won’t open on Mac<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Go to <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p></details>
+          <details><summary>Do I have to turn off Windows Defender?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>No. Cibra works alongside Windows Defender and adds protection against scams. Keep it on.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Updates and account</h3>
+          <details><summary>How do I update Cibra?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>It updates itself. When a new version is out, the app shows a notice when it opens; click <strong>“Actualizar ahora”</strong> (Update now) and Cibra installs it and reopens. Updates are signed. You can also download the installer again from this page.</p></details>
+          <details><summary>How do I activate my plan with a code?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Go to <strong>“Cuenta”</strong> (Account), type the code in <strong>“Código de activación”</strong> (Activation code) and click <strong>“Activar”</strong> (Activate). There are no charges during the trial.</p></details>
+          <details><summary>How do I invite my group in CIBRA Total?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>In <strong>“Mi grupo”</strong> (My group), click <strong>“Crear código”</strong> (Create code) and share it. The other person types it under <strong>“¿Te invitaron?”</strong> (Were you invited?) and clicks <strong>“Unirme”</strong> (Join). Anyone can leave the group at any time.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Alerts and files</h3>
+          <details><summary>Cibra flagged one of my own files as suspicious<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>If you quarantined it, it wasn’t deleted: in <strong>“Protección”</strong> (Protection), find <strong>“Cuarentena”</strong> (Quarantine) and click <strong>“Restaurar”</strong> (Restore). It goes back to its original folder. Only restore it if you know where it came from.</p></details>
+          <details><summary>The link shield didn’t warn me<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>The shield and device monitoring work while the app is open. Check in <strong>“Inicio”</strong> (Home) that <strong>“Escudo de enlaces”</strong> (Link shield) is on. You can also paste the message to check it.</p></details>
+          <details><summary>I already tapped a fake link. What now?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>Don’t enter any more data. Call your bank using the official number in its app or on your card, change your password from the official app and scan your Downloads folder with Cibra.</p></details>
+        </div>
+        <div class="tema">
+          <h3>Privacy and uninstalling</h3>
+          <details><summary>How do I download or delete my data?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>In <strong>“Cuenta”</strong> (Account), under <strong>“Mis datos (Ley 1581)”</strong> (My data), click <strong>“Exportar mis datos”</strong> (Export my data). To delete everything, use <strong>“Eliminar mi cuenta”</strong> (Delete my account). <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Privacy policy (in Spanish)</a></p></details>
+          <details><summary>How do I uninstall Cibra?<svg class="chevron" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></summary><p>On Windows: <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>, find Cibra and click <strong>Uninstall</strong>. On Mac: drag Cibra from Applications to the Trash.</p></details>
+        </div>
+      </div>
+      <p class="ayuda"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Didn’t find your answer?</strong> Tell us what happened, with your Cibra version and system. Don’t include passwords or personal data.</span>
+        <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Report a problem <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+    </section>
+
+    <section id="noticias" class="ancho noticias" data-api="https://cibra-api.cibra-worker.workers.dev/v1/news">
+      <div class="presenta">
+        <h2>Security news</h2>
+        <p>Scams change every week. These are the latest headlines from WeLiveSecurity (ESET) and Kaspersky, in Spanish.</p>
+      </div>
+      <ul class="titulares" aria-live="polite">
+        <li class="fuente"><a href="https://www.welivesecurity.com/es/" rel="noopener"><span class="medio">WeLiveSecurity</span><strong>Research and scam alerts in Latin America</strong><svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+        <li class="fuente"><a href="https://latam.kaspersky.com/blog/" rel="noopener"><span class="medio">Kaspersky</span><strong>Tips and recent threats for people and families</strong><svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="noche cierre">
+      <div class="ancho">
+        <svg class="vuelo" viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
+          <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+          <g class="mosca"></g>
+        </svg>
+        <video class="flow abeja-cierre" muted loop playsinline preload="none" poster="/media/flow-cierre.jpg" width="1280" height="720" aria-hidden="true">
+          <source src="/media/flow-cierre.mp4" type="video/mp4">
+        </video>
+        <h2>Let the little bee look first</h2>
+        <p><a class="button" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Download for Windows</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="noche">
+    <div class="ancho">
+      <div class="columnas">
+        <div class="firma">
+          <a class="brand" href="#inicio"><img src="/icon.svg" alt="" width="34" height="34"> CIBRA</a>
+          <p>Antivirus and scam protection, made in Colombia.</p>
+          <a class="button corto" href="https://github.com/jleon116/CIBRA/releases/latest/download/Cibra-setup.exe"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-bajar"/></svg> Download</a>
+        </div>
+        <nav aria-label="Product"><h2>Product</h2><ul><li><a href="#producto">What Cibra does</a></li><li><a href="#video">Video</a></li><li><a href="#planes">Plans</a></li><li><a href="#diferencia">Why Cibra</a></li><li><a href="#nosotros">About us</a></li></ul></nav>
+        <nav aria-label="Resources"><h2>Resources</h2><ul><li><a href="#guia">User guide</a></li><li><a href="#requisitos">Minimum requirements</a></li><li><a href="#soporte">Support</a></li><li><a href="#noticias">Security news</a></li></ul></nav>
+        <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">Privacy and Law 1581</a></li><li><a href="https://github.com/jleon116/CIBRA/releases" rel="noopener">Previous versions</a></li></ul></nav>
+      </div>
+      <div class="legal">
+        <p>Cibra is an academic project made in Colombia. It doesn’t replace Windows Defender: keep it turned on.</p>
+        <p>It is not affiliated with Nequi, Daviplata, Bancolombia, ESET, Kaspersky, VirusTotal, Avast, Norton, McAfee or Microsoft.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
