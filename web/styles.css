@@ -528,7 +528,6 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .canales .button { margin-top: 0.5rem; }
 
 /* Soporte: formulario de reporte. */
-@media (min-width: 60rem) { .canales { grid-template-columns: 1.7fr 1fr; align-items: start; } }
 .formulario { width: 100%; display: grid; gap: 0.9rem; margin-top: 0.4rem; }
 .formulario .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.9rem; }
 .formulario label { display: grid; gap: 0.3rem; font-weight: 700; font-size: 0.95rem; color: var(--tinta); }
@@ -543,3 +542,31 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .formulario button.button:disabled { opacity: 0.6; cursor: progress; }
 .formulario .estado { color: var(--hoja); font-weight: 700; }
 .formulario .estado.mal { color: var(--alerta); }
+
+/* Texto solo para lectores de pantalla. */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Página "Reportar un problema" (/reportar/). */
+.pagina-reporte { min-height: 100svh; display: flex; flex-direction: column; }
+.pagina-reporte main { flex: 1; }
+.pagina-reporte .barra .ancho { gap: 1rem; }
+.pagina-reporte .brand { margin-right: auto; }
+.volver { color: #fff !important; text-decoration: none; font-weight: 700; }
+.volver:hover { text-decoration: underline; }
+.reportar { padding-block: 3rem 4.5rem; }
+.reportar .encabezado { max-width: 44rem; margin-bottom: 2rem; }
+.reportar .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (min-width: 60rem) { .reportar .cuerpo { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+.tarjeta-form { background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2rem); }
+.tarjeta-form .formulario { margin: 0; }
+.lateral { display: grid; gap: 1.25rem; }
+.lateral > div { display: grid; justify-items: start; gap: 0.5rem; background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 1.5rem; }
+.lateral .icono { width: 2.6rem; height: 2.6rem; padding: 0.55rem; border-radius: 12px; background: var(--noche); color: var(--verde); }
+.lateral h2 { font-size: 1.2rem; margin: 0.25rem 0 0; }
+.lateral p { margin: 0; color: var(--gris); }
+.lateral a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; }
+.lateral .flecha { width: 1rem; height: 1rem; }
+.pagina-reporte footer { padding-block: 0; }
+.pagina-reporte footer .legal { padding-block: 1.75rem; }
+.pagina-reporte footer p { margin: 0; }
+@media (max-width: 34rem) { .pagina-reporte .barra .button { display: none; } }
