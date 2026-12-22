@@ -21,6 +21,11 @@ export interface Env {
   SUPABASE_SECRET_KEY?: string;
   VIRUSTOTAL_API_KEY?: string;
   LIMIT_VT?: Limiter;
+  // Formulario de soporte de la web: se envía por correo con Resend.
+  RESEND_API_KEY?: string;
+  SUPPORT_TO?: string; // secreto: el correo que recibe los reportes, nunca en el repositorio
+  SUPPORT_FROM?: string;
+  LIMIT_SUPPORT?: Limiter;
 }
 
 interface Ctx {
@@ -407,6 +412,63 @@ async function news(env: Env, ctx: Ctx) {
   return body;
 }
 
+const SUPPORT_KINDS: Record<string, string> = {
+  fallo: 'Fallo',
+  falso_positivo: 'Falso positivo',
+  pregunta: 'Pregunta',
+  otro: 'Otro',
+};
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[a-z]{2,24}$/i;
+
+// Quita caracteres de control (menos saltos de línea) y recorta.
+function cleanField(value: unknown, max: number, multiline = false): string {
+  if (typeof value !== 'string') return '';
+  const pattern = multiline ? /[\u0000-\u0009\u000b-\u001f\u007f]/g : /[\u0000-\u001f\u007f]/g;
+  return value.replace(pattern, ' ').trim().slice(0, max);
+}
+
+async function support(request: Request, env: Env): Promise<{ ok: true }> {
+  const ip = request.headers.get('cf-connecting-ip') ?? 'local';
+  await enforceLimit(env.LIMIT_SUPPORT ?? env.LIMIT_ANON, `support:${ip}`);
+  const body = await readJson(request);
+  // Campo trampa: las personas no lo ven; si viene lleno es un bot y se descarta en silencio.
+  if (cleanField(body.web, 200)) return { ok: true };
+
+  const kind = SUPPORT_KINDS[body.tipo as string];
+  const message = cleanField(body.mensaje, 3000, true);
+  const email = cleanField(body.correo, 254);
+  const version = cleanField(body.version, 40);
+  const system = cleanField(body.sistema, 80);
+  if (!kind || message.length < 10) throw new HttpError(400, 'invalid_report');
+  if (email && (!EMAIL.test(email) || body.acepto !== true)) throw new HttpError(400, 'invalid_email');
+  if (!env.RESEND_API_KEY || !env.SUPPORT_TO) throw new HttpError(503, 'support_not_configured');
+
+  const text = [
+    `Tipo: ${kind}`,
+    `Versión de Cibra: ${version || 'no indicada'}`,
+    `Sistema: ${system || 'no indicado'}`,
+    `Correo para responder: ${email || 'no dejó correo'}`,
+    '',
+    message,
+  ].join('\n');
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: env.SUPPORT_FROM ?? 'Soporte Cibra <onboarding@resend.dev>',
+      to: [env.SUPPORT_TO],
+      subject: `[Cibra] ${kind}: ${message.split('\n')[0].slice(0, 60)}`,
+      text,
+      ...(email ? { reply_to: email } : {}),
+    }),
+  });
+  if (!res.ok) {
+    console.error(`resend ${res.status}`);
+    throw new HttpError(502, 'support_unavailable');
+  }
+  return { ok: true };
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
@@ -441,6 +503,9 @@ export default {
       }
       if (request.method === 'POST' && pathname === '/v1/events') {
         return json(await ingest(request, env));
+      }
+      if (request.method === 'POST' && pathname === '/v1/support') {
+        return json(await support(request, env));
       }
       if (request.method === 'GET' && pathname === '/v1/incidents') {
         const { asUser } = await requireSession(request, env);

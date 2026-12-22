@@ -526,3 +526,20 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .canales h4 { font: 700 1.25rem/1.2 Bricolage, sans-serif; margin: 0.3rem 0 0; }
 .canales p { margin: 0; color: var(--gris); }
 .canales .button { margin-top: 0.5rem; }
+
+/* Soporte: formulario de reporte. */
+@media (min-width: 60rem) { .canales { grid-template-columns: 1.7fr 1fr; align-items: start; } }
+.formulario { width: 100%; display: grid; gap: 0.9rem; margin-top: 0.4rem; }
+.formulario .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.9rem; }
+.formulario label { display: grid; gap: 0.3rem; font-weight: 700; font-size: 0.95rem; color: var(--tinta); }
+.formulario input:not([type="checkbox"]), .formulario select, .formulario textarea { font: 400 1rem/1.4 Atkinson, system-ui, sans-serif; color: var(--tinta); background: var(--papel); border: 1px solid #9fbcb0; border-radius: 12px; padding: 0.65rem 0.8rem; width: 100%; min-width: 0; }
+.formulario textarea { resize: vertical; min-height: 7.5rem; }
+.formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 3px solid var(--verde); outline-offset: 1px; border-color: var(--hoja); }
+.formulario .acepto { display: flex; align-items: flex-start; gap: 0.55rem; font-weight: 400; color: var(--gris); }
+.formulario .acepto input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; flex: none; accent-color: var(--hoja); }
+.formulario .trampa { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.formulario .enviar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0.2rem 0 0; }
+.formulario button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; margin: 0; }
+.formulario button.button:disabled { opacity: 0.6; cursor: progress; }
+.formulario .estado { color: var(--hoja); font-weight: 700; }
+.formulario .estado.mal { color: var(--alerta); }

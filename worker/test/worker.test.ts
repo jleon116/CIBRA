@@ -242,3 +242,59 @@ test('VirusTotal: a la consulta de enlaces solo va el dominio', async () => {
   await call('/v1/check/url', { url: 'https://www.bancolombia.com/personas' });
   assert.equal(vtCalls(calls).length, 1, 'los sitios oficiales no se consultan');
 });
+
+function supportSetup({ configured = true, limited = false, resendOk = true } = {}) {
+  const sent: any[] = [];
+  const allow = { limit: async () => ({ success: !limited }) };
+  const env = {
+    CACHE: { get: async () => null, put: async () => {} },
+    LIMIT_ANON: allow, LIMIT_USER: allow, LIMIT_PRIORITY: allow, LIMIT_SUPPORT: allow,
+    ...(configured ? { RESEND_API_KEY: 're_test', SUPPORT_TO: 'soporte@example.edu' } : {}),
+  } as Env;
+  globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    sent.push({ url: String(url), body: JSON.parse(String(init?.body)) });
+    return new Response('{}', { status: resendOk ? 200 : 500 });
+  }) as typeof fetch;
+  const send = async (body: unknown) => {
+    const res = await worker.fetch(
+      new Request('https://api.example/v1/support', { method: 'POST', body: JSON.stringify(body) }),
+      env, { waitUntil: () => {} },
+    );
+    return { status: res.status, data: (await res.json()) as any };
+  };
+  return { send, sent };
+}
+
+test('soporte: el reporte llega por correo con respuesta al usuario', async () => {
+  const { send, sent } = supportSetup();
+  const r = await send({ tipo: 'falso_positivo', mensaje: 'Marcó mi archivo de\nexcel como sospechoso', correo: 'ana@example.com', acepto: true, version: '0.3.1', sistema: 'Windows 11' });
+  assert.equal(r.status, 200);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, 'https://api.resend.com/emails');
+  assert.deepEqual(sent[0].body.to, ['soporte@example.edu']);
+  assert.equal(sent[0].body.reply_to, 'ana@example.com');
+  assert.match(sent[0].body.subject, /^\[Cibra\] Falso positivo: Marcó mi archivo de$/);
+  assert.match(sent[0].body.text, /Versión de Cibra: 0\.3\.1/);
+  assert.match(sent[0].body.text, /excel como sospechoso/);
+});
+
+test('soporte: valida los campos y pide autorización si deja correo', async () => {
+  const { send, sent } = supportSetup();
+  assert.equal((await send({ tipo: 'nada', mensaje: 'un mensaje largo' })).status, 400);
+  assert.equal((await send({ tipo: 'fallo', mensaje: 'corto' })).status, 400);
+  assert.equal((await send({ tipo: 'fallo', mensaje: 'un mensaje largo', correo: 'no-es-correo' , acepto: true })).status, 400);
+  assert.equal((await send({ tipo: 'fallo', mensaje: 'un mensaje largo', correo: 'ana@example.com' })).status, 400);
+  assert.equal(sent.length, 0);
+  const ok = await send({ tipo: 'fallo', mensaje: 'un mensaje largo sin correo' });
+  assert.equal(ok.status, 200);
+  assert.equal(sent[0].body.reply_to, undefined);
+});
+
+test('soporte: bots, límite y falta de configuración', async () => {
+  const trap = supportSetup();
+  assert.equal((await trap.send({ tipo: 'fallo', mensaje: 'un mensaje largo', web: 'http://spam' })).status, 200);
+  assert.equal(trap.sent.length, 0);
+  assert.equal((await supportSetup({ limited: true }).send({ tipo: 'fallo', mensaje: 'un mensaje largo' })).status, 429);
+  assert.equal((await supportSetup({ configured: false }).send({ tipo: 'fallo', mensaje: 'un mensaje largo' })).data.error, 'support_not_configured');
+  assert.equal((await supportSetup({ resendOk: false }).send({ tipo: 'fallo', mensaje: 'un mensaje largo' })).status, 502);
+});

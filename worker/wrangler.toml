@@ -25,6 +25,12 @@ name = "LIMIT_PRIORITY"
 namespace_id = "1003"
 simple = { limit = 180, period = 60 }
 
+# Formulario de soporte de la web: pocos envíos por IP para frenar el spam.
+[[ratelimits]]
+name = "LIMIT_SUPPORT"
+namespace_id = "1005"
+simple = { limit = 3, period = 60 }
+
 # Tope para la API pública de VirusTotal (4 por minuto). Es aproximado: se cuenta por ubicación de Cloudflare.
 [[ratelimits]]
 name = "LIMIT_VT"

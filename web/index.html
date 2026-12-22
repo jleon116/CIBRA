@@ -605,7 +605,7 @@
         </article>
         <article>
           <h3>Reportes y tus datos</h3>
-          <p>Si encuentras un fallo o un falso positivo, repórtalo en <a href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">GitHub</a>. Tus derechos sobre tus datos (Ley 1581) los ejerces desde la app: exportarlos o eliminarlos.</p>
+          <p>Si encuentras un fallo o un falso positivo, repórtalo con el <a href="#reportar">formulario de soporte</a>. Tus derechos sobre tus datos (Ley 1581) los ejerces desde la app: exportarlos o eliminarlos.</p>
         </article>
       </div>
       <div class="tabla-planes tabla-soporte">
@@ -613,7 +613,7 @@
           <caption class="lector">Qué ayuda incluye cada plan</caption>
           <thead><tr><th scope="col">Plan</th><th scope="col">Qué ayuda incluye</th></tr></thead>
           <tbody>
-            <tr><th scope="row">CIBRA Free</th><td>Avisos preventivos en el equipo, la guía paso a paso y reportes en GitHub.</td></tr>
+            <tr><th scope="row">CIBRA Free</th><td>Avisos preventivos en el equipo, la guía paso a paso y el formulario de soporte.</td></tr>
             <tr><th scope="row">CIBRA Plus</th><td>Lo de Free, más verificaciones prioritarias y la línea de tiempo de cada alerta (<a href="#edr-xdr">EDR</a>) para entender rápido qué pasó.</td></tr>
             <tr><th scope="row" class="total">CIBRA Total</th><td>Lo de Plus, más la consola compartida (<a href="#edr-xdr">XDR</a>) para revisar y marcar las alertas de tu grupo familiar o tu emprendimiento.</td></tr>
           </tbody>
@@ -621,11 +621,39 @@
       </div>
       <h3 class="subtitulo preguntas">Cómo comunicarte con nosotros</h3>
       <ul class="canales">
-        <li>
+        <li class="reporte" id="reportar">
           <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg>
           <h4>Reportar un fallo o un falso positivo</h4>
-          <p>Abre un reporte en GitHub contando qué pasó, con la versión de Cibra y tu sistema. No incluyas claves ni datos personales.</p>
-          <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Reportar un problema <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+          <p>Cuéntanos qué pasó y lo recibe el equipo de Cibra por correo. No incluyas claves ni datos personales.</p>
+          <form class="formulario" data-api="https://cibra-api.cibra-worker.workers.dev/v1/support" novalidate>
+            <div class="campos">
+              <label>¿Qué pasó?
+                <select name="tipo" required>
+                  <option value="fallo">Un fallo de la app</option>
+                  <option value="falso_positivo">Un falso positivo</option>
+                  <option value="pregunta">Tengo una pregunta</option>
+                  <option value="otro">Otro</option>
+                </select></label>
+              <label>Sistema
+                <select name="sistema">
+                  <option value="">Elige uno</option>
+                  <option>Windows 11</option>
+                  <option>Windows 10</option>
+                  <option>macOS</option>
+                  <option value="Otro">Otro</option>
+                </select></label>
+              <label>Versión de Cibra
+                <input name="version" maxlength="40" placeholder="0.3.1" autocomplete="off"></label>
+            </div>
+            <label>Describe el problema
+              <textarea name="mensaje" rows="5" minlength="10" maxlength="3000" required placeholder="Qué estabas haciendo, qué esperabas y qué pasó."></textarea></label>
+            <label>Tu correo, si quieres respuesta (opcional)
+              <input name="correo" type="email" maxlength="254" autocomplete="email" inputmode="email"></label>
+            <label class="acepto" hidden><input type="checkbox" name="acepto"> <span>Autorizo a Cibra a usar mi correo solo para responder este reporte, según la <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">política de privacidad (Ley 1581)</a>.</span></label>
+            <label class="trampa" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+            <p class="enviar"><button class="button corto" type="submit">Enviar reporte <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button>
+              <span class="estado" role="status" aria-live="polite"></span></p>
+          </form>
         </li>
         <li>
           <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg>
@@ -660,7 +688,7 @@
         </div>
       </div>
       <p class="ayuda"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>¿No encontraste tu respuesta?</strong> Cuéntanos qué pasó, con la versión de Cibra y tu sistema. No incluyas claves ni datos personales.</span>
-        <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Reportar un problema <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+        <a class="button corto" href="#reportar">Reportar un problema <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
     </section>
 
     <section id="noticias" class="ancho noticias" data-api="https://cibra-api.cibra-worker.workers.dev/v1/news">

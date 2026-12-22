@@ -605,7 +605,7 @@
         </article>
         <article>
           <h3>Reports and your data</h3>
-          <p>If you find a bug or a false positive, report it on <a href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">GitHub</a>. You exercise your data rights (Law 1581) from the app: export or delete your data.</p>
+          <p>If you find a bug or a false positive, report it with the <a href="#reportar">support form</a>. You exercise your data rights (Law 1581) from the app: export or delete your data.</p>
         </article>
       </div>
       <div class="tabla-planes tabla-soporte">
@@ -613,7 +613,7 @@
           <caption class="lector">Help included in each plan</caption>
           <thead><tr><th scope="col">Plan</th><th scope="col">Help included</th></tr></thead>
           <tbody>
-            <tr><th scope="row">CIBRA Free</th><td>Preventive warnings on your device, the step-by-step guide and reports on GitHub.</td></tr>
+            <tr><th scope="row">CIBRA Free</th><td>Preventive warnings on your device, the step-by-step guide and the support form.</td></tr>
             <tr><th scope="row">CIBRA Plus</th><td>Everything in Free, plus priority checks and a timeline for every alert (<a href="#edr-xdr">EDR</a>) to quickly understand what happened.</td></tr>
             <tr><th scope="row" class="total">CIBRA Total</th><td>Everything in Plus, plus the shared console (<a href="#edr-xdr">XDR</a>) to review and mark alerts for your family or small business group.</td></tr>
           </tbody>
@@ -621,11 +621,39 @@
       </div>
       <h3 class="subtitulo preguntas">How to reach us</h3>
       <ul class="canales">
-        <li>
+        <li class="reporte" id="reportar">
           <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg>
           <h4>Report a bug or a false positive</h4>
-          <p>Open a report on GitHub describing what happened, with your Cibra version and system. Don’t include passwords or personal data.</p>
-          <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Report a problem <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+          <p>Tell us what happened and the Cibra team gets it by email. Don’t include passwords or personal data.</p>
+          <form class="formulario" data-api="https://cibra-api.cibra-worker.workers.dev/v1/support" novalidate>
+            <div class="campos">
+              <label>What happened?
+                <select name="tipo" required>
+                  <option value="fallo">An app bug</option>
+                  <option value="falso_positivo">A false positive</option>
+                  <option value="pregunta">I have a question</option>
+                  <option value="otro">Other</option>
+                </select></label>
+              <label>System
+                <select name="sistema">
+                  <option value="">Choose one</option>
+                  <option>Windows 11</option>
+                  <option>Windows 10</option>
+                  <option>macOS</option>
+                  <option value="Otro">Other</option>
+                </select></label>
+              <label>Cibra version
+                <input name="version" maxlength="40" placeholder="0.3.1" autocomplete="off"></label>
+            </div>
+            <label>Describe the problem
+              <textarea name="mensaje" rows="5" minlength="10" maxlength="3000" required placeholder="What you were doing, what you expected and what happened."></textarea></label>
+            <label>Your email, if you want a reply (optional)
+              <input name="correo" type="email" maxlength="254" autocomplete="email" inputmode="email"></label>
+            <label class="acepto" hidden><input type="checkbox" name="acepto"> <span>I authorize Cibra to use my email only to reply to this report, under the <a href="https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md" rel="noopener">privacy policy (Law 1581)</a>.</span></label>
+            <label class="trampa" aria-hidden="true">Web <input name="web" tabindex="-1" autocomplete="off"></label>
+            <p class="enviar"><button class="button corto" type="submit">Send report <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button>
+              <span class="estado" role="status" aria-live="polite"></span></p>
+          </form>
         </li>
         <li>
           <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg>
@@ -660,7 +688,7 @@
         </div>
       </div>
       <p class="ayuda"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mensaje"/></svg><span><strong>Didn’t find your answer?</strong> Tell us what happened, with your Cibra version and system. Don’t include passwords or personal data.</span>
-        <a class="button corto" href="https://github.com/jleon116/CIBRA/issues/new" rel="noopener">Report a problem <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
+        <a class="button corto" href="#reportar">Report a problem <svg class="flecha" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></p>
     </section>
 
     <section id="noticias" class="ancho noticias" data-api="https://cibra-api.cibra-worker.workers.dev/v1/news">
