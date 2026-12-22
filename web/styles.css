@@ -570,3 +570,20 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .pagina-reporte footer .legal { padding-block: 1.75rem; }
 .pagina-reporte footer p { margin: 0; }
 @media (max-width: 34rem) { .pagina-reporte .barra .button { display: none; } }
+
+/* Página de la política de datos (/privacidad/). */
+.politica { padding-block: 3rem 4.5rem; }
+.politica article { max-width: 48rem; }
+.politica h2 { margin: 2.4rem 0 0.7rem; font-size: 1.6rem; }
+.politica p { margin: 0 0 0.9rem; }
+.politica .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem; margin: 1.5rem 0 0; }
+.politica .ficha div { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 0.8rem 1rem; }
+.politica dt { font-size: 0.9rem; color: var(--gris); }
+.politica dd { margin: 0.15rem 0 0; font-weight: 700; }
+.politica .tabla { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--linea); border-radius: 14px; background: #fff; }
+.politica table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.politica th, .politica td { text-align: left; vertical-align: top; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--linea); }
+.politica thead th { background: var(--noche); color: #fff; font-family: Bricolage, sans-serif; }
+.politica tbody tr:last-child td { border-bottom: 0; }
+.politica td:first-child { width: 55%; }
+@media (max-width: 34rem) { .politica td:first-child { width: auto; } .politica th, .politica td { padding: 0.55rem 0.7rem; } }

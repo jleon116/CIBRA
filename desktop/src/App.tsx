@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import logo from '../icon.svg';
 import { Abeja, AbejaDefs } from './components/Abeja.tsx';
 import { Actualizacion } from './components/Actualizacion.tsx';
+import { PASOS, Recorrido } from './components/Recorrido.tsx';
 import { FREE, supabase, syncDevice } from './lib/cloud.ts';
 import { useEdr } from './lib/edr.ts';
 import { inApp } from './lib/native.ts';
@@ -11,13 +12,14 @@ import type { CheckResult } from './lib/shield.ts';
 import { watchClipboard } from './lib/watcher.ts';
 import { Account } from './views/Account.tsx';
 import { Group } from './views/Group.tsx';
+import { Help } from './views/Help.tsx';
 import { Home } from './views/Home.tsx';
 import { Incidents } from './views/Incidents.tsx';
 import { Learn } from './views/Learn.tsx';
 import { Protection } from './views/Protection.tsx';
 import { Scan } from './views/Scan.tsx';
 
-const VIEWS = { home: 'Inicio', scan: 'Escanear', protection: 'Protección', incidents: 'Incidentes', learn: 'Aprender', group: 'Mi grupo', account: 'Cuenta' };
+const VIEWS = { home: 'Inicio', scan: 'Escanear', protection: 'Protección', incidents: 'Incidentes', learn: 'Aprender', group: 'Mi grupo', account: 'Cuenta', help: 'Ayuda' };
 type View = keyof typeof VIEWS;
 const PLAN_NAMES = { free: 'CIBRA Free', plus: 'CIBRA Plus', total: 'CIBRA Total' };
 
@@ -27,6 +29,8 @@ export function App() {
   const [entitlements, setEntitlements] = useState<Entitlements>(FREE);
   const [shield, setShield] = useState(() => localStorage.getItem('cibra.shield') === 'on');
   const [threat, setThreat] = useState<CheckResult | null>(null);
+  // El recorrido se muestra solo la primera vez; luego se repite desde Ayuda.
+  const [tour, setTour] = useState<number | null>(() => (localStorage.getItem('cibra.recorrido') ? null : 0));
   const userId = session?.user.id ?? null;
   const edr = useEdr();
   const urgent = edr.alerts.filter((a) => (a.severity === 'critical' || a.severity === 'high') && !a.done.length).length;
@@ -58,6 +62,14 @@ export function App() {
   }, [shield]);
 
   const account = () => setView('account');
+  const goTour = useCallback((n: number) => {
+    setTour(n);
+    setView(PASOS[n].view);
+  }, []);
+  const endTour = useCallback(() => {
+    setTour(null);
+    localStorage.setItem('cibra.recorrido', 'visto');
+  }, []);
 
   return (
     <div className="shell">
@@ -65,7 +77,7 @@ export function App() {
       <nav>
         <p className="brand"><img src={logo} alt="" width="30" height="30" /> Cibra</p>
         {(Object.keys(VIEWS) as View[]).map((key) => (
-          <button key={key} aria-current={view === key ? 'page' : undefined} onClick={() => setView(key)}>
+          <button key={key} aria-current={view === key ? 'page' : undefined} className={tour !== null && PASOS[tour].view === key ? 'resaltado' : undefined} onClick={() => setView(key)}>
             {VIEWS[key]}{key === 'protection' && urgent > 0 && <span className="badge">{urgent}</span>}
           </button>
         ))}
@@ -92,10 +104,12 @@ export function App() {
         {view === 'incidents' && <Incidents userId={userId} onAccount={account} />}
         {view === 'learn' && <Learn signedIn={Boolean(userId)} onReward={refresh} onAccount={account} />}
         {view === 'group' && <Group userId={userId} entitlements={entitlements} onChange={refresh} onAccount={account} />}
+        {view === 'help' && <Help onTour={() => goTour(0)} onGo={setView} />}
         {view === 'account' && (
           <Account email={session?.user.email ?? null} userId={userId} entitlements={entitlements} onChange={refresh} />
         )}
       </main>
+      {tour !== null && <Recorrido paso={tour} onPaso={goTour} onCerrar={endTour} />}
     </div>
   );
 }

@@ -1,11 +1,10 @@
 import { formatCOP, type Entitlements } from '@cibra/shared';
-import { openUrl } from '@tauri-apps/plugin-opener';
 import { useEffect, useState } from 'react';
 import { explain, supabase } from '../lib/cloud.ts';
+import { openExternal, PRIVACY_URL } from '../lib/links.ts';
 import { inApp, saveExport } from '../lib/native.ts';
 
 const POLICY_VERSION = '1.0';
-const POLICY_URL = 'https://github.com/jleon116/CIBRA/blob/main/docs/PRIVACIDAD.md';
 
 interface Plan {
   code: string;
@@ -19,7 +18,7 @@ const BENEFITS: Record<string, string> = {
   total: 'Todo lo de Plus y protección compartida para 5 personas.',
 };
 
-const openPolicy = () => void (inApp ? openUrl(POLICY_URL) : window.open(POLICY_URL));
+const openPolicy = () => openExternal(PRIVACY_URL);
 
 function SignIn() {
   const [mode, setMode] = useState<'in' | 'up'>('up');

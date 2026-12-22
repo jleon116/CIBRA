@@ -61,6 +61,32 @@ export async function api<T>(path: string, body?: unknown): Promise<T | null> {
 }
 
 export const apiGet = <T>(path: string) => api<T>(path);
+
+export interface SupportReport {
+  tipo: 'fallo' | 'falso_positivo' | 'pregunta' | 'otro';
+  mensaje: string;
+  correo: string;
+  acepto: boolean;
+  version: string;
+  sistema: string;
+}
+
+/** Envía un reporte de soporte; llega por correo al equipo de Cibra. */
+export async function sendSupport(report: SupportReport): Promise<'ok' | 'limit' | 'error' | 'offline'> {
+  if (!apiUrl) return 'offline';
+  try {
+    const res = await fetch(`${apiUrl}/v1/support`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(report),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.status === 429) return 'limit';
+    return res.ok ? 'ok' : 'error';
+  } catch {
+    return 'offline';
+  }
+}
 export const setIncidentStatus = async (id: string, status: string) =>
   Boolean(await api(`/v1/incidents/${id}/status`, { status }));
 

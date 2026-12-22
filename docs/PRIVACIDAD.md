@@ -1,9 +1,9 @@
 # Política de tratamiento de datos (borrador)
 
-> Borrador para un proyecto académico, no es asesoría legal. Antes de publicarlo completa
-> **[responsable]**, **[correo de contacto]** y revísalo frente a la Ley 1581 de 2012 y sus decretos.
+> Proyecto académico, no es asesoría legal. Versión publicada: https://cibra.cibra-worker.workers.dev/privacidad/
+> Falta completar **[responsable]** y **[región]**, y revisarla frente a la Ley 1581 de 2012 y sus decretos.
 
-**Versión:** 2026-12 · **Responsable:** [responsable] · **Contacto:** [correo de contacto]
+**Versión:** 2026-12 · **Responsable:** [responsable] · **Contacto:** formulario de soporte (https://cibra.cibra-worker.workers.dev/reportar/) o, en la app, Cuenta › Mis datos
 
 ## Qué se trata y para qué
 
@@ -17,6 +17,7 @@
 | URL anonimizada o hash que consultas | Saber si es una amenaza |
 | Progreso de la trivia | Entregar beneficios |
 | Alertas de seguridad (solo si lo autorizas): tipo, hora, hash, dominio, tipo de carpeta y acción tomada | Línea de tiempo de incidentes |
+| Reportes de soporte: tipo, mensaje, versión de Cibra, sistema y, si lo das con tu autorización, tu correo | Atender el reporte y responderte |
 
 **Nunca** se suben archivos, nombres ni rutas de archivos. Antes de enviar un enlace se le quitan
 usuario, contraseña, parámetros y fragmento, y se ocultan números largos, correos y códigos de la ruta.
@@ -35,12 +36,17 @@ Guardar las alertas en la nube es opcional y está apagado hasta que lo autorice
 Esos datos van asociados a tu cuenta, así que son datos personales (no son anónimos). Se borran a los
 90 días. Al retirar el permiso se dejan de enviar; lo ya guardado se borra con tu cuenta o al vencer.
 
+## Reportes de soporte
+
+Lo que escribes en el formulario de soporte (en la web o en la app) llega por correo al equipo de Cibra.
+Tu correo es opcional: solo se pide si quieres respuesta, y se usa únicamente para responder ese reporte.
+
 ## Proveedores
 
 VirusTotal (de Google) recibe, sin tu cuenta ni tu IP, el hash de los programas que la lista de Cibra no
 conoce y el dominio de los enlaces que verificas (sin la ruta ni los parámetros). Nunca recibe archivos.
 
-Supabase (base de datos y cuentas), Cloudflare (API y web) y VirusTotal pueden procesar datos fuera de Colombia
+Supabase (base de datos y cuentas), Cloudflare (API y web), Resend (envío de los reportes de soporte por correo) y VirusTotal pueden procesar datos fuera de Colombia
 (transmisión o transferencia internacional). Indica aquí la región elegida: **[región]**.
 
 ## Grupos
@@ -60,7 +66,7 @@ Puedes retirarlo en cualquier momento y deja de mostrarse.
 | Acceso | Exportar mis datos (JSON) |
 | Rectificación | Editar mi nombre; otros cambios, por solicitud |
 | Cancelación | Eliminar mi cuenta (borra tus registros; queda solo la fecha del borrado, sin identificarte) |
-| Oposición / revocar autorización | Solicitud desde la app o al correo de contacto |
+| Oposición / revocar autorización | Solicitud desde la app o con el formulario de soporte |
 
 Las copias de seguridad del proveedor pueden conservar datos hasta que roten.
 También puedes acudir a la Superintendencia de Industria y Comercio.
