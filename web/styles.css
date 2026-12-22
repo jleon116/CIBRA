@@ -84,15 +84,29 @@ h2 { font-size: clamp(2.1rem, 5vw, 4rem); letter-spacing: -0.03em; text-wrap: ba
 h3 { font-family: Bricolage, sans-serif; line-height: 1.15; margin: 0 0 0.6rem; }
 main > section.ancho, .cero, .cierre { padding-block: 6rem; }
 
-/* Frases de estafa que pasan con el desplazamiento. */
-.cinta { background: var(--verde); color: var(--borde); overflow: hidden; padding-block: 1.4rem 1.6rem; display: grid; gap: 1.1rem; }
-.fila { margin: 0; display: flex; align-items: center; width: max-content; white-space: nowrap; }
-.trampas { gap: 0.9rem; margin-left: -6rem; }
-.sms { display: inline-flex; align-items: center; gap: 0.55rem; background: #fff; color: var(--tinta); font: 700 clamp(0.98rem, 1.6vw, 1.15rem)/1.2 Atkinson, sans-serif; padding: 0.6rem 1.05rem 0.6rem 0.6rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; box-shadow: 0 2px 0 rgb(4 19 31 / 0.12); }
-.sms svg { width: 1.5rem; height: 1.5rem; flex: none; padding: 0.22rem; border-radius: 50%; background: var(--alerta); color: #fff; }
-.consejos { gap: 2.4rem; margin-left: -14rem; font: 800 clamp(1.7rem, 4vw, 2.9rem)/1.1 Bricolage, sans-serif; letter-spacing: -0.025em; }
+/* Cinta: notificaciones de estafa y consejos que corren sin parar, en sentidos contrarios. */
+.cinta { --borde-cinta: 6rem; position: relative; background: var(--verde); color: var(--borde); overflow: hidden; padding-block: 1.5rem 1.7rem; display: grid; gap: 1.2rem; }
+.cinta::before, .cinta::after { content: ""; position: absolute; inset-block: 0; width: var(--borde-cinta); z-index: 1; pointer-events: none; }
+.cinta::before { left: 0; background: linear-gradient(90deg, var(--verde), rgb(92 238 156 / 0)); }
+.cinta::after { right: 0; background: linear-gradient(270deg, var(--verde), rgb(92 238 156 / 0)); }
+.fila { display: flex; width: max-content; animation: cinta-corre var(--duracion, 50s) linear infinite; }
+.cinta:hover .fila { animation-play-state: paused; }
+.grupo { margin: 0; display: flex; align-items: center; white-space: nowrap; }
+.trampas { --duracion: 42s; animation-direction: reverse; }
+.trampas .grupo { gap: 0.9rem; padding-right: 0.9rem; }
+.consejos { --duracion: 60s; }
+.consejos .grupo { gap: 2.6rem; padding-right: 2.6rem; font: 800 clamp(1.7rem, 4vw, 2.9rem)/1.1 Bricolage, sans-serif; letter-spacing: -0.025em; }
+@keyframes cinta-corre { to { transform: translateX(-50%); } }
+.sms { display: inline-flex; align-items: center; gap: 0.65rem; background: rgb(255 255 255 / 0.92); color: var(--tinta); font: 700 clamp(0.95rem, 1.5vw, 1.08rem)/1.2 Atkinson, sans-serif; padding: 0.55rem 1.1rem 0.6rem 0.6rem; border-radius: 16px; border: 1px solid rgb(4 19 31 / 0.08); box-shadow: 0 10px 24px -14px rgb(4 19 31 / 0.55), 0 1px 0 rgb(4 19 31 / 0.06); }
+.sms > span { display: grid; gap: 0.1rem; }
+.sms small { font-weight: 400; font-size: 0.72em; color: var(--gris); letter-spacing: 0.01em; }
+.sms svg { width: 1.9rem; height: 1.9rem; flex: none; padding: 0.42rem; border-radius: 10px; background: var(--alerta); color: #fff; }
 .consejo-cinta { display: inline-flex; align-items: center; gap: 0.75rem; }
 .consejo-cinta svg { width: 0.95em; height: 0.95em; flex: none; padding: 0.16em; border-radius: 50%; background: var(--borde); color: var(--verde); }
+.consejo-cinta.contorno { color: var(--hoja); }
+.consejo-cinta.contorno svg { background: var(--hoja); color: var(--verde); }
+@media (max-width: 34rem) { .cinta { --borde-cinta: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .fila { animation: none; } }
 
 .presenta { max-width: 46rem; margin-bottom: 2.75rem; }
 .presenta h2 { margin-bottom: 1rem; }
