@@ -1,6 +1,6 @@
 [package]
 name = "cibra-edr"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2021"
 description = "Detección por comportamiento y respuesta local de Cibra (sin dependencias de interfaz)"
 
