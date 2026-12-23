@@ -497,7 +497,7 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .lado { border-radius: 24px; padding: 2rem; }
 .lado h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.5rem; }
 .lado ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; counter-reset: lado; }
-.lado li { counter-increment: lado; display: grid; grid-template-columns: 2.3rem 1fr; column-gap: 1rem; }
+.lado li { counter-increment: lado; display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); column-gap: 1rem; }
 .lado li::before { content: counter(lado); grid-row: span 2; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; font: 800 1rem Bricolage, sans-serif; }
 .lado h4 { font: 700 1.15rem/1.25 Bricolage, sans-serif; margin: 0.25rem 0 0.35rem; }
 .lado p { margin: 0; }
@@ -601,3 +601,37 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .politica tbody tr:last-child td { border-bottom: 0; }
 .politica td:first-child { width: 55%; }
 @media (max-width: 34rem) { .politica td:first-child { width: auto; } .politica th, .politica td { padding: 0.55rem 0.7rem; } }
+
+/* Pulido: el titular de la portada cabe en tres líneas en pantallas anchas. */
+@media (min-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 3rem; }
+  .hero h1 { font-size: clamp(3.2rem, 4.9vw, 4.6rem); }
+}
+/* Capítulos del video: en pantallas angostas la duración baja bajo el título. */
+@media (max-width: 26rem) {
+  .capitulos button { grid-template-columns: auto minmax(0, 1fr); row-gap: 0.15rem; }
+  .capitulos .miniatura { grid-row: span 2; width: 4.8rem; }
+  .capitulos time { grid-column: 2; }
+}
+/* Con letra grande del sistema, las palabras largas de los títulos se parten en vez de salirse. */
+h1, h2, h3, h4 { overflow-wrap: break-word; hyphens: auto; }
+
+/* Respuesta al tocar: los botones se hunden un poco al presionarlos y la curva arranca rápido. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.button { transition: translate 160ms var(--ease-out), scale 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+.pulsa { transition: translate 160ms var(--ease-out), scale 160ms var(--ease-out); }
+.periodo button { transition: background-color 0.2s, color 0.2s, scale 160ms var(--ease-out); }
+.capitulos button { transition: border-color 0.2s, background-color 0.2s, scale 160ms var(--ease-out); }
+.button:active, .pulsa:active, .periodo button:active, .capitulos button:active { scale: 0.97; }
+/* En pantallas táctiles el "levantar al pasar el mouse" se quedaba pegado tras tocar: solo con mouse. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .button:hover { translate: none; box-shadow: inset 0 -2px 0 rgb(4 19 31 / 0.18), 0 10px 22px -10px rgb(0 0 0 / 0.45); }
+  .antesala:hover .pulsa { translate: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .button:active, .pulsa:active, .periodo button:active, .capitulos button:active { scale: none; } }
+/* En pantallas angostas (o con letra grande) el número va arriba y el texto usa todo el ancho. */
+@media (max-width: 26rem) {
+  .lado li { grid-template-columns: minmax(0, 1fr); }
+  .lado li::before { grid-row: auto; margin-bottom: 0.5rem; }
+}
+p, li, td, th, dd { overflow-wrap: break-word; }
