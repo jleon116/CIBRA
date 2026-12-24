@@ -375,3 +375,25 @@ periodo.addEventListener('click', (e) => {
   if (boton) cobrar(boton.dataset.periodo);
 });
 periodo.hidden = false;
+
+// La frase grande se ilumina palabra por palabra mientras bajas.
+const frase = document.querySelector('.frase-grande');
+if (frase && !calma) {
+  const palabras = frase.textContent.trim().split(/\s+/).map((texto) => {
+    const s = document.createElement('span');
+    s.className = 'palabra';
+    s.textContent = texto;
+    return s;
+  });
+  frase.replaceChildren(...palabras.flatMap((s, i) => (i ? [' ', s] : [s])));
+  let pendiente = false;
+  const pinta = () => {
+    pendiente = false;
+    const r = frase.getBoundingClientRect();
+    const avance = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.55)));
+    const n = Math.round(avance * palabras.length);
+    palabras.forEach((s, i) => s.classList.toggle('luz', i < n));
+  };
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
+  pinta();
+}
