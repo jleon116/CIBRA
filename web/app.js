@@ -417,3 +417,91 @@ if (capas) {
     vigia.observe(capas);
   }
 }
+
+// Cifras: cada una trae una pequeña muestra de lo que significa. Se anima al
+// aparecer y se repite al pasar el puntero o tocar la tarjeta.
+const datos = document.querySelector('.datos');
+if (datos) {
+  const svgNS = "http://www.w3.org/2000/svg";
+  const el = (tag, clase, vars = {}) => {
+    const n = document.createElement(tag);
+    if (clase) n.className = clase;
+    for (const [k, v] of Object.entries(vars)) n.style.setProperty(k, v);
+    return n;
+  };
+  const persona = () => {
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const c = document.createElementNS(svgNS, "circle");
+    c.setAttribute("cx", "12"); c.setAttribute("cy", "7.5"); c.setAttribute("r", "4");
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", "M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z");
+    svg.append(c, p);
+    return svg;
+  };
+  const muestras = {
+    precio: () => {
+      const b = el("div", "barras");
+      for (const [n, v] of [["Free", 0], ["Plus", 9.9], ["Total", 19.9]]) {
+        const s = el("span", "", { "--h": v / 19.9 });
+        const t = el("small"); t.textContent = n;
+        s.append(el("i"), t); b.append(s);
+      }
+      return b;
+    },
+    peso: () => { const c = el("div", "carga"); c.append(el("i")); return c; },
+    motores: () => { const m = el("div", "motores"); for (let i = 0; i < 70; i++) m.append(el("i", "", { "--i": i })); return m; },
+    personas: () => { const g = el("div", "gente"); for (let i = 0; i < 5; i++) { const s = el("span", "", { "--i": i }); s.append(persona()); g.append(s); } return g; },
+  };
+  const coma = ingles ? '.' : ',';
+  const tarjetas = [...datos.querySelectorAll('li[data-muestra]')].map((li) => {
+    const m = document.createElement('div');
+    m.className = 'muestra';
+    m.setAttribute('aria-hidden', 'true');
+    m.append(muestras[li.dataset.muestra]());
+    li.querySelector('strong').after(m);
+    const strong = li.querySelector('strong');
+    const final = strong.textContent;
+    const partes = final.match(/^(\D*?)(\d+(?:[.,]\d+)?)(.*)$/);
+    strong.setAttribute('aria-label', final);
+    return { li, strong, final, partes };
+  });
+
+  const cuenta = ({ strong, final, partes }) => {
+    if (!partes || calma) return;
+    const [, antes, num, despues] = partes;
+    const meta = parseFloat(num.replace(',', '.'));
+    if (!meta) return;
+    const decimales = (num.split(/[.,]/)[1] || '').length;
+    const inicio = performance.now();
+    const paso = (t) => {
+      const p = Math.min(1, (t - inicio) / 1100);
+      const v = meta * (1 - (1 - p) ** 3);
+      strong.textContent = p < 1 ? antes + v.toFixed(decimales).replace('.', coma) + despues : final;
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+
+  const enciende = (t) => {
+    t.li.classList.remove('vivo');
+    void t.li.offsetWidth;
+    t.li.classList.add('vivo');
+    cuenta(t);
+  };
+
+  if (calma) tarjetas.forEach((t) => t.li.classList.add('vivo'));
+  else {
+    new IntersectionObserver((entradas, obs) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      obs.disconnect();
+      tarjetas.forEach((t, i) => setTimeout(() => enciende(t), i * 120));
+    }, { threshold: 0.4 }).observe(datos);
+    const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    tarjetas.forEach((t) => {
+      let ultima = 0;
+      const repite = () => { if (performance.now() - ultima > 1300) { ultima = performance.now(); enciende(t); } };
+      t.li.addEventListener(fino ? 'pointerenter' : 'click', repite);
+    });
+  }
+}
