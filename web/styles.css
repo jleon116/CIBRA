@@ -52,7 +52,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 .revision { position: relative; }
 .vuela { position: absolute; right: -0.9rem; bottom: -1.2rem; width: 3.6rem; z-index: 2; pointer-events: none; }
 .zumbona { display: block; width: 100%; height: auto; overflow: visible; }
-.zumbona .ala, .mosca .ala { transform-box: fill-box; transform-origin: 50% 100%; animation: zumbido 0.14s linear infinite alternate; }
+.zumbona .ala { transform-box: fill-box; transform-origin: 50% 100%; animation: zumbido 0.14s linear infinite alternate; }
 @keyframes zumbido { to { scale: 1 0.6; } }
 
 .portada { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
@@ -196,7 +196,6 @@ main > section.ancho, .cero, .cierre { padding-block: 6rem; }
 .chispa { position: absolute; left: 50%; top: 45%; width: 0.9rem; height: 1rem; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #27bd77; pointer-events: none; }
 
 
-.vuelo { display: block; width: min(100%, 60rem); height: auto; margin: 0 auto; overflow: visible; }
 .cierre .bicho { width: min(17rem, 70%); }
 
 /* Profundidad: --mx y --my van de -1 a 1 según el puntero; sin puntero quedan en 0. */
@@ -235,7 +234,7 @@ main > section.ancho, .cero, .cierre { padding-block: 6rem; }
   .vuela { width: 3rem; right: -0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bicho .ala, .zumbona .ala, .mosca .ala { animation: none; }
+  .bicho .ala, .zumbona .ala { animation: none; }
   .celdas i, .rejilla i, .ventana, .puesto, .inclinable, .button { transition: none; }
   .puesto, .ventana, [data-ver] .ventana { transform: none; }
 }
@@ -517,23 +516,9 @@ footer nav a:hover { color: var(--verde) !important; text-decoration: underline;
 .como-ayuda article { border-top: 3px solid var(--noche); padding-top: 1.1rem; }
 .como-ayuda h3 { font-size: 1.3rem; }
 .como-ayuda p { margin: 0; color: var(--gris); }
-.tabla-soporte table { min-width: 0; }
-.tabla-soporte th, .tabla-soporte td { text-align: left; }
-.tabla-soporte thead th { font: 700 1rem Bricolage, sans-serif; background: var(--papel); }
-.tabla-soporte tbody th { font: 700 1.05rem Bricolage, sans-serif; width: 11rem; white-space: nowrap; }
-.tabla-soporte tbody th.total { color: var(--verde); }
-.tabla-soporte td { color: var(--gris); }
 .subtitulo.preguntas { margin-top: 3.5rem; }
 @media (max-width: 34rem) {
   .lado { padding: 1.5rem 1.25rem; }
-  .tabla-soporte thead { display: none; }
-  .tabla-soporte tr { display: grid; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--linea); }
-  .tabla-soporte tbody tr:last-child { border-bottom: 0; }
-  .tabla-soporte th, .tabla-soporte td { border: 0; padding: 0.1rem 0; width: auto; font-size: 0.95rem; }
-}
-@media (max-width: 34rem) {
-  .tabla-soporte tbody th, .tabla-soporte tbody th.total { padding: 0 0 0.15rem; background: none; color: var(--tinta); white-space: normal; }
-  .tabla-soporte tbody th.total { color: var(--hoja); }
 }
 
 /* Soporte: canales de contacto. */
@@ -653,9 +638,46 @@ p, li, td, th, dd { overflow-wrap: break-word; }
 @media (max-width: 52rem) { .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 26rem) { .datos { grid-template-columns: minmax(0, 1fr); } .datos li { min-height: 0; } }
 
-/* El anuncio, junto al video de la app. */
-.anuncio { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 3rem; }
-.anuncio video { display: block; width: 100%; height: auto; border-radius: 16px; background: #000; }
-.anuncio h3 { margin: 0 0 0.5rem; font-family: Bricolage, sans-serif; font-size: 1.5rem; }
-.anuncio p { margin: 0; color: var(--gris); }
-@media (max-width: 52rem) { .anuncio { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+/* Soporte por plan: escudo de capas. Cada plan suma una capa al anterior. */
+.capas { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 24px; background: #fff; border: 1px solid var(--linea); }
+.capas-escudo { margin: 0; display: grid; justify-items: center; gap: 1rem; padding: 1.5rem 1rem 1.25rem; border-radius: 18px; background: radial-gradient(70% 60% at 50% 40%, #12354f, var(--noche) 70%); }
+.capas-escudo svg { width: min(100%, 17rem); height: auto; overflow: visible; }
+.anillo { fill: none; stroke: rgb(255 255 255 / 0.14); stroke-width: 3.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 0.3s, filter 0.3s; }
+.anillo.encendido { stroke: var(--verde); stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 6px rgb(92 238 156 / 0.55)); }
+.anillo.dibuja { animation: dibuja-capa 0.9s var(--ease-out) both; }
+@keyframes dibuja-capa { from { stroke-dashoffset: 1; } }
+.bicho-capa { fill: var(--verde); stroke: var(--verde); }
+.barrido { fill: rgb(92 238 156 / 0.18); animation: barre 2.8s ease-in-out infinite alternate; }
+@keyframes barre { from { transform: translateY(250px); } to { transform: translateY(720px); } }
+.capas-leyenda { display: flex; gap: 0.4rem; margin: 0; font: 700 0.85rem Bricolage, sans-serif; }
+.capas-leyenda span { padding: 0.25rem 0.7rem; border-radius: 999px; color: rgb(255 255 255 / 0.45); border: 1px solid rgb(255 255 255 / 0.15); transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
+.capas[data-nivel='0'] .capas-leyenda span:nth-child(-n+1), .capas[data-nivel='1'] .capas-leyenda span:nth-child(-n+2), .capas[data-nivel='2'] .capas-leyenda span { color: var(--borde); background: var(--verde); border-color: var(--verde); }
+.capas-texto h3 { margin: 0 0 1rem; font-family: Bricolage, sans-serif; font-size: 1.4rem; }
+.capas-planes { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.3rem; border-radius: 14px; background: var(--papel); width: fit-content; max-width: 100%; }
+.capas-planes button { font: 700 0.95rem Bricolage, sans-serif; color: var(--tinta); background: none; border: 0; border-radius: 10px; padding: 0.55rem 0.95rem; cursor: pointer; transition: background-color 0.2s, color 0.2s, scale 160ms var(--ease-out); }
+.capas-planes button:hover { background: rgb(18 113 74 / 0.08); }
+.capas-planes button[aria-pressed='true'] { background: var(--noche); color: var(--verde); }
+.capas-planes button:active { scale: 0.97; }
+.capas-resumen { margin: 0.9rem 0 0.5rem; color: var(--gris); min-height: 1.6em; }
+.capas-resumen:empty { display: none; }
+.ayudas { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.ayudas li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding: 0.65rem 0.8rem; border-radius: 12px; transition: opacity 0.3s, background-color 0.3s; }
+.ayudas li .icono { width: 1.4rem; height: 1.4rem; margin-top: 0.1rem; grid-row: 1; grid-column: 1; }
+.ayudas .si { color: var(--hoja); }
+.ayudas .candado { color: var(--gris); visibility: hidden; }
+.ayudas strong { font-family: Bricolage, sans-serif; }
+.ayudas span { color: var(--gris); line-height: 1.45; }
+.ayudas strong { color: var(--tinta); }
+.ayudas small { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--hoja); font-weight: 700; }
+.ayudas li.fuera { opacity: 0.45; }
+.ayudas li.fuera .si { visibility: hidden; }
+.ayudas li.fuera .candado { visibility: visible; }
+.ayudas li.entra { background: rgb(92 238 156 / 0.14); animation: entra-ayuda 0.45s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes entra-ayuda { from { opacity: 0; translate: -10px 0; } }
+@media (max-width: 52rem) { .capas { grid-template-columns: minmax(0, 1fr); } .capas-escudo svg { width: min(70%, 14rem); } }
+@media (prefers-reduced-motion: reduce) { .barrido, .anillo.dibuja, .ayudas li.entra { animation: none; } }
+@media (max-width: 34rem) {
+  .capas-planes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 0.25rem; }
+  .capas-planes button { padding: 0.55rem 0.3rem; font-size: 0.86rem; white-space: nowrap; }
+  .ayudas li { padding-inline: 0.5rem; }
+}

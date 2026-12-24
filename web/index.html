@@ -423,15 +423,6 @@
           <li><button type="button" data-t="28"><span class="miniatura"><img src="media/cibra-casos.png" alt="" width="1040" height="700" loading="lazy"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span>Algo empieza a cifrar tus documentos</span><time>0:28</time></button></li>
         </ol>
       </div>
-      <div class="anuncio">
-        <video controls preload="none" poster="media/anuncio.jpg" width="1280" height="720">
-          <source src="media/anuncio.mp4" type="video/mp4">
-        </video>
-        <div>
-          <h3>El anuncio</h3>
-          <p>18 segundos sobre por qué vale la pena protegerse hoy. Las escenas se hicieron con inteligencia artificial (Google Flow): las personas no son reales.</p>
-        </div>
-      </div>
     </section>
 
     <section class="noche reto" hidden>
@@ -629,16 +620,39 @@
           <p>Si encuentras un fallo o un falso positivo, repórtalo con el <a href="/reportar/" target="_blank" rel="noopener">formulario de soporte</a>. Tus derechos sobre tus datos (Ley 1581) los ejerces desde la app: exportarlos o eliminarlos.</p>
         </article>
       </div>
-      <div class="tabla-planes tabla-soporte">
-        <table>
-          <caption class="lector">Qué ayuda incluye cada plan</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Qué ayuda incluye</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">CIBRA Free</th><td>Avisos preventivos en el equipo, la guía paso a paso y el formulario de soporte.</td></tr>
-            <tr><th scope="row">CIBRA Plus</th><td>Lo de Free, más verificaciones prioritarias y la línea de tiempo de cada alerta (<a href="#edr-xdr">EDR</a>) para entender rápido qué pasó.</td></tr>
-            <tr><th scope="row" class="total">CIBRA Total</th><td>Lo de Plus, más la consola compartida (<a href="#edr-xdr">XDR</a>) para revisar y marcar las alertas de tu grupo familiar o tu emprendimiento.</td></tr>
-          </tbody>
-        </table>
+      <div class="capas" data-nivel="2">
+        <figure class="capas-escudo" aria-hidden="true">
+          <svg viewBox="0 0 1024 1024">
+            <defs><clipPath id="capa-clip"><path d="M512 64c120 88 250 118 384 118 14 390-112 632-384 778C240 814 114 572 128 182c134 0 264-30 384-118z" transform="translate(512 512) scale(0.56) translate(-512 -512)"/></clipPath></defs>
+            <path class="anillo a0" pathLength="1" d="M512 64c120 88 250 118 384 118 14 390-112 632-384 778C240 814 114 572 128 182c134 0 264-30 384-118z" transform="translate(512 512) scale(0.56) translate(-512 -512)"/>
+            <path class="anillo a1" pathLength="1" d="M512 64c120 88 250 118 384 118 14 390-112 632-384 778C240 814 114 572 128 182c134 0 264-30 384-118z" transform="translate(512 512) scale(0.76) translate(-512 -512)"/>
+            <path class="anillo a2" pathLength="1" d="M512 64c120 88 250 118 384 118 14 390-112 632-384 778C240 814 114 572 128 182c134 0 264-30 384-118z" transform="translate(512 512) scale(0.96) translate(-512 -512)"/>
+            <g clip-path="url(#capa-clip)"><rect class="barrido" x="0" y="0" width="1024" height="70"/></g>
+            <g class="bicho-capa" transform="translate(512 512) scale(0.4) translate(-512 -512)">
+              <g stroke-width="34" stroke-linecap="round" fill="none"><path d="M466 368l-56-64M558 368l56-64M434 450l-96-34M590 450l96-34M432 530l-106 26M592 530l106 26M452 600l-66 86M572 600l66 86"/></g>
+              <ellipse cx="512" cy="528" rx="108" ry="142"/>
+              <circle cx="512" cy="370" r="58"/>
+            </g>
+          </svg>
+          <p class="capas-leyenda"><span>Free</span><span>Plus</span><span>Total</span></p>
+        </figure>
+        <div class="capas-texto">
+          <h3>Qué ayuda incluye cada plan</h3>
+          <div class="capas-planes" role="group" aria-label="Elige un plan" hidden>
+            <button type="button" data-nivel="0" aria-pressed="false">CIBRA Free</button>
+            <button type="button" data-nivel="1" aria-pressed="false">CIBRA Plus</button>
+            <button type="button" data-nivel="2" aria-pressed="true">CIBRA Total</button>
+          </div>
+          <p class="capas-resumen" aria-live="polite"></p>
+          <ul class="ayudas">
+            <li data-desde="0"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>Avisos preventivos en el equipo.</strong><small>Desde CIBRA Free</small></span></li>
+            <li data-desde="0"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>La guía paso a paso.</strong><small>Desde CIBRA Free</small></span></li>
+            <li data-desde="0"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>El formulario de soporte.</strong><small>Desde CIBRA Free</small></span></li>
+            <li data-desde="1"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>Verificaciones prioritarias.</strong><small>Desde CIBRA Plus</small></span></li>
+            <li data-desde="1"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>La línea de tiempo de cada alerta</strong> (<a href="#edr-xdr">EDR</a>) para entender rápido qué pasó.<small>Desde CIBRA Plus</small></span></li>
+            <li data-desde="2"><svg class="icono si" aria-hidden="true" focusable="false"><use href="#i-si"/></svg><svg class="icono candado" aria-hidden="true" focusable="false"><use href="#i-candado"/></svg><span><strong>La consola compartida</strong> (<a href="#edr-xdr">XDR</a>) para revisar y marcar las alertas de tu grupo familiar o tu emprendimiento.<small>Desde CIBRA Total</small></span></li>
+          </ul>
+        </div>
       </div>
       <h3 class="subtitulo preguntas">Cómo comunicarte con nosotros</h3>
       <ul class="canales">
@@ -697,10 +711,6 @@
 
     <section class="noche cierre">
       <div class="ancho">
-        <svg class="vuelo" viewBox="0 0 1000 220" aria-hidden="true" focusable="false">
-          <path class="rastro" d="M60 170 C 190 20, 320 230, 450 130 C 540 60, 450 10, 430 90 C 420 180, 580 200, 710 100 C 800 30, 880 60, 940 150" fill="none" stroke="#5cee9c" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-          <g class="mosca"></g>
-        </svg>
         <video class="flow abeja-cierre" muted loop playsinline preload="none" poster="media/flow-cierre.jpg" width="1280" height="720" aria-hidden="true">
           <source src="media/flow-cierre.mp4" type="video/mp4">
         </video>

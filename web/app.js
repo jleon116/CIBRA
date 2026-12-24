@@ -1,4 +1,4 @@
-import { animate, createDrawable, createMotionPath, createTimeline, onScroll, stagger } from './vendor/anime.esm.min.js';
+import { animate, createDrawable, createTimeline, stagger } from './vendor/anime.esm.min.js';
 
 // Sin JavaScript se ve el primer mensaje; esto agrega los ejemplos y el movimiento.
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -209,35 +209,6 @@ otra.addEventListener('click', () => {
   otra.hidden = true;
 });
 
-// En el cierre, la abeja pequeña recorre su rastro.
-const mosca = document.querySelector('.mosca');
-const cuerpo = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-cuerpo.append(...document.querySelector('.zumbona').cloneNode(true).childNodes);
-cuerpo.querySelectorAll('[style]').forEach((e) => e.removeAttribute('style'));
-mosca.append(cuerpo);
-const mirar = (lado) => cuerpo.setAttribute('transform', `scale(${lado} 1) translate(-50 -48)`);
-mirar(1);
-if (calma) {
-  mosca.setAttribute('transform', 'translate(940 150)');
-} else {
-  let antes = 0;
-  const camino = createMotionPath('.rastro');
-  animate(mosca, {
-    translateX: camino.translateX,
-    translateY: camino.translateY,
-    duration: 7000,
-    loop: true,
-    alternate: true,
-    ease: 'inOutSine',
-    autoplay: onScroll({ target: '.cierre' }),
-    onUpdate: () => {
-      const x = mosca.getCTM()?.e ?? 0;
-      if (Math.abs(x - antes) > 0.5) mirar(x > antes ? 1 : -1);
-      antes = x;
-    },
-  });
-}
-
 if (!calma) {
   const titulo = document.querySelector('.hero h1');
   titulo.setAttribute('aria-label', titulo.textContent);
@@ -396,4 +367,53 @@ if (frase && !calma) {
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
   pinta();
+}
+
+// Soporte por plan: el escudo suma una capa por plan y la lista marca lo incluido.
+const capas = document.querySelector('.capas');
+if (capas) {
+  const planes = capas.querySelector('.capas-planes');
+  const botones = [...planes.querySelectorAll('button')];
+  const anillos = [...capas.querySelectorAll('.anillo')];
+  const ayudas = [...capas.querySelectorAll('.ayudas li')];
+  const resumen = capas.querySelector('.capas-resumen');
+  const nombres = ['CIBRA Free', 'CIBRA Plus', 'CIBRA Total'];
+  let actual = -1;
+  const elige = (nivel, anima = true) => {
+    const antes = actual;
+    actual = nivel;
+    capas.dataset.nivel = nivel;
+    botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === nivel)));
+    anillos.forEach((a, i) => {
+      a.classList.toggle('encendido', i <= nivel);
+      a.classList.remove('dibuja');
+      if (anima && !calma && i <= nivel && i > antes) { void a.getBBox(); a.classList.add('dibuja'); }
+    });
+    let n = 0, k = 0;
+    ayudas.forEach((li) => {
+      const desde = Number(li.dataset.desde);
+      const dentro = desde <= nivel;
+      if (dentro) n++;
+      li.classList.toggle('fuera', !dentro);
+      li.classList.remove('entra');
+      if (anima && !calma && dentro && desde > antes) { void li.offsetWidth; li.style.setProperty('--i', k++); li.classList.add('entra'); }
+    });
+    resumen.textContent = ingles ? `${nombres[nivel]} includes ${n} of ${ayudas.length}.` : `${nombres[nivel]} incluye ${n} de ${ayudas.length}.`;
+  };
+  let tocado = false;
+  planes.hidden = false;
+  botones.forEach((b, i) => b.addEventListener('click', () => { tocado = true; elige(i); }));
+  elige(2, false);
+  if (!calma) {
+    const vigia = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      vigia.disconnect();
+      if (tocado) return;
+      actual = -1;
+      elige(0);
+      setTimeout(() => { if (!tocado) elige(1); }, 1100);
+      setTimeout(() => { if (!tocado) elige(2); }, 2200);
+    }, { threshold: 0.45 });
+    vigia.observe(capas);
+  }
 }
